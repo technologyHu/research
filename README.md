@@ -43,7 +43,7 @@
 
 ## 调研图谱
 
-按主题查看调研工作、任务依赖和关联报告。
+按主题查看已有报告的调研对象、任务依赖和关联报告。
 
 [![调研图谱动态预览](docs/research-graph/preview.gif)](https://technologyhu.github.io/research/)
 

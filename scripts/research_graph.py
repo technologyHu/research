@@ -587,6 +587,8 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
         work_nodes[work_id]["reportIds"].append(report["id"])
         report_work[report["id"]] = {work_id}
         report_metadata[report["id"]].update(associationStatus="directory", workIds=[work_id])
+    work_nodes = {key: work for key, work in work_nodes.items() if work["reportIds"]}
+    visible_themes = {work["theme"] for work in work_nodes.values()}
     for work in work_nodes.values():
         work["reportIds"].sort(key=lambda key: (report_metadata[key].get("updatedAt", ""), key), reverse=True)
         theme_id = "theme:" + work["theme"]
@@ -597,7 +599,7 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
             a, b = e["source"].replace("task:", "work:", 1), e["target"].replace("task:", "work:", 1)
             if a in work_nodes and b in work_nodes:
                 output_edges[(a, b, "depends")] = {**e, "source": a, "target": b}
-    output = sorted([n for n in nodes.values() if n["kind"] == "theme"] + list(work_nodes.values()), key=lambda n: n["id"])
+    output = sorted([n for n in nodes.values() if n["kind"] == "theme" and n["theme"] in visible_themes] + list(work_nodes.values()), key=lambda n: n["id"])
     overview = []
     for theme, (theme_node, parsed) in sorted(plans.items()):
         report_ids = {r for work in work_nodes.values() if work["theme"] == theme for r in work["reportIds"]}
@@ -752,7 +754,7 @@ def update_readme(root: Path, graph: dict, site_url: str):
         lines.append("暂无主题计划。")
 
     lines += ["", "## 调研图谱", "",
-              "按主题查看调研工作、任务依赖和关联报告。", "",
+              "按主题查看已有报告的调研对象、任务依赖和关联报告。", "",
               f"[![调研图谱动态预览](docs/research-graph/preview.gif)]({site_url})", "",
               f"[在线图谱]({site_url}) · [本地图谱](docs/research-graph/index.html) · "
               "[图谱维护指南](docs/research-graph-guide.md)",

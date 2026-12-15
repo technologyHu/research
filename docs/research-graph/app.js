@@ -14,9 +14,7 @@
   const reportLabels = {reported: "已有报告", planned: "仅有计划"};
   const reportState = n => n.kind === "object" ? (n.reportIds?.length ? "reported" : "planned") : null;
   const filters = [$("theme-filter"), $("type-filter")];
-  const reportButtons = [...document.querySelectorAll(".report-filters button")];
   const reportAccent = getComputedStyle(canvas).getPropertyValue("--report-accent").trim();
-  let reportFilter = "all";
   const displayLabel = node => node.displayLabel || node.taskId || node.label;
   const relationNames = {includes: "关联", depends: "依赖"};
   const reportById = new Map(data.reports.map(r => [r.id, r]));
@@ -72,14 +70,16 @@
   $("branch").textContent = data.branch;
   $("repository-link").href = `https://github.com/${data.repository}/tree/${encodeURIComponent(data.branch)}`;
   $("guide-link").href = `https://github.com/${data.repository}/blob/${encodeURIComponent(data.branch)}/docs/research-graph-guide.md`;
-  for (const [key, label] of [["themes", "调研主题"], ["types", "调研类型"], ["objects", "具体调研工作"]]) {
+  for (const [key, label] of [["themes", "调研主题"], ["types", "调研类型"], ["objects", "已有报告对象"]]) {
     const stat = element("div", "stat");
     stat.append(element("strong", "", String(data.stats[key])), element("span", "", label));
     $("stats").append(stat);
   }
   $("provenance").textContent = `最近记录日期 ${data.updatedAt || "未标注"} · 数据 ${data.fingerprint.slice(0, 8)}`;
   for (const n of themes) option($("theme-filter"), n.theme, n.label);
+  const visibleTypes = new Set(data.nodes.filter(n => n.kind === "object").map(n => n.type));
   for (const [type, label] of Object.entries(data.types)) {
+    if (!visibleTypes.has(type)) continue;
     option($("type-filter"), type, label);
     const item = element("span", "", label), dot = element("i");
     dot.style.backgroundColor = data.colors[type];
@@ -94,19 +94,7 @@
       if (type !== "all" && n.type !== type) return false;
       return !query || `${displayLabel(n)} ${n.label} ${n.target || ""} ${n.path} ${n.taskId || ""}`.toLocaleLowerCase().includes(query);
     });
-    const counts = {all: 0, reported: 0, planned: 0};
-    for (const n of candidates) {
-      const state = reportState(n);
-      if (state) {
-        counts[state]++;
-        counts.all++;
-      }
-    }
-    for (const button of reportButtons) {
-      button.setAttribute("aria-pressed", String(button.value === reportFilter));
-      button.querySelector(".report-count").textContent = String(counts[button.value]);
-    }
-    const matched = reportFilter === "all" ? candidates : candidates.filter(n => reportState(n) === reportFilter);
+    const matched = candidates;
     const ids = new Set(matched.map(n => n.id));
     // Keep theme centers as context, but do not let contextual nodes mask zero results.
     for (const n of matched) for (const t of n.themes || [n.theme]) if (byId.has("theme:" + t)) ids.add("theme:" + t);
@@ -116,7 +104,7 @@
     if (hovered && !ids.has(hovered)) hovered = null;
     $("tooltip").hidden = true;
     $("empty").hidden = matched.length !== 0;
-    $("empty").textContent = data.nodes.length ? "没有匹配的调研工作。试试调整筛选条件。" : "暂无调研工作。新增主题计划或报告并纳入 Git 后，这里会自动更新。";
+    $("empty").textContent = data.nodes.length ? "没有匹配的调研工作。试试调整筛选条件。" : "暂无调研工作。新增调研报告并纳入 Git 后，这里会自动更新。";
     $("visible-count").textContent = `${matched.length} 个匹配节点 · ${visibleEdges.length} 条关系`;
     $("result-count").textContent = String(matched.length);
     $("results").replaceChildren();
@@ -142,7 +130,6 @@
   function clearFilters() {
     $("search").value = "";
     for (const filter of filters) filter.value = "all";
-    reportFilter = "all";
     applyFilters();
   }
   function select(id) {
@@ -405,10 +392,6 @@
   });
   $("search").addEventListener("input", applyFilters);
   for (const filter of filters) filter.addEventListener("change", applyFilters);
-  for (const button of reportButtons) button.addEventListener("click", () => {
-    reportFilter = button.value;
-    applyFilters();
-  });
   $("clear-filters").addEventListener("click", clearFilters);
   new ResizeObserver(resize).observe(container);
   new IntersectionObserver(entries => { inViewport = entries[0].isIntersecting; lastTime = 0; if (inViewport) requestDraw(); }).observe(container);

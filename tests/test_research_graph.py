@@ -337,8 +337,11 @@ T002 [不算引用](paper/one/report.md)
         self.report(items=[{"name": "X", "type": "product"}, {"name": "X", "type": "open-source"}])
         self.plan("T001：[实际成果](paper/one/report.md)")
         self.write("second/plan.md", "---\ntheme_id: second\n---\n# 另一主题\n## 对象与任务\n| ID | 状态 |\n| --- | --- |\n| T001 | planned |\n")
+        self.report("second/paper/one/report.md")
+        with (self.root / "second/plan.md").open("a", encoding="utf-8") as plan:
+            plan.write("\n## 成果索引\n\nT001：[成果](paper/one/report.md)\n")
         graph = self.build()
-        self.assertEqual(graph["stats"]["objects"], 3)
+        self.assertEqual(graph["stats"]["objects"], 2)
         self.assertTrue({"work:agents:T001", "work:second:T001"}.issubset({n["id"] for n in graph["nodes"]}))
 
     def test_report_to_report_links_and_encoded_paths(self):
@@ -429,11 +432,9 @@ T002 [不算引用](paper/one/report.md)
         self.assertEqual(graph, before)
         self.assertEqual(self.build(), before)
         works = {node["taskId"]: node for node in graph["nodes"] if node["kind"] == "object"}
-        self.assertEqual(set(works), {"T001", "T002"})
+        self.assertEqual(set(works), {"T001"})
         self.assertEqual(works["T001"]["reportIds"], ["report:agents/paper/one/report.md"])
-        self.assertEqual(works["T002"]["reportIds"], [])
-        self.assertTrue(any(edge["relation"] == "depends" and edge["source"] == "work:agents:T001"
-                            and edge["target"] == "work:agents:T002" for edge in graph["edges"]))
+        self.assertFalse(any(edge["relation"] == "depends" for edge in graph["edges"]))
 
     def test_readme_separates_research_and_analysis_reports(self):
         self.report("research-reports/memory/paper/survey-memory/report.md")
@@ -578,7 +579,7 @@ status: {status}
         graph = self.build()
         self.assertEqual({n["kind"] for n in graph["nodes"]}, {"theme", "object"})
         works = [n for n in graph["nodes"] if n["kind"] == "object"]
-        self.assertEqual({n["label"] for n in works}, {"分析方法", "对照分析"})
+        self.assertEqual({n["label"] for n in works}, {"分析方法"})
         self.assertTrue(all(n["type"] == "paper" for n in works))
 
     def test_multiple_reports_in_same_directory_are_one_work(self):
@@ -587,6 +588,27 @@ status: {status}
         graph = self.build()
         self.assertEqual(graph["stats"]["objects"], 1)
         self.assertEqual(graph["stats"]["reports"], 2)
+
+    def test_plan_only_objects_and_themes_are_hidden_from_graph_and_counts(self):
+        self.plan("T001：[已有成果](paper/one/report.md)")
+        self.report()
+        self.write("planned/plan.md", "# 待调研主题\n\n## 对象与任务\n| ID | 类型／对象 |\n| --- | --- |\n| T001 | product／待调研产品 |\n")
+        graph = self.build()
+        self.assertEqual(graph["stats"], {"themes": 1, "types": 1, "objects": 1, "reports": 1})
+        ids = {node["id"] for node in graph["nodes"]}
+        self.assertEqual(ids, {"theme:agents", "work:agents:T001"})
+        self.assertTrue(all(edge["source"] in ids and edge["target"] in ids for edge in graph["edges"]))
+        self.assertTrue(all(node["reportIds"] for node in graph["nodes"] if node["kind"] == "object"))
+        update_readme(self.root, graph, "https://example.com/")
+        self.assertIn("planned/plan.md", (self.root / "README.md").read_text(encoding="utf-8"))
+
+    def test_repository_with_only_plans_has_empty_graph_and_zero_counts(self):
+        self.plan()
+        graph = self.build()
+        self.assertEqual(graph["nodes"], [])
+        self.assertEqual(graph["edges"], [])
+        self.assertEqual(graph["stats"], {"themes": 0, "types": 0, "objects": 0, "reports": 0})
+        self.assertEqual(len(graph["themeOverview"]), 1)
 
     def test_empty_state_has_no_demo_nodes(self):
         graph = self.build()
@@ -702,14 +724,13 @@ status: {status}
         path.write_text(path.read_text(encoding="utf-8") + "\n## 缺口与下一步\n\nT002 后续需参考[已有报告](paper/one/report.md)，尚未产出成果。\n", encoding="utf-8")
         works = {n["taskId"]: n for n in self.build()["nodes"] if n.get("taskId")}
         self.assertEqual(len(works["T001"]["reportIds"]), 1)
-        self.assertEqual(works["T002"]["reportIds"], [])
+        self.assertNotIn("T002", works)
 
     def test_same_run_id_is_not_proof_of_delivery(self):
         self.report()
         self.plan()
-        work = next(n for n in self.build()["nodes"] if n.get("taskId") == "T001")
-        self.assertEqual(work["runId"], "run-1")
-        self.assertEqual(work["reportIds"], [])
+        self.assertFalse(any(n.get("taskId") == "T001" for n in self.build()["nodes"]))
+        self.assertEqual(self.build()["stats"]["reports"], 1)
 
     def test_explicit_actual_report_field_and_reference_columns(self):
         self.report()
@@ -721,7 +742,7 @@ status: {status}
 | T002 | [参考](paper/one/report.md) | [计划](paper/one/report.md) | T001 | [交付](paper/one/report.md) |
 """, encoding="utf-8")
         works = {n["taskId"]: n for n in self.build()["nodes"] if n.get("taskId")}
-        self.assertEqual(works["T001"]["reportIds"], [])
+        self.assertNotIn("T001", works)
         self.assertEqual(len(works["T002"]["reportIds"]), 1)
 
     def test_reference_subsection_within_results_is_not_a_result(self):
@@ -868,6 +889,9 @@ status: {status}
 | T001 | product／某产品 | `memory-tool` | 分析工具的扩展机制 |
 | T002 | paper／某论文 | | 比较论文的实验条件 |
 """)
+        self.report("research-reports/agent__memory/paper/one/report.md")
+        with (self.root / "research-reports/agent__memory/plan.md").open("a", encoding="utf-8") as plan:
+            plan.write("\n## 成果索引\n\nT001、T002：[成果](paper/one/report.md)\n")
         nodes = {node["id"]: node for node in self.build()["nodes"]}
         self.assertEqual(nodes["theme:research-reports/agent-memory"]["displayLabel"], "Agent / 记忆")
         first = nodes["work:research-reports/agent-memory:T001"]
@@ -905,7 +929,7 @@ status: {status}
 | T001 | T002 | T001 | [成果](paper/one/report.md) |
 """)
         works = {n["taskId"]: n for n in self.build()["nodes"] if n.get("taskId")}
-        self.assertEqual(works["T001"]["reportIds"], [])
+        self.assertNotIn("T001", works)
         self.assertEqual(works["T002"]["reportIds"], ["report:agents/paper/one/report.md"])
 
     def test_work_definitions_use_identity_column_even_when_dependency_comes_first(self):
@@ -919,6 +943,9 @@ theme_id: agents
 | 无 | T001 | paper／甲 | 阅读甲 |
 | T001 | T002 | paper／乙 | 阅读乙 |
 """)
+        self.report()
+        with (self.root / "agents/plan.md").open("a", encoding="utf-8") as plan:
+            plan.write("\n## 成果索引\n\nT001、T002：[成果](paper/one/report.md)\n")
         graph = self.build()
         self.assertEqual({n["taskId"] for n in graph["nodes"] if n.get("taskId")}, {"T001", "T002"})
         self.assertEqual(graph["stats"]["objects"], 2)
@@ -952,6 +979,9 @@ theme_id: agents
 | D002 | T001 ← T002 |
 """
         path.write_text(content, encoding="utf-8")
+        self.report()
+        with (self.root / "agents/plan.md").open("a", encoding="utf-8") as plan:
+            plan.write("\n## 成果索引\n\nT001、T002：[成果](paper/one/report.md)\n")
         graph = self.build()
         self.assertEqual(graph["stats"]["objects"], 2)
         dependencies = [(e["source"], e["target"]) for e in graph["edges"] if e["relation"] == "depends"]
@@ -1022,7 +1052,7 @@ theme_id: agents
         self.plan("T001：[主报告](paper/one/report.md)")
         self.report("agents/paper/another/report.md")
         graph = self.build()
-        self.assertEqual(graph["stats"]["objects"], 3)
+        self.assertEqual(graph["stats"]["objects"], 2)
         standalone = [n for n in graph["nodes"] if n.get("sourceKind") == "report"]
         self.assertEqual(len(standalone), 1)
         self.assertEqual(standalone[0]["path"], "agents/paper/another/report.md")

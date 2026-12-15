@@ -9,47 +9,8 @@ main{max-width:1680px;margin:0 auto;padding:0 4%}.intro{display:flex;justify-con
 .type-legend{display:flex;gap:12px;flex-wrap:wrap}.type-legend span{display:flex;align-items:center;gap:5px}.empty{font-size:13px;line-height:1.9;padding:50px;max-width:600px;margin:auto}
 :root { --report-accent: #83f4d3; }
 
-.report-filters {
-  display: flex;
-  gap: 3px;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #0a1220;
-}
-.report-filters button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 4px 8px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--ink);
-  font-size: 11px;
-  white-space: nowrap;
-}
-.report-filters button:hover { background: #142339; }
-.report-filters button[aria-pressed="true"] {
-  border-color: #405571;
-  background: #1b2d46;
-}
-.report-filters button[value="reported"] { color: var(--report-accent); }
-.report-filters button[value="reported"][aria-pressed="true"] {
-  border-color: #3b8f7b;
-  background: #193b36;
-}
-.report-count {
-  min-width: 18px;
-  border-radius: 5px;
-  background: #b6c9e01a;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
 .result .swatch { background: currentColor; }
-.report-filters .reported-symbol, .result .reported-symbol {
+.result .reported-symbol {
   width: 8px;
   height: 8px;
   flex-shrink: 0;
@@ -59,21 +20,10 @@ main{max-width:1680px;margin:0 auto;padding:0 4%}.intro{display:flex;justify-con
   background: var(--report-accent);
 }
 .result .reported-symbol { background: currentColor; }
-.report-filters .planned-symbol, .result .planned-symbol {
-  width: 7px;
-  height: 7px;
-  flex-shrink: 0;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  background: none;
-}
 .result[data-report-state="reported"] .result-kind, .badge.report-state.reported {
   color: var(--report-accent);
   font-weight: 600;
 }
 .badge.report-state.reported { border-color: #3b8f7b; background: #193b36; }
-@media (max-width: 760px) {
-  .report-filters { width: 100%; }
-  .report-filters button { flex: 1; min-height: 36px; padding-inline: 5px; }
-}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

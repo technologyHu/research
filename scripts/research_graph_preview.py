@@ -73,7 +73,7 @@ def render_preview(graph, output: Path):
     branch = "BRANCH  " + graph["branch"]
     draw.text((WIDTH - 39 - fonts[13].getlength(branch), 36), branch, font=fonts[13], fill=MUTED)
     stats = graph["stats"]
-    stats_text = f"{stats['themes']} 主题     {stats['types']} 类型     {stats['objects']} 项调研工作"
+    stats_text = f"{stats['themes']} 主题     {stats['types']} 类型     {stats['objects']} 个已有报告对象"
     draw.text((WIDTH - 39 - fonts[16].getlength(stats_text), 85), stats_text, font=fonts[16], fill=TEXT)
     draw.line((38, 145, WIDTH - 38, 145), fill=(33, 48, 70))
     rng = random.Random(73)
@@ -82,18 +82,19 @@ def render_preview(graph, output: Path):
         draw.ellipse((x, y, x + 1, y + 1), fill=(31, 43, 64))
     draw.line((868, 168, 868, 552), fill=(33, 48, 70))
     draw.text((894, 174), "类型图例", font=fonts[18], fill=TEXT)
-    for i, (type_id, label) in enumerate(graph["types"].items()):
+    visible_types = {node["type"] for node in graph["nodes"] if node["kind"] == "object"}
+    legend_types = [(key, label) for key, label in graph["types"].items() if key in visible_types]
+    for i, (type_id, label) in enumerate(legend_types):
         top = 226 + i * 49
         draw.ellipse((897, top + 8, 905, top + 16), fill=rgb(graph["colors"][type_id]))
         draw.text((920, top), label, font=fonts[14], fill=MUTED)
     if not graph["nodes"]:
         draw.text((330, 315), "暂无调研工作", font=fonts[20], fill=TEXT)
-        draw.text((177, 360), "新增调研计划或报告并纳入 Git 后，这里会自动更新。", font=fonts[14], fill=MUTED)
+        draw.text((177, 360), "新增调研报告并纳入 Git 后，这里会自动更新。", font=fonts[14], fill=MUTED)
     draw.line((38, 576, WIDTH - 38, 576), fill=(33, 48, 70))
     draw.ellipse((39, 602, 47, 610), fill=(176, 160, 255))
     diamond(draw, 117, 606, 6, REPORT_ACCENT)
-    draw.ellipse((213, 602, 221, 610), outline=MUTED)
-    for x, label, color in [(54, "主题", MUTED), (129, "已有报告", REPORT_ACCENT), (228, "仅有计划", MUTED)]:
+    for x, label, color in [(54, "主题", MUTED), (129, "已有报告", REPORT_ACCENT)]:
         draw.text((x, 596), label, font=fonts[13], fill=color)
     caption = "点击进入交互图谱  ↗"
     draw.text((WIDTH - 39 - fonts[14].getlength(caption), 593), caption, font=fonts[14], fill=(101, 216, 201))
