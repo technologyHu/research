@@ -27,11 +27,21 @@ class CatalogAndRevision(unittest.TestCase):
         research = task.create_task(self.workspace, "论文", "paper", theme="长期记忆", target="survey-memory")
         analysis = task.create_task(self.workspace, "分析", "analysis", theme="lt-memory")
         self.assertEqual(research["theme_id"], analysis["theme_id"])
-        self.assertEqual(research["theme_slug"], "agent-memory-long-term")
+        self.assertEqual(research["theme_slug"], "agent__memory__long-term")
         self.assertEqual(Path(research["output_dir"]).relative_to(self.workspace).as_posix(),
-                         "research-reports/agent-memory-long-term/paper/survey-memory__20261108-120000")
+                         "research-reports/agent__memory__long-term/paper/survey-memory__20261108-120000")
         self.assertEqual(Path(analysis["output_dir"]).relative_to(self.workspace).as_posix(),
                          "analysis-reports/agent__memory__long-term__20261108-120000")
+
+    def test_hyphenated_theme_and_hierarchy_are_distinct_directories(self):
+        catalog.register_theme(self.workspace, "lab", "lab", "Lab")
+        catalog.register_theme(self.workspace, "child", "team-agent", "Team Agent", "lab")
+        catalog.register_theme(self.workspace, "flat", "lab-team-agent", "Independent theme")
+        nested = task.create_task(self.workspace, "层级", "paper", theme="lab__team-agent", target="sample")
+        flat = task.create_task(self.workspace, "单主题", "paper", theme="lab-team-agent", target="sample")
+        self.assertEqual((nested["theme_id"], nested["theme_slug"]), ("child", "lab__team-agent"))
+        self.assertEqual((flat["theme_id"], flat["theme_slug"]), ("flat", "lab-team-agent"))
+        self.assertNotEqual(nested["output_dir"], flat["output_dir"])
 
     def test_multilevel_analysis_theme_and_subject_are_flat_and_keep_canonical_ids(self):
         theme = "agent-memory-architecture"
@@ -42,8 +52,8 @@ class CatalogAndRevision(unittest.TestCase):
                 self.assertEqual(Path(job["output_dir"]).relative_to(self.workspace).parts,
                                  ("analysis-reports", expected_base + "__20261108-120000"))
                 self.assertEqual(job["theme_id"], theme)
-                self.assertEqual(job["theme_slug"], theme)
-                self.assertEqual(job["classification"]["target"], target if target == "mechanisms__tradeoffs" else theme)
+                self.assertEqual(job["theme_slug"], "agent__memory__architecture")
+                self.assertEqual(job["classification"]["target"], target if target == "mechanisms__tradeoffs" else "agent__memory__architecture")
 
     def test_new_and_legacy_analysis_styles_survive_revision_and_restore(self):
         subject = "mechanisms__tradeoffs"

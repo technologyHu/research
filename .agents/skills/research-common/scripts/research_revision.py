@@ -151,7 +151,8 @@ def _stamp_report(work_dir, at=None):
     entry = catalog.theme_entry(workspace, outline["theme_id"])
     kind = outline["classification"]["type"]
     legacy_analysis = catalog.analysis_subject(catalog.split_name(old.name)[0], entry)[1] if kind == "analysis" else False
-    new = catalog.report_directory(workspace, kind, entry["directory"], outline["classification"]["target"], moment,
+    theme_slug = entry["directory"] if kind == "analysis" else old.parent.parent.name
+    new = catalog.report_directory(workspace, kind, theme_slug, outline["classification"]["target"], moment,
                                    separator=catalog.date_separator(old.name), legacy_analysis=legacy_analysis)
     task.no_links(old, workspace)
     task.no_links(new, workspace)
@@ -196,7 +197,7 @@ def _stamp_report(work_dir, at=None):
         raw = json.loads(file.read_text(encoding="utf-8-sig"))
         if raw.get("report_id") == outline["report_id"]:
             raw = project_strings(raw, old_relative, new_relative)
-            raw.update(updated_at=moment, theme_slug=entry["directory"], theme_name=entry["label"], theme_path=entry["path"])
+            raw.update(updated_at=moment, theme_slug=theme_slug, theme_name=entry["label"], theme_path=entry["path"])
             originals.setdefault(file, file.read_bytes())
             updates[file] = (json.dumps(raw, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     if any(file.read_bytes() != content for file, content in originals.items()):

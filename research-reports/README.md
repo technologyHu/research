@@ -3,7 +3,7 @@
 本目录保存对象调研，由 [research](../.agents/skills/research/SKILL.md) 作为入口。
 
 - 报告：`<主题名>/<type>/<target>__YYYYMMDD-HHmmss/report.md`，type 为 paper、open-source、product 或 benchmark。
-- 主题名由共用的 [themes.yaml](../themes.yaml) 沿父子关系压平成一个名称，不展开子主题目录；同主题的不同类型报告集中保存。
+- 主题名由共用的 [themes.yaml](../themes.yaml) 沿父子关系用 `__` 连接各级 slug，每级 slug 内保留 `-`，如 `super-agent__team-agent`；同主题的不同类型报告集中保存。
 - target 表示报告的研究专题，不必等于对象 ID；片段间用 `__` 分隔，片段内用 `-` 连接单词，片段数量不固定。例如 `harness/product/codex__context-engineering__YYYYMMDD-HHmmss/report.md`，更细的范围可用 codex__context-engineering__context-compaction（harness 主题需先登记）。旧单连字符及双连字符名称原样维护。
 - survey 论文归 paper，target 使用 `survey-<专题标识>`；其他命名要求沿用[交付规范](../.agents/skills/research-common/references/delivery-policy.md)。
 - 持续主题的当前计划：`<主题名>/plan.md`，每个主题只维护一份，不另存快照。

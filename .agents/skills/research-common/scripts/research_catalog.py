@@ -105,7 +105,7 @@ def validate_registry(data):
         parent = resolve(entry["parent"]) if entry["parent"] is not None else None
         entry["path"] = (parent["path"] if parent else []) + [entry["slug"]]
         entry["names"] = (parent["names"] if parent else []) + [entry["name"]]
-        entry["directory"] = "-".join(entry["path"])
+        entry["directory"] = "__".join(entry["path"])
         entry["label"] = " / ".join(entry["names"])
         if len(entry["directory"]) > 96 or entry["directory"] in paths:
             raise ValueError("Flattened theme names must be unique and at most 96 characters")
@@ -126,26 +126,33 @@ def validate_registry(data):
 
 
 def normalize_theme(value):
-    return re.sub(r"[\s_]+", "-", value.strip().lower())
+    return "__".join(re.sub(r"[\s_]+", "-", part) for part in value.strip().lower().split("__"))
+
+
+def theme_lookup(entries):
+    names = {normalize_theme(name): entry for entry in entries.values()
+             for name in (entry["id"], entry["directory"], *entry["aliases"])}
+    legacy = {}
+    for entry in entries.values():
+        legacy.setdefault("-".join(entry["path"]), []).append(entry)
+    for name, candidates in legacy.items():
+        if len(candidates) == 1:
+            names.setdefault(name, candidates[0])
+    return names
 
 
 def theme_entry(workspace, value):
     entries = read_registry(workspace)
     value = normalize_theme(value)
-    for entry in entries.values():
-        if value in {normalize_theme(v) for v in [entry["id"], entry["directory"], *entry["aliases"]]}:
-            return entry
+    entry = theme_lookup(entries).get(value)
+    if entry is not None:
+        return entry
     raise ValueError("Unknown theme; register it in themes.yaml: " + value)
-
-
-def analysis_theme(entry):
-    """Flatten registered theme levels without merging words within each slug."""
-    return "__".join(entry["path"])
 
 
 def analysis_subject(base, entry):
     """Return the subject and naming style, preserving legacy analysis names."""
-    for theme, separator, legacy in ((analysis_theme(entry), "__", False), (entry["directory"], "-", True)):
+    for theme, separator, legacy in ((entry["directory"], "__", False), ("-".join(entry["path"]), "-", True)):
         if base == theme:
             return entry["directory"], legacy
         if base.startswith(theme + separator) and base[len(theme + separator):]:
@@ -153,11 +160,12 @@ def analysis_subject(base, entry):
     raise ValueError("Analysis directory must begin with its registered theme name")
 
 
-def report_base(kind, theme_slug, target, *, analysis_name=None, legacy_analysis=False):
+def report_base(kind, theme_slug, target, *, legacy_analysis=False):
     if kind != "analysis":
         return target
-    theme = theme_slug if legacy_analysis else analysis_name or theme_slug
-    if target in {theme_slug, theme}:
+    old_theme = theme_slug.replace("__", "-")
+    theme = old_theme if legacy_analysis else theme_slug
+    if target in {theme_slug, old_theme}:
         return theme
     return theme + ("-" if legacy_analysis else "__") + target
 
@@ -165,8 +173,9 @@ def report_base(kind, theme_slug, target, *, analysis_name=None, legacy_analysis
 def report_directory(workspace, kind, theme_slug, target, timestamp, *, separator="__", legacy_analysis=False):
     if separator not in {"__", "-"}:
         raise ValueError("Report timestamp separator must be __ or legacy -")
-    analysis_name = analysis_theme(theme_entry(workspace, theme_slug)) if kind == "analysis" else None
-    leaf = report_base(kind, theme_slug, target, analysis_name=analysis_name,
+    if kind == "analysis":
+        theme_slug = theme_entry(workspace, theme_slug)["directory"]
+    leaf = report_base(kind, theme_slug, target,
                        legacy_analysis=legacy_analysis) + separator + stamp(timestamp)
     if kind == "analysis":
         return Path(workspace) / "analysis-reports" / leaf

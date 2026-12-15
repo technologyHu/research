@@ -861,7 +861,7 @@ status: {status}
 
     def test_plan_node_display_labels_keep_task_details_separate(self):
         self.registry()
-        self.write("research-reports/agent-memory/plan.md", """# 记忆调研计划
+        self.write("research-reports/agent__memory/plan.md", """# 记忆调研计划
 ## 对象与任务
 | ID | 类型／对象 | 对象 ID | 本次目标 |
 | --- | --- | --- | --- |

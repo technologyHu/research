@@ -4,7 +4,7 @@
 
 ## 最终目录
 
-主题层次统一维护在项目根的 themes.yaml。工具依据稳定主题 ID 查出父子关系和英文 slug，将完整层次压成一个主题名。对象调研用单连字符连接主题层级，例如 agent → memory → architecture 对应 agent-memory-architecture；分析洞察用双下划线连接层级，对应 agent__memory__architecture。每级 slug 内的单词仍用单连字符，目录中不展开主题嵌套。注册方式见 [统一主题注册表](theme-registry.md)。
+主题层次统一维护在项目根的 themes.yaml。工具依据稳定主题 ID 查出父子关系和英文 slug，将完整层次压成一个主题名。调研报告、分析洞察及各自的计划统一用双下划线连接主题层级，例如 super-agent → team-agent 对应 `super-agent__team-agent`。每级 slug 内的单词仍用单连字符，目录中不展开主题嵌套。注册方式见 [统一主题注册表](theme-registry.md)。
 
 | 成果与入口 | 正式报告 | 当前主题计划 |
 | --- | --- | --- |
@@ -13,7 +13,7 @@
 
 对象调研的 type 为 paper、open-source、product、benchmark。analysis-reports 下只有一层报告目录，不再建主题父目录或 analysis 类型目录；未另指定专题时直接使用完整主题名，指定不同 --target 时追加专题标识。root 下的 *.plan.md 是当前分析计划，不是报告或历史副本。
 
-分析主题支持任意注册的父子层级，主题各级、主题与可选专题、专题各片段和日期前均用 `__` 分隔。例如主题 agent → memory → architecture、专题 mechanisms__tradeoffs 对应 `analysis-reports/agent__memory__architecture__mechanisms__tradeoffs__YYYYMMDD-HHmmss/report.md`。层级来自注册表，不按文件名片段临时创建主题；分类中的 theme_id／theme_slug 仍是规范 ID／单连字符主题名。旧单连字符主题与专题的拼接格式继续原地维护，修订不自动迁移。
+分析主题支持任意注册的父子层级，主题各级、主题与可选专题、专题各片段和日期前均用 `__` 分隔。例如主题 agent → memory → architecture、专题 mechanisms__tradeoffs 对应 `analysis-reports/agent__memory__architecture__mechanisms__tradeoffs__YYYYMMDD-HHmmss/report.md`。层级来自注册表，不按文件名片段临时创建主题；分类中的 theme_id／theme_slug 仍是稳定 ID／双下划线层级目录名。旧单连字符主题与专题的拼接格式继续原地维护，修订不自动迁移。
 
 一个报告目录对应一份独立交付，主文件默认 report.md；自定义根目录 Markdown 文件名通过 outline.delivery.report 登记。下面用 `<report-dir>` 表示上表任一种报告目录：
 
@@ -32,11 +32,11 @@
 
 ### 目录命名
 
-- 主题 ID、显示名称、英文 slug 和 parent 关系以 themes.yaml 为准。两个入口使用同一 ID，不能在技能内各起同义主题名；新主题先登记、校验，再创建报告。别名可用于输入，持久记录采用规范 ID；目录中的主题层级连接符按上表对应入口处理。
+- 主题 ID、显示名称、英文 slug 和 parent 关系以 themes.yaml 为准。两个入口使用同一 ID，不能在技能内各起同义主题名；新主题先登记、校验，再创建报告。别名可用于输入，持久记录采用规范 ID；各入口的目录均用 `__` 连接主题层级。
 - target 表示本篇报告的研究专题或范围，可以是对象简称、对象加研究切面或比较专题，不要求等于 items 中的对象 ID。例如调研 Codex 的上下文工程时，item.id 为 codex，target 为 codex__context-engineering，报告保存为 `research-reports/harness/product/codex__context-engineering__YYYYMMDD-HHmmss/report.md`（harness 主题需先登记）。同一对象的不同专题可各自形成报告；修订同一报告则沿用原 target 和 report_id。
 - 英文 target 的片段内用单连字符 `-` 连接单词，片段间用双下划线 `__` 分隔，如 `codex__context-engineering__context-compaction`。片段数量不固定，可为一个、两个或更多，按报告范围从整体到具体排列，不固定为“对象＋专题”两段；只需一个片段时无需添加分隔符。每个片段使用小写英文、数字及单连字符，不能有空片段、首尾连字符或三个及以上连续下划线。
 - 旧单连字符名称（如 codex-context-engineering）和旧双连字符名称（如 codex--context-engineering）继续接受，读取、续查、修订和图谱索引时保留原样，不推断或自动重写片段边界，不迁移已有报告。新专题采用双下划线分隔；明确要求迁移已有报告时再单独处理目录与引用。
-- target 总长（含分隔符及 survey-／compare- 前缀）最长 64 字符；analysis 未另指定专题时，target 沿用注册表的单连字符规范主题名（上限 96 字符），目录则按主题层级用双下划线展示。新目录以双下划线追加时间戳，如 `codex__context-engineering__20261108-120000`；日期与时间之间仍用单连字符。时间戳是独立后缀，不计入 target，不作为专题片段。旧时间戳前的单连字符继续兼容，续查和修订保持原分隔符。工具保留双下划线边界，仅将片段内的空格和单下划线规范成单连字符，不能包含路径分隔符或 Windows 保留名称。主题 ID、每级 slug、调研报告主题目录和 item.id 的规则保持不变。
+- target 总长（含分隔符及 survey-／compare- 前缀）最长 64 字符；analysis 未另指定专题时，target 沿用注册表的层级目录名（上限 96 字符）。新目录以双下划线追加时间戳，如 `codex__context-engineering__20261108-120000`；日期与时间之间仍用单连字符。时间戳是独立后缀，不计入 target，不作为专题片段。旧时间戳前的单连字符继续兼容，续查和修订保持原分隔符。工具保留双下划线边界，仅将片段内的空格和单下划线规范成单连字符，不能包含路径分隔符或 Windows 保留名称。主题 ID、每级 slug 和 item.id 保留各自的单连字符。
 - 正式名称本身为中文的对象可通过 --native-target-name 声明例外，仍追加时间戳，内部 item.id 保持英文。不将一般中文研究标题当作目录名。
 - survey 论文归 paper，target 使用 survey-<专题标识>，专题标识可采用论文简称或体现阅读范围；同类型比较使用 compare-<slug>，多篇 survey 比较使用 compare-survey-<slug>。跨类型对象分别维护，来源报告不能作为混合 analysis items。
 - 新建时工具自动追加创建时间；修订后用 stamp-report 更新为最近修订时间。格式为 YYYYMMDD-HHmmss，时区固定 Asia/Shanghai（UTC+08:00），采用 24 小时制并精确到秒。
@@ -70,7 +70,7 @@ stamp-report 核对源、目标、链接属性和重名冲突后，在项目内�
 
 对象调研计划只列对象调研与补查，analysis 计划只列分析主题／问题；跨入口依赖登记对方计划或报告、稳定 ID、采用版本与接受条件，不复制同一范围的计划。研究范围收口、恢复与状态归档直接更新当前文件，不另存 archive/、日期或修订号副本；历史通过 Git 追溯，保存不自动提交或推送。
 
-从 research-reports/<主题名>/plan.md 引用本主题论文报告使用 `paper/<target>__<时间>/report.md`；从分析计划引用调研报告时，调研目录仍按单连字符主题名定位，例如从 `analysis-reports/agent__memory.plan.md` 使用 `../research-reports/agent-memory/paper/<target>__<时间>/report.md`。预期路径先用行内代码，文件存在后再转为实际链接。
+从 research-reports/<主题名>/plan.md 引用本主题论文报告使用 `paper/<target>__<时间>/report.md`；从分析计划引用调研报告时，调研目录也按双下划线主题名定位，例如从 `analysis-reports/agent__memory.plan.md` 使用 `../research-reports/agent__memory/paper/<target>__<时间>/report.md`。预期路径先用行内代码，文件存在后再转为实际链接。
 
 ### 收口与恢复
 

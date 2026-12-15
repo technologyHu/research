@@ -264,8 +264,9 @@ def create_task(workspace, topic, kind, depth="standard", workflow="auto", items
     if dated_existing and previous.get("theme_id") != theme_id:
         raise ValueError("Existing report must retain its registered theme identity")
     if (research_shape or old_analysis_shape) and parts[1] != theme_slug:
-        old_alias = existing_report and not dated_existing and catalog.theme_entry(workspace, parts[1])["id"] == theme_id
-        if not old_alias:
+        if existing_report and parts[1] == "-".join(entry.get("path", [])):
+            theme_slug = parts[1]
+        elif not (existing_report and not dated_existing and catalog.theme_entry(workspace, parts[1])["id"] == theme_id):
             raise ValueError("--output must match the registered theme")
     metadata = {}
     if existing_report:
@@ -287,7 +288,7 @@ def create_task(workspace, topic, kind, depth="standard", workflow="auto", items
             base, legacy_analysis = catalog.analysis_subject(base, entry)
         chosen = native_target_name or target or base
         chosen = chosen or (theme_slug if category == "analysis" else parsed[0]["id"] if items and len(parsed) == 1 else topic)
-        if category == "analysis" and chosen == catalog.analysis_theme(entry):
+        if category == "analysis" and chosen in (theme_id, "-".join(entry["path"])):
             chosen = theme_slug
         target = (theme_slug if category == "analysis" and chosen == theme_slug else
                   native_directory(chosen) if native_target_name else english_directory(chosen, "target"))

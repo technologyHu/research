@@ -22,7 +22,7 @@ python <skills_root>/research-common/scripts/research_task.py show --work-dir <w
 
 create 自动生成带北京时间戳的报告目录，并返回 report_id、theme_id、theme_slug、created_at、updated_at。analysis 使用单层目录，其他类型在完整主题名下按类型和对象组织。create 按类型自动选择 report-root：paper／open-source／product／benchmark 使用 research-reports，analysis 使用 analysis-reports；两个独立入口共用本工具。返回 run_id 和相对于项目根的任务、计划与报告路径。所有中间资料集中在对应报告目录的 `<report-dir>/.tmp/<run-id>/`，包含 owner.json 标记；同名主题产生独立 run，不覆盖旧任务。完整目录模板见 [交付规范](delivery-policy.md)。list 查找当前项目各调研目录内的任务，跳过临时目录内部的源码、下载资料及其他项目任务，可用 `--topic` 筛选。多个任务匹配时明确选择 run_id／work_dir，不自动采用第一项。
 
-后续命令和编辑使用返回的 outline、fields 相对路径，例如 `research-reports/agent-memory/paper/example-paper__20261108-120000/.tmp/<run-id>/outline.json`。受管任务默认 outline.json、fields.json；已有 fields.yaml／fields.yml 由 show 返回实际路径。自动发现时若同时存在多个 fields 配置就报错，不静默选择一份；手工校验可明确传 --fields，但不要为追加对象或字段另建同名配置。受管 outline 始终为 outline.json，旧手工 YAML 计划用检查脚本明确传路径，不伪造 owner。
+后续命令和编辑使用返回的 outline、fields 相对路径，例如 `research-reports/agent__memory/paper/example-paper__20261108-120000/.tmp/<run-id>/outline.json`。受管任务默认 outline.json、fields.json；已有 fields.yaml／fields.yml 由 show 返回实际路径。自动发现时若同时存在多个 fields 配置就报错，不静默选择一份；手工校验可明确传 --fields，但不要为追加对象或字段另建同名配置。受管 outline 始终为 outline.json，旧手工 YAML 计划用检查脚本明确传路径，不伪造 owner。
 
 create 创建调研目录及其 .tmp/ 任务目录，但不创建或覆盖 report.md。按 [目录归类规则](delivery-policy.md#类型与主题归类) 输出到 [交付规范](delivery-policy.md#最终目录) 定义的报告目录；`--theme agent-memory` 指定英文主题，省略时为 general。`--target` 指定本篇报告的研究专题或范围，不要求等于对象 id；未指定时单对象任务默认采用明确给定的英文对象 id。同类型对比任务按需加 compare-。跨类型对象分别创建任务；基于已有成果的分析洞察单独使用 analysis。中文正式名称通过 `--native-target-name 扣子` 明确声明例外，内部仍可使用 `--item coze:product=扣子`。`--topic` 是中文或英文调研标题，不能因此把一般中文描述用作目录；无英文对象 id 时传 --target。`--output` 相对于 `--workspace`，新建位置必须匹配对应入口的扁平主题与带时间后缀的目录结构，已有报告可原地复用。
 
@@ -34,7 +34,7 @@ python <skills_root>/research-common/scripts/research_task.py create --workspace
 
 输出目录为 `research-reports/harness/product/codex__context-engineering__YYYYMMDD-HHmmss/`，成稿保存为其中的 report.md；结构化证据仍使用对象 id codex。`--target` 用双下划线拼接任意数量的非空片段，如 `codex__context-engineering__context-compaction`，片段内用单连字符连接单词，总长不超过 64 字符。双下划线在规范化时保留，片段内的空格和单下划线转成单连字符。同一对象的另一专题可另设 target；续查同一报告时恢复原任务或显式传 --output，已有单连字符及双连字符名称均原样保留。
 
-默认只有一个对象，名称取调研标题；可重复 `--item id[:type]=名称` 明确对象，两个以上自动使用 comparison。同一任务中的 items 使用同一实际类型。分析洞察例如 `--type analysis --theme agent-memory-architecture --target mechanisms__tradeoffs --item architecture:analysis=记忆架构维度`，输出为 `analysis-reports/agent__memory__architecture__mechanisms__tradeoffs__YYYYMMDD-HHmmss/`。主题层级取自注册表，分类中的 theme_id／theme_slug 仍为 agent-memory-architecture；省略专题时不重复主题名。显式 --output 可恢复新旧主题拼接格式；已有报告的主题拼接及日期分隔符在 stamp-report 时保持原样。输入报告记录为来源，不把论文、项目、产品混合为分析对象。create／show 返回 classification，便于核对分类，不代表证据已更新。
+默认只有一个对象，名称取调研标题；可重复 `--item id[:type]=名称` 明确对象，两个以上自动使用 comparison。同一任务中的 items 使用同一实际类型。分析洞察例如 `--type analysis --theme agent-memory-architecture --target mechanisms__tradeoffs --item architecture:analysis=记忆架构维度`，输出为 `analysis-reports/agent__memory__architecture__mechanisms__tradeoffs__YYYYMMDD-HHmmss/`。主题层级取自注册表，theme_id 为 agent-memory-architecture，theme_slug 为 agent__memory__architecture；省略专题时不重复主题名。显式 --output 可恢复新旧主题拼接格式；已有报告的主题拼接及日期分隔符在 stamp-report 时保持原样。输入报告记录为来源，不把论文、项目、产品混合为分析对象。create／show 返回 classification，便于核对分类，不代表证据已更新。
 
 create 若命中已有目录，会同时检查报告摘要和全部受管任务记录，不直接借用第一份任务的 ID。不同主题／专题、不同主文件名、冲突的 ID 或不完整记录会拒绝创建；有意更新同篇对象范围须显式 --output。出现 directory collision 时先核对范围并选择不同 target，不能把同目录错误视为同一报告。出现 being claimed 时等待当前创建完成后重试；强制退出遗留锁的处理见 [身份与创建锁规则](delivery-policy.md#修订引用与稳定标识)。
 

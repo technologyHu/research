@@ -27,7 +27,7 @@ import yaml
 
 # The same catalog is used by the portable task tools and the repository graph.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".agents/skills/research-common/scripts"))
-from research_catalog import LOCAL_REVIEW_LABELS, analysis_subject, has_generated_report_opening, read_registry, normalize_theme, report_metadata_path, split_name
+from research_catalog import LOCAL_REVIEW_LABELS, analysis_subject, has_generated_report_opening, read_registry, normalize_theme, report_metadata_path, split_name, theme_lookup
 
 TYPES = {"paper": "论文", "open-source": "开源项目", "product": "产品",
          "benchmark": "评测", "analysis": "分析洞察"}
@@ -255,11 +255,10 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
     registry = read_registry(root) if "themes.yaml" in input_paths else {}
     if registry:
         source_text["themes.yaml"] = (root / "themes.yaml").read_text(encoding="utf-8-sig")
-    theme_lookup = {normalize_theme(value): entry for entry in registry.values()
-                    for value in [entry["id"], entry["directory"], *entry["aliases"]]}
+    theme_names = theme_lookup(registry)
 
     def registered(value):
-        return theme_lookup.get(normalize_theme(value))
+        return theme_names.get(normalize_theme(value))
 
     def theme_key(group, value):
         entry = registered(value)
@@ -319,12 +318,17 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
         candidates = []
         for entry in registry.values():
             try:
-                analysis_subject(base, entry)
+                _, legacy = analysis_subject(base, entry)
             except ValueError:
                 continue
-            candidates.append(entry)
+            prefix = "-".join(entry["path"]) if legacy else entry["directory"]
+            candidates.append((len(prefix), not legacy, entry["id"]))
         if not declared and candidates:
-            declared = max(candidates, key=lambda entry: len(entry["directory"]))["id"]
+            best = max(rank[:2] for rank in candidates)
+            matches = [key for length, canonical, key in candidates if (length, canonical) == best]
+            if len(matches) != 1:
+                raise ValueError("Ambiguous analysis theme; declare theme_id: " + str(path))
+            declared = matches[0]
         if not declared:
             raise ValueError("Flat analysis report needs a registered theme_id: " + str(path))
         report_candidates[path] = ("analysis", theme_key("analysis-reports", declared))

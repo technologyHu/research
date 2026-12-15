@@ -195,7 +195,7 @@ git diff --cached --stat
 | `docs/`、`scripts/`、`tests/`、`.github/workflows/` | 文档、图谱、工具、测试及工作流 |
 | `.research-graph.json` | 图谱索引范围 |
 
-两类报告都将主题层次压成一个目录名。例如 Agent → Memory → Architecture 在对象调研中写成 `agent-memory-architecture`，在分析洞察中写成 `agent__memory__architecture`。报告专题可以由多个片段组成，例如 `codex__context-engineering__context-compaction`。日期与时间采用北京时间。专题命名、目录改名和旧位置兼容见[交付规范](../.agents/skills/research-common/references/delivery-policy.md#目录命名)。
+两类报告都将主题层次压成一个目录名。报告和计划都用 `__` 连接各级主题，主题名内部保留 `-`。例如 Super Agent → Team Agent 写成 `super-agent__team-agent`。报告专题可以由多个片段组成，例如 `codex__context-engineering__context-compaction`。日期与时间采用北京时间。专题命名、目录改名和旧位置兼容见[交付规范](../.agents/skills/research-common/references/delivery-policy.md#目录命名)。
 
 ### 技能与工具
 

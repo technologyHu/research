@@ -157,7 +157,7 @@ def checked_paths(outline):
         try:
             classification = outline["classification"]
             entry = theme_entry(workspace, outline["theme_id"])
-            if entry["id"] != outline["theme_id"] or entry["id"] != classification["theme"] or entry["directory"] != outline["theme_slug"]:
+            if entry["id"] != outline["theme_id"] or entry["id"] != classification["theme"] or outline["theme_slug"] not in (entry["directory"], "-".join(entry["path"])):
                 raise ValueError("Report theme metadata does not match themes.yaml")
             created, updated = (datetime.fromisoformat(outline[key]) for key in ("created_at", "updated_at"))
             if created.tzinfo is None or updated.tzinfo is None or updated < created:
