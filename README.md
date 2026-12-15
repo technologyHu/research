@@ -15,13 +15,14 @@
 | --- | --- | --- |
 | Agent OS | [HachimoDock 调研：从桌面 Agent 状态跟随到宠物语音控制](research-reports/agent-os/open-source/hachimodock__20261119-203934/report.md) | technologyHu |
 | Agent OS | [Muse Gadget SDK 调研](research-reports/agent-os/open-source/muse-gadget-sdk__20261118-155515/report.md) | technologyHu |
-| Team Agent | [Claude Tag 产品调研：共享任务、组织身份与长期协作](research-reports/team-agent/product/claude-tag__20261109-154839/report.md) | technologyHu |
+| Super Agent / Personal Agent | [Meta Muse 产品调研｜个人目标、周期购物与授权履约](research-reports/super-agent__personal-agent/product/meta-muse__20261111-230907/report.md) | technologyHu |
+| Super Agent / Team Agent | [Claude Tag 产品调研：共享任务、组织身份与长期协作](research-reports/super-agent__team-agent/product/claude-tag__20261109-154839/report.md) | technologyHu |
 
 ### 调研报告排名
 
 | 排名 | 贡献者 | 报告数 |
 | --- | --- | --- |
-| 1 | technologyHu | 3 |
+| 1 | technologyHu | 4 |
 
 ## 分析洞察报告总览
 
@@ -36,8 +37,9 @@
 | 主题计划 | 类别 | 状态 |
 | --- | --- | --- |
 | [Agent OS](research-reports/agent-os/plan.md) | 调研 | 进行中 |
-| [Personal Agent](research-reports/personal-agent/plan.md) | 调研 | 草案 |
-| [Team Agent](research-reports/team-agent/plan.md) | 调研 | 进行中 |
+| [Super Agent / Benchmark](research-reports/super-agent__benchmark/plan.md) | 调研 | 进行中 |
+| [Super Agent / Personal Agent](research-reports/super-agent__personal-agent/plan.md) | 调研 | 进行中 |
+| [Super Agent / Team Agent](research-reports/super-agent__team-agent/plan.md) | 调研 | 进行中 |
 
 ## 调研图谱
 
