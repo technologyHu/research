@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1456" height="1064" viewBox="0 0 1456 1064" role="img" aria-labelledby="title desc"><title id="title">HachimoDock 部署及调用关系</title><desc id="desc">用户在电脑设备页给每个编程 Agent 绑定宠物形象并选择跟随目标。用户在小屏宠物主界面上下拨动摇杆查看当前 Agent 的会话，长按 SW2 和当前形象聊天。示例中 Codex 绑定角色 B、Claude 绑定角色 A，小屏当前跟随 Codex。两个角色可共用同一个 LLM。每次只把当前角色的人设和对话内容传给 LLM，回复文本及该角色的音色、语速传给 TTS。用户电脑运行外部编程 Agent 客户端和 Pet Manager。PC Pet Manager 内的语音 Agent 调用 ASR、LLM 和 TTS，家居指令经本机米家工具发往米家云。</desc><defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#456575"/></marker><marker id="b" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#1d665c"/></marker></defs><rect width="1456" height="1064" fill="#fafbf9"/>
+<text x="36" y="56" font-family="Microsoft YaHei, sans-serif" font-size="35" fill="#183440" font-weight="700">HachimoDock 的形象绑定、Agent 跟随与宠物对话</text>
+<text x="38" y="91" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#263e4d" font-weight="400">示例中，小屏显示 Codex 的任务状态。和角色 B 聊天时，语音 Agent 将 B 的人设传给 LLM，将 B 的音色和语速传给 TTS。</text>
+<rect data-graph-role="container" x="418" y="119" width="502" height="828" rx="19" fill="#eef3f8" stroke="#9eb4c6" stroke-width="1.5"/>
+<text x="441" y="158" font-family="Microsoft YaHei, sans-serif" font-size="25" fill="#284d6c" font-weight="700">用户电脑</text>
+<text x="719" y="157" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#263e4d" font-weight="400">Windows / macOS</text>
+<rect x="442" y="178" width="448" height="89" rx="14" fill="#ffffff" stroke="#a7b9ca" stroke-width="1.5"/>
+<text x="462" y="214" font-family="Microsoft YaHei, sans-serif" font-size="23" fill="#284d6c" font-weight="700">外部编程 Agent 客户端</text>
+<text x="462" y="245" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#263e4d" font-weight="400">Codex、Claude Code 等 · 执行任务并维护会话</text>
+<rect data-graph-role="container" x="442" y="349" width="448" height="572" rx="14" fill="#ffffff" stroke="#869fb8" stroke-width="1.5"/>
+<text x="464" y="387" font-family="Microsoft YaHei, sans-serif" font-size="26" fill="#284d6c" font-weight="700">PC Pet Manager</text>
+<g>
+  <text font-family="Microsoft YaHei, sans-serif" x="464" y="415" font-size="17" fill="#284d6c">设备页 →「Agent与形象」</text>
+  <rect x="460" y="429" width="410" height="87" rx="9" fill="#f4f7fa" stroke="#b5c6d4"/>
+  <text font-family="Microsoft YaHei, sans-serif" x="474" y="456" font-size="18" font-weight="700" fill="#284d6c">绑定形象</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="566" y="456" font-size="16" fill="#263e4d">在各 Agent 行点「更换形象」→「确认」</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="474" y="494" font-size="18" fill="#284d6c">Codex → 角色 B</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="665" y="494" font-size="18" fill="#284d6c">Claude → 角色 A</text>
+  <rect x="460" y="525" width="410" height="82" rx="9" fill="#eaf1f7" stroke="#9eb4c6"/>
+  <text font-family="Microsoft YaHei, sans-serif" x="474" y="552" font-size="18" font-weight="700" fill="#284d6c">选择跟随</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="566" y="552" font-size="16" fill="#263e4d">在目标行点「跟随」→「确认跟随」</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="474" y="586" font-size="18" fill="#284d6c">当前选中 Codex</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="628" y="586" font-size="17" fill="#263e4d">→ 小屏显示它的会话状态</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="466" y="632" font-size="16" fill="#263e4d">通过 Wi-Fi 切换跟随目标时，小屏保留当前形象。</text>
+</g>
+<g transform="translate(0 228)"><rect x="462" y="437" width="407" height="231" rx="14" fill="#e6f4ee" stroke="#8cbaa8" stroke-width="1.5"/></g>
+<g transform="translate(0 228)"><text x="483" y="478" font-family="Microsoft YaHei, sans-serif" font-size="23" fill="#1d665c" font-weight="700">宠物实时对话 · 语音 Agent</text></g>
+<g>
+  <text font-family="Microsoft YaHei, sans-serif" x="482" y="740" font-size="17" fill="#263e4d">每次对话只载入小屏当前角色的配置</text>
+  <rect x="480" y="754" width="370" height="36" rx="5" fill="#f7faf8" stroke="#c6d9cc"/>
+  <text font-family="Microsoft YaHei, sans-serif" x="493" y="778" font-size="17" fill="#52646e">角色 A</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="626" y="778" font-size="17" fill="#52646e">人设 A</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="711" y="778" font-size="17" fill="#52646e">音色 A、语速 A</text>
+  <rect x="480" y="795" width="370" height="38" rx="5" fill="#1d665c"/>
+  <text font-family="Microsoft YaHei, sans-serif" x="493" y="820" font-size="17" font-weight="700" fill="#fff">角色 B · 当前</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="626" y="820" font-size="17" fill="#fff">人设 B</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="711" y="820" font-size="17" fill="#fff">音色 B、语速 B</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="482" y="865" font-size="17" fill="#263e4d">语音 Agent 按需调用本机的米家工具。</text>
+</g>
+<path d="M556 345 V272" stroke="#456575" fill="none" stroke-width="2.2"  marker-end="url(#a)"/>
+<text x="566" y="312" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#263e4d" font-weight="400">确认后提交输入</text>
+<path d="M746 271 V345" stroke="#456575" fill="none" stroke-width="2.2"  marker-end="url(#a)"/>
+<text x="757" y="312" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#263e4d" font-weight="400">会话状态</text>
+<g>
+  <rect data-graph-role="container" x="32" y="351" width="276" height="474" rx="16" fill="#e6f3eb" stroke="#92b49e" stroke-width="1.5"/>
+  <text font-family="Microsoft YaHei, sans-serif" x="52" y="388" font-size="18" fill="#1d665c" font-weight="700">桌上的实体终端</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="52" y="425" font-size="21" fill="#214737" font-weight="700">HachimoDock 宠物小屏</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="52" y="461" font-size="18" fill="#263e4d">宠物主界面 · 默认按键</text>
+  <rect x="48" y="481" width="244" height="128" rx="9" fill="#fff" stroke="#bdcfc4"/>
+  <text font-family="Microsoft YaHei, sans-serif" x="62" y="513" font-size="20" fill="#1d665c" font-weight="700">上下拨动摇杆</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="62" y="546" font-size="18" fill="#263e4d">切换当前 Agent 的会话气泡</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="62" y="576" font-size="17" fill="#52646e">例：查看另一条 Codex 会话</text>
+  <rect x="48" y="625" width="244" height="140" rx="9" fill="#fff" stroke="#bdcfc4"/>
+  <text font-family="Microsoft YaHei, sans-serif" x="62" y="658" font-size="20" fill="#1d665c" font-weight="700">长按 SW2</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="62" y="691" font-size="18" fill="#263e4d">和当前角色 B 开始实时对话</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="62" y="722" font-size="17" fill="#52646e">对话中摇杆上下回看字幕</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="62" y="748" font-size="17" fill="#52646e">再次长按 SW2 结束对话</text>
+  <text font-family="Microsoft YaHei, sans-serif" x="52" y="799" font-size="17" fill="#214737">小屏呈现动画、字幕并播放语音</text>
+</g>
+<g transform="translate(0 228)"><path d="M312 453 H437" stroke="#456575" fill="none" stroke-width="2.2"  marker-end="url(#a)"/></g>
+<g transform="translate(0 228)"><text x="321" y="440" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#263e4d" font-weight="400">按键、录音</text></g>
+<g transform="translate(0 228)"><path d="M438 567 H313" stroke="#456575" fill="none" stroke-width="2.2"  marker-end="url(#a)"/></g>
+<g transform="translate(0 228)"><text x="314" y="591" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#263e4d" font-weight="400">状态与回复</text></g>
+<g transform="translate(0 228)"><text x="37" y="661" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#316350" font-weight="700">终端与电脑的连接</text></g>
+<g transform="translate(0 228)"><text x="37" y="693" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#263e4d" font-weight="400">语音走 USB；状态也可走局域网 Wi-Fi</text></g>
+<rect data-graph-role="container" x="1104" y="119" width="306" height="828" rx="19" fill="#f4f1f8" stroke="#c1b6d0" stroke-width="1.5"/>
+<text x="1126" y="158" font-family="Microsoft YaHei, sans-serif" font-size="23" fill="#55416f" font-weight="700">可远程调用的服务</text>
+<rect x="1122" y="185" width="270" height="70" rx="10" fill="#fff" stroke="#c9bfd4" stroke-width="1.5"/>
+<text x="1136" y="213" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#55416f" font-weight="700">编程 Agent 的模型</text>
+<text x="1136" y="239" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#263e4d" font-weight="400">客户端按自身配置请求推理</text>
+<path d="M894 222 H1117" stroke="#456575" fill="none" stroke-width="2.2"  marker-end="url(#a)"/>
+<text x="946" y="210" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#263e4d" font-weight="400">请求推理</text>
+<g transform="translate(0 228)"><rect x="1122" y="335" width="270" height="70" rx="10" fill="#fff" stroke="#c9bfd4" stroke-width="1.5"/></g>
+<g transform="translate(0 228)"><text x="1136" y="363" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#55416f" font-weight="700">语音识别 · ASR</text></g>
+<g transform="translate(0 228)"><text x="1136" y="389" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#263e4d" font-weight="400">返回本轮转写文本</text></g>
+<g transform="translate(0 228)"><rect x="1122" y="424" width="270" height="70" rx="10" fill="#fff" stroke="#c9bfd4" stroke-width="1.5"/></g>
+<g transform="translate(0 228)"><text x="1136" y="452" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#55416f" font-weight="700">LLM</text></g>
+<g transform="translate(0 228)"><text x="1136" y="478" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#263e4d" font-weight="400">角色 A、B 共用同一对话大模型</text></g>
+<g transform="translate(0 228)"><rect x="1122" y="520" width="270" height="70" rx="10" fill="#fff" stroke="#c9bfd4" stroke-width="1.5"/></g>
+<g transform="translate(0 228)"><text x="1136" y="548" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#55416f" font-weight="700">米家云</text></g>
+<g transform="translate(0 228)"><text x="1136" y="574" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#263e4d" font-weight="400">接受控制请求，提供属性回读</text></g>
+<g transform="translate(0 228)"><rect x="1122" y="628" width="270" height="70" rx="10" fill="#fff" stroke="#c9bfd4" stroke-width="1.5"/></g>
+<g transform="translate(0 228)"><text x="1136" y="656" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#55416f" font-weight="700">语音合成 · TTS</text></g>
+<g transform="translate(0 228)"><text x="1136" y="682" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#263e4d" font-weight="400">按该角色的声音设置朗读回复文本</text></g>
+<g transform="translate(0 228)"><path d="M873 492 H920 Q934 492 944 430.5 T970 369 H1116" stroke="#1d665c" fill="none" stroke-width="2.2"  marker-end="url(#b)"/></g>
+<g transform="translate(0 228)"><text x="980" y="359" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#1d665c" font-weight="700">① 送识别音频</text></g>
+<g transform="translate(0 228)"><path d="M873 535 H920 Q934 535 944 497 T970 459 H1116" stroke="#1d665c" fill="none" stroke-width="2.2"  marker-end="url(#b)"/></g>
+<g transform="translate(0 228)"><text x="965" y="449" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#1d665c" font-weight="700">② 人设 B＋上下文</text></g>
+<g transform="translate(0 228)"><path d="M873 576 H920 Q934 576 944 565.5 T970 555 H1116" stroke="#1d665c" fill="none" stroke-width="2.2"  marker-end="url(#b)"/></g>
+<g transform="translate(0 228)"><text x="927" y="545" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#1d665c" font-weight="700">③ 经米家工具写入 / 回读</text></g>
+<g transform="translate(0 228)"><path d="M873 627 H920 Q934 627 944 644 T970 661 H1116" stroke="#1d665c" fill="none" stroke-width="2.2"  marker-end="url(#b)"/></g>
+<g transform="translate(0 228)"><text x="959" y="651" font-family="Microsoft YaHei, sans-serif" font-size="16" fill="#1d665c" font-weight="700">④ 音色 B、语速 B</text></g>
+<g transform="translate(0 228)"><rect x="1118" y="753" width="283" height="53" rx="10" fill="#fcf0e1" stroke="#d8b485" stroke-width="1.5"/></g>
+<g transform="translate(0 228)"><text x="1135" y="786" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#75502c" font-weight="700">家中的目标设备 · 米家灯</text></g>
+<g transform="translate(0 228)"><path d="M1394 555 H1432 V779 H1405" stroke="#456575" fill="none" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#a)"/></g>
+<g transform="translate(0 228)"><text x="36" y="775" font-family="Microsoft YaHei, sans-serif" font-size="19" fill="#1d665c" font-weight="700">语音 Agent 的一次对话</text></g>
+<g transform="translate(0 228)"><text x="36" y="805" font-family="Microsoft YaHei, sans-serif" font-size="19" fill="#263e4d" font-weight="400">① 识别 → ② 决策 → ③ 需要时执行工具 → ④ 合成。普通聊天从决策直接进入合成。</text></g>
+</svg>
