@@ -325,11 +325,12 @@
     "https://www.anthropic.com/news/introducing-claude-tag"
   ],
   "theme_id": "team-agent",
-  "theme_name": "Team Agent",
+  "theme_name": "Super Agent / Team Agent",
   "theme_path": [
+    "super-agent",
     "team-agent"
   ],
-  "theme_slug": "team-agent",
+  "theme_slug": "super-agent__team-agent",
   "update": {
     "added_sections": [],
     "allow_files": [],
