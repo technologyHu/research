@@ -7,7 +7,7 @@ description: 为主题计划或已有调研追加对象，按同类型、跨类�
 
 先读 [路由规则](../research-common/references/routing.md) 并核对已有成果，明确新增内容的性质，再决定修改哪个任务。仅维护主题计划时按 [主题计划维护](../research-common/references/theme-planning.md) 去重、登记任务／来源和验收、记录修订后结束，不要求 outline、fields 或 .tmp 存在。
 
-用户只要求登记主题或子主题时，更新 `themes.yaml` 并校验后结束。计划追加按 [纳入条件](../research-common/references/theme-planning.md#计划纳入条件) 接收具体任务、既有报告或用户明确指定加入计划的对象。追加计划对象时先登记实际类型，并按 [类型评估规则](../research-common/references/theme-planning.md#权威性影响力与优先级) 核对可用证据再排序。资料不足时，在任务表标明评估待核实、优先级待定。主题问题关联取自现有已确认条目，无对应项时留空。
+用户只要求登记主题或子主题时，更新 `themes.yaml` 并校验后结束。计划追加按 [纳入条件](../research-common/references/theme-planning.md#计划纳入条件) 接收具体任务、既有报告或用户明确指定加入计划的对象。追加前核对待调研项与已有成果；新任务沿用现有分类轴、比较列及组内排序，为独立目标分配新任务 ID，保留已有对象 ID。追加计划对象时先登记实际类型，并按 [类型评估规则](../research-common/references/theme-planning.md#权威性影响力与优先级) 核对可用证据再排序。按现有传播、使用或复用证据给出影响力档位，具体缺口随行说明。影响力和优先级分别判断。缺少可归属的影响证据时填「待核实」，尚不能判断调研次序时才填「待定」。主题问题关联取自现有已确认条目，无对应项时留空。
 
 ## 先分流追加内容
 

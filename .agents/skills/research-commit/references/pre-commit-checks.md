@@ -39,7 +39,7 @@ python -B <skills_root>/research-common/scripts/validate_report.py <snapshot-rep
 
 ## 清理与阻塞处理
 
-对本轮已结束且应清理的任务，沿用 [保存与清理规则](../../research-common/references/delivery-policy.md#最终检查与清理)。需要时运行 `cleanup-plan --work-dir <actual-work-dir>`，检查真实回执、精确目录和清单；它只预览，不执行删除，也不是授权凭据。
+对本轮已结束且应清理的任务，沿用 [保存与清理规则](../../research-common/references/delivery-policy.md#最终检查与清理)。需要时运行 `cleanup-plan --work-dir <actual-work-dir>`，检查真实回执、精确目录和清单；它只预览，不执行删除，也不是授权凭据。已被同篇新版报告替代的旧任务按[替代检查](../../research-common/references/task-management.md#已被新版报告替代的旧任务)使用 `--superseded-by <current-work-dir>`，不拿旧任务重写或重新校验最新报告。
 
 已有覆盖该范围的有效授权时直接执行清理并复查，无需重复确认。缺少授权时先完成其余可执行检查，再一次列出待清理精确范围、保留项和实际阻塞；取得授权后只处理该范围。用户明确保留时登记原因，不能把未知目录或其他任务当作垃圾删除。工作区命名锁正被占用时等待，不把锁当作可清理任务。
 

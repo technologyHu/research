@@ -13,7 +13,7 @@ import sys
 import tempfile
 import uuid
 
-from research_context import delivery_config, light_fingerprint, render_report_note, report_context, report_metadata_bytes, researcher_name
+from research_context import delivery_config, digest, light_fingerprint, render_report_note, report_context, report_context_with_inputs, report_metadata_bytes, researcher_name
 import validate_report
 import validate_results
 import research_update
@@ -602,24 +602,111 @@ def verify_task(work_dir):
     return {"verified": True, **receipt}
 
 
-def cleanup_plan(work_dir):
-    path, owner, outline = open_task(work_dir)
+def verified_delivery(path, outline):
+    """Require the task's current research and delivered files to match its receipt."""
     receipt = json.loads((path / "verified.json").read_text(encoding="utf-8"))
+    if not isinstance(receipt, dict):
+        raise ValueError("Verification receipt must be a JSON object")
     if outline.get("path_mode") == MODE and isinstance(receipt.get("output_dir"), str):
         receipt["output_dir"] = str((Path(outline["workspace"]) / receipt["output_dir"]).resolve())
     context = report_context(path / "outline.json")
     check = validate_report.validate(outline["output_dir"], outline_path=path / "outline.json")
     if not check["valid"] or receipt.get("run_id") != outline["run_id"] or receipt.get("research_digest") != context["research_digest"] or receipt.get("output_dir") != outline["output_dir"] or receipt.get("files") != output_hashes(outline["output_dir"]):
         raise ValueError("Research or delivered files changed since verification; verify again")
+    return receipt, context
+
+
+def cleanup_identity(outline):
+    """Supersession is limited to owned, dated runs of the same local report."""
+    _, errors = checked_paths(outline)
+    if errors:
+        raise ValueError("; ".join(errors))
+    if outline.get("directory_layout") != "dated-flat" or outline.get("task_layout") != LOCAL_LAYOUT:
+        raise ValueError("Superseded cleanup requires dated report-local tasks with a stable report identity")
+    return {key: outline[key] for key in ("workspace", "output_dir", "report_id", "created_at", "theme_id", "classification")} | {
+        "report": delivery_config(outline)["report"],
+    }
+
+
+def run_time(run_id):
+    if not re.fullmatch(r"\d{8}t\d{6}z-[a-f0-9]{8}", run_id):
+        raise ValueError("Superseded cleanup needs a timestamped run ID")
+    return datetime.strptime(run_id.split("-")[0], "%Y%m%dt%H%M%Sz").replace(tzinfo=timezone.utc)
+
+
+def historical_receipt(path, outline):
+    """Check old evidence without comparing an obsolete report to the current delivery.
+
+    stamp-report only rewrites project paths and updated_at in sibling inputs.
+    Reverse those changes in memory, then require the original receipt's digest.
+    Other evidence/scope edits remain an error; no historic receipt is refreshed.
+    """
+    from research_revision import project_strings
+
+    receipt = json.loads((path / "verified.json").read_text(encoding="utf-8"))
+    context, inputs = report_context_with_inputs(path / "outline.json")
+    if (not isinstance(receipt, dict) or receipt.get("run_id") != outline["run_id"]
+            or receipt.get("completion") not in {"complete", "partial"}
+            or receipt["completion"] != context["completion"]):
+        raise ValueError("Old task needs its own completed or partial verification receipt")
+    files = receipt.get("files")
+    report = delivery_config(outline)["report"]
+    if (not isinstance(files, dict) or report not in files
+            or not all(isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value) for value in files.values())):
+        raise ValueError("Old verification receipt has no valid delivered-file hashes")
+    previous = receipt.get("output_dir")
+    if not isinstance(previous, str) or not previous or Path(previous).is_absolute():
+        raise ValueError("Old verification receipt needs a project-relative report directory")
+    workspace, output = Path(outline["workspace"]), Path(outline["output_dir"])
+    previous_output = (workspace / previous).resolve()
+    no_links(previous_output, workspace)
+    previous_base, previous_time = catalog.split_name(previous_output.name)
+    if (previous_output.parent != output.parent or previous_base != catalog.split_name(output.name)[0]
+            or previous_time is None
+            or not datetime.fromisoformat(outline["created_at"]) <= datetime.fromisoformat(previous_time) <= datetime.fromisoformat(outline["updated_at"])):
+        raise ValueError("Old verification receipt does not belong to an earlier version of this report")
+    inputs = project_strings(inputs, relative(output, workspace), relative(previous_output, workspace))
+    inputs["outline"]["updated_at"] = previous_time
+    if receipt.get("research_digest") != digest(inputs):
+        raise ValueError("Old research changed beyond report renaming; review it before superseded cleanup")
+    return receipt, context
+
+
+def cleanup_plan(work_dir, superseded_by=None):
+    path, owner, outline = open_task(work_dir)
+    successor = None
+    if superseded_by is None:
+        receipt, context = verified_delivery(path, outline)
+    else:
+        current_path, _, current_outline = open_task(superseded_by)
+        if path == current_path:
+            raise ValueError("A task cannot supersede itself")
+        if cleanup_identity(outline) != cleanup_identity(current_outline):
+            raise ValueError("Superseding task must belong to the same report identity and output directory")
+        if run_time(current_outline["run_id"]) <= run_time(outline["run_id"]):
+            raise ValueError("Superseding task must be strictly newer than the old task")
+        current_plan = cleanup_plan(current_path)
+        summary = catalog.report_summary(Path(outline["output_dir"]) / delivery_config(outline)["report"])
+        if summary.get("run_id") != current_outline["run_id"] or summary.get("report_id") != outline["report_id"]:
+            raise ValueError("Superseding task must be the verified author of the current report")
+        receipt, context = historical_receipt(path, outline)
+        successor = {"work_dir": str(current_path), "run_id": current_outline["run_id"],
+                     "report_id": current_outline["report_id"], "plan_id": current_plan["plan_id"],
+                     "completion": current_plan["completion"]}
     inventory = []
     for entry in sorted(path.rglob("*")):
         if entry.is_file():
             info = entry.stat()
             inventory.append({"path": entry.relative_to(path).as_posix(), "size": info.st_size, "mtime_ns": info.st_mtime_ns})
-    encoded = json.dumps({"run_id": outline["run_id"], "owner_token": owner["token"], "receipt": receipt, "inventory": inventory}, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    seal = {"run_id": outline["run_id"], "owner_token": owner["token"], "receipt": receipt, "inventory": inventory}
+    if successor is not None:
+        seal["superseded_by"] = successor
+    encoded = json.dumps(seal, sort_keys=True, ensure_ascii=False).encode("utf-8")
     return {"eligible": True, "requires_confirmation": True, "plan_id": hashlib.sha256(encoded).hexdigest(),
             "work_dir": str(path), "preserve_output_dir": outline["output_dir"], "completion": context["completion"],
             "files_to_remove": len(inventory), "bytes_to_remove": sum(entry["size"] for entry in inventory),
+            "cleanup_basis": "superseded" if successor is not None else "current",
+            **({"superseded_by": successor} if successor is not None else {}),
             "note": "Plan only; eligible is not permission to delete. Obtain user confirmation for this exact task directory, then recheck plan_id and promptly use the native filesystem workflow. No files were deleted."}
 
 
@@ -651,6 +738,8 @@ def main():
         cmd.add_argument("--work-dir", required=True, type=Path)
         if name == "promote":
             cmd.add_argument("--field", action="append", dest="fields")
+        if name == "cleanup-plan":
+            cmd.add_argument("--superseded-by", type=Path, help="Verified newer task for the same report; checks historical evidence and current delivery without rewriting either")
         if name == "begin-update":
             cmd.add_argument("--section", action="append", dest="sections")
             cmd.add_argument("--add-section", action="append", dest="added")
@@ -762,7 +851,7 @@ def main():
         elif args.command == "verify":
             result = verify_task(args.work_dir)
         else:
-            result = cleanup_plan(args.work_dir)
+            result = cleanup_plan(args.work_dir, args.superseded_by)
         workspace = args.workspace.resolve() if args.command in {"create", "list", "themes", "init-themes", "add-theme"} else Path(open_task(args.work_dir)[2]["workspace"])
         print(json.dumps(display_paths(result, workspace), ensure_ascii=False, indent=2))
         return 0

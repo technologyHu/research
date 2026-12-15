@@ -11,7 +11,7 @@ description: 调研 benchmark、评测数据集或评估体系，分析任务、
 
 - 接收已明确的对象与问题，将本类型维度用于当前 fields；需要执行和成稿时可分别使用 [research-deep](../research-deep/SKILL.md) 与 [research-report](../research-report/SKILL.md)，不回调顶层入口。
 - 用户直接调用本技能时，按 [共用计划规则](../research-common/references/theme-planning.md) 明确问题与范围，固定类型为 `benchmark`，再按需使用执行与成稿子技能；不重复进行类型路由，也不回调顶层入口。
-- 单对象和对比均适用。用户仅要某个维度或计划时，按该范围裁剪。
+- 单对象和对比均适用。编制候选清单或比较多个评测时，从[评测选型表](references/selection-criteria.md#评测选型表)选取与本次决策有关的列。
 
 ## 类型重点
 

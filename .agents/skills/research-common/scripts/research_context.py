@@ -173,6 +173,11 @@ def validate_light(outline_path, fingerprints_only=False):
 
 
 def report_context(outline_path, fields_path=None):
+    return report_context_with_inputs(outline_path, fields_path)[0]
+
+
+def report_context_with_inputs(outline_path, fields_path=None):
+    """Return the checked context and exact inputs sealed by research_digest."""
     outline_path = Path(outline_path)
     outline = results.load_document(outline_path)
     delivery = delivery_config(outline)
@@ -259,7 +264,7 @@ def report_context(outline_path, fields_path=None):
             if source["url"] in source_urls and (source["url"], source["accessed_at"]) in current_sources:
                 inherited.append(source)
         context["derived_from"] = {"run_id": origin["run_id"], "sources": inherited}
-    return context
+    return context, payload
 
 
 def safe_text(value):

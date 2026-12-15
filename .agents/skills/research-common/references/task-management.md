@@ -155,6 +155,20 @@ python <skills_root>/research-common/scripts/research_task.py cleanup-plan --wor
 
 该命令验证目录归属、当前结果、报告及历史检查记录，任何一方变化均需重新 verify。返回待删任务相对路径、保留的报告相对路径、文件数、字节数、plan_id 和 requires_confirmation，不执行删除。eligible 仅表示技术条件满足，不能代替用户确认。
 
+### 已被新版报告替代的旧任务
+
+旧任务已完成，但同篇报告被后续任务修订时，不用旧任务重新 verify 最新正文，也不运行 sync-report-note 把报告改回旧说明。显式指定当前报告对应的已验证新任务：
+
+```text
+python <skills_root>/research-common/scripts/research_task.py cleanup-plan --work-dir <old_work_dir> --superseded-by <current_work_dir>
+```
+
+此模式只接受同一报告目录下、带稳定报告身份的 dated-flat／report-local 任务。两者的 report_id、最初创建时间、主题、类型、target 和主文件名须一致；新任务的 run_id 时间须严格晚于旧任务，并与当前报告元数据的 run_id 一致。无法区分先后的同秒任务不自动认定替代关系。新任务仍须通过默认清理检查，报告、附件、证据及回执均保持有效；部分完成的报告保留实际缺口，不变为完整。
+
+旧任务须有自己的完整或部分完成回执，且证据仍与历史散列一致。检查只在内存中还原 stamp-report 对项目路径和 updated_at 的同步，再核对旧 research_digest，不写回旧配置、回执、报告或附件。旧证据、研究范围等发生额外变化，回执缺失或身份冲突时拒绝；不能把未完成工作按旧任务丢弃。无法还原的旧布局或自定义改名仍保留并说明缺口。
+
+返回 cleanup_basis=superseded 和 superseded_by，清理目标仍仅为 old_work_dir。plan_id 同时绑定旧任务清单及新任务的清理依据。清理前同步主题计划并按原规则确认、复查；同范围已有明确授权不重复询问。先逐个清理旧任务，保留新任务及其有效回执直到最后，再按默认模式检查并清理新任务。
+
 向用户展示具体清理范围并取得确认后，重新运行该命令；plan_id 未变即可立即按 [交付规范](delivery-policy.md) 用原生文件操作删除精确任务目录并检查结果。同范围已有明确确认时不重复询问；计划变化、用户仍需补查或要求保留时不直接删除。不要为保存预览而向任务目录写入新文件，否则清单变化会使 plan_id 改变。检查被拒绝时不得换工具规避。
 
 ## 报告修订时间与目录更新
