@@ -1,5 +1,4 @@
 ---
-schema_version: 3
 kind: research
 report_id: report-b46e17ec52294942a10546ef7600a9a0
 title: Codex 整体架构：客户端、Agent 核心与执行环境
@@ -15,14 +14,9 @@ categories:
 items:
 - id: codex
   name: Codex
-  type: product
-  version: 3dbc6f86570ec10aaf1df2b1011912d47274622b
-  completion: complete
 status: complete
-revision: 2
 created_at: '2026-11-19T09:44:24+08:00'
 updated_at: '2026-12-17T15:16:40+08:00'
-researcher: technologyHu
 non_core_gaps:
 - item_id: codex
   question: 补充问题
@@ -56,6 +50,12 @@ delivery:
     reason: 历史删除受策略拒绝，原样保留
   - path: assets/codex-03-access-and-processes.fireworks.svg
     reason: 历史删除受策略拒绝，原样保留
+created_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
+updated_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
 ---
 # Codex 整体架构：客户端、Agent 核心与执行环境
 
