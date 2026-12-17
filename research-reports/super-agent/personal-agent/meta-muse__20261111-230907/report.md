@@ -8,7 +8,10 @@ target: meta-muse
 related_themes: []
 perspectives:
 - product
-categories: []
+categories:
+- 主动跟进
+- 生活事务代办
+- 授权与人工接手
 items:
 - completion: partial
   id: meta-muse
@@ -26,7 +29,7 @@ core_gaps:
   reason: 本轮未使用合资格测试账号、受控付款和商家订单环境。跨天偏好复用、缺货处理、含配送费总价、接单回执与重复提交仍待实测。
 run_id: 20261111t145715z-78702444
 workflow: full
-research_digest: a8a4b5336518af9ff1ad7fad352d4eb650bec0178197d055649e188aa8d36e74
+research_digest: aaea05c9a22f986e368ea54022f22eaf9e3b135b9dad27448bbcf3b39aa4e452
 ---
 # Meta Muse 产品调研｜个人目标、周期购物与授权履约
 
