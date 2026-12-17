@@ -275,6 +275,8 @@ def create_task(workspace, topic, kind, depth="standard", workflow="auto", items
     else:
         entry = catalog.theme_entry(workspace, theme_value)
     theme_id, theme_slug = entry["id"], entry["directory"]
+    if category != "analysis" and not existing_report:
+        catalog.require_research_leaf(entry)
     if dated_existing and previous.get("theme_id") != theme_id:
         raise ValueError("Existing report must retain its registered theme identity")
     canonical_tree = not output or tuple(entry.get("path", ())) == parts[1:-1]

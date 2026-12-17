@@ -12,7 +12,7 @@ archived_at: null
 
 # <主题名称>调研计划
 
-分析计划使用 analysis-plan。对象调研按[视角与分类](markdown-metadata.md)选列，分析计划按需改用分析对象和来源。
+对象调研模板仅用于已登记的叶子主题。父主题导航由 README 自动生成。任意层级均可使用分析计划，文档头的 kind 改为 analysis-plan。对象调研按[视角与分类](markdown-metadata.md)选列，分析计划按需改用分析对象和来源。
 
 ## 研究范围与分类
 

@@ -1,4 +1,4 @@
-"""v2 report behavior, from multi-perspective creation through revision."""
+"""Tree report behavior, from multi-perspective creation through revision."""
 import unittest
 from pathlib import Path
 
@@ -9,17 +9,20 @@ from research_revision import stamp_report
 
 
 class ReportFrontMatter(unittest.TestCase):
-    setUp = fixtures.TaskWorkflow.setUp
+    def setUp(self):
+        fixtures.TaskWorkflow.setUp(self)
+        task.catalog.register_theme(self.workspace, "harness-example", "example", "示例子主题", "harness")
+
     create = fixtures.TaskWorkflow.create
     populate = fixtures.TaskWorkflow.populate
     write_report = fixtures.TaskWorkflow.write_report
 
     def test_multi_view_round_trip(self):
         views = ["paper", "open-source", "benchmark"]
-        job = self.create(theme="agent-memory", items=["iptc=I-PTC"], perspectives=views,
+        job = self.create(theme="harness-example", items=["iptc=I-PTC"], perspectives=views,
                           categories=["方法优化", "Benchmark"], related_themes=["harness"])
         work, _, report = self.write_report(job)
-        self.assertEqual(report.parent.parent.relative_to(self.workspace).as_posix(), "research-reports/agent/memory")
+        self.assertEqual(report.parent.parent.relative_to(self.workspace).as_posix(), "research-reports/harness/example")
         self.assertFalse(task.catalog.report_metadata_path(report).exists())
         data, body = front.split(report.read_text(encoding="utf8"))
         self.assertEqual(data["perspectives"], views)
@@ -71,10 +74,33 @@ class ReportFrontMatter(unittest.TestCase):
         self.assertEqual(task.open_task(job["work_dir"])[2]["report_format"], 3)
 
     def test_restoring_report_without_item_uses_stable_identity(self):
-        _, _, report = self.write_report(self.create(theme="harness-ptc", items=["codex=Codex"],
+        _, _, report = self.write_report(self.create(theme="harness-example", items=["codex=Codex"],
                                                       target="ptc-implementation"))
         self.assertEqual(report.parent.name, "codex__ptc-implementation__20261108-120000")
         restored = self.create(output=report.parent)
         self.assertEqual(task.open_task(restored["work_dir"])[2]["items"][0]["id"], "codex")
         with self.assertRaisesRegex(ValueError, "different objects"):
             self.create(output=report.parent, items=["other=Other"])
+
+    def test_leaf_status_comes_from_registry_not_disk(self):
+        registry = task.catalog.read_registry(self.workspace)
+        self.assertFalse(registry["harness"]["is_leaf"])
+        self.assertTrue(registry["harness-example"]["is_leaf"])
+        for kind in front.VIEWS:
+            with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, "叶子主题.*harness-example"):
+                task.create_task(self.workspace, "专题", kind, theme="harness", target="demo")
+        with self.assertRaisesRegex(ValueError, "叶子主题"):
+            self.create(output="research-reports/harness/paper/demo__20261108-120000")
+        self.assertFalse((self.workspace / "research-reports").exists())
+        job = task.create_task(self.workspace, "综合分析", "analysis", theme="harness", target="routes")
+        self.assertEqual(Path(job["output_dir"]).parent, self.workspace / "analysis-reports/harness")
+
+    def test_new_registered_child_requires_reclassification_of_parent_work(self):
+        work, _, report = self.write_report(self.create(theme="harness-example"))
+        original = report.read_bytes()
+        task.catalog.register_theme(self.workspace, "example-cost", "cost", "成本", "harness-example")
+        self.assertFalse(task.catalog.theme_entry(self.workspace, "harness-example")["is_leaf"])
+        self.assertFalse(reports.validate(report.parent)["valid"])
+        self.assertFalse(reports.validate(report.parent, work / "outline.json")["valid"])
+        self.assertEqual(report.read_bytes(), original)
+        self.assertNotIn("is_leaf", (self.workspace / "themes.yaml").read_text(encoding="utf8"))

@@ -57,7 +57,8 @@ updated_at: 2026-11-06
         self.write("themes.yaml", json.dumps({"schema_version": 1, "themes": [
             {"id": "agent", "slug": "agent", "name": "Agent", "parent": None},
             {"id": "agent-memory", "slug": "memory", "name": "记忆", "parent": "agent", "aliases": ["memory"]},
-            {"id": "agent-memory-architecture", "slug": "architecture", "name": "架构", "parent": "agent-memory"}]}))
+            {"id": "agent-memory-architecture", "slug": "architecture", "name": "架构", "parent": "agent-memory"},
+            {"id": "agent-memory-evaluation", "slug": "evaluation", "name": "评测", "parent": "agent-memory"}]}))
 
     def test_flat_report_has_one_identity_across_views_and_categories(self):
         self.registry()
@@ -93,7 +94,7 @@ updated_at: '2026-11-08T12:00:00+08:00'
         self.registry()
         plan = "research-reports/agent/memory/architecture/plan.md"
         self.write(plan, "---\nschema_version: 3\nkind: research-plan\ntheme: agent-memory-architecture\n---\n# 架构\n")
-        for char, topic, target in [("a", "memory", "design"), ("b", "memory/architecture", "runtime")]:
+        for char, topic, target in [("a", "memory/evaluation", "design"), ("b", "memory/architecture", "runtime")]:
             theme = "agent-" + topic.replace("/", "-")
             related = "[agent-memory-architecture]" if char == "a" else "[]"
             path = f"research-reports/agent/{topic}/demo__{target}__20261108-120000/report.md"
@@ -125,9 +126,32 @@ updated_at: '2026-11-08T12:00:00+08:00'
         self.assertEqual(manual.read_text(encoding="utf8").count("# 保留内容"), 1)
         self.assertEqual(manual.read_text(encoding="utf8").count("/report.md"), 2)
         nested = (self.root / plan).with_name("README.md").read_text(encoding="utf8")
-        self.assertIn("../demo__design__", nested)
+        self.assertIn("../evaluation/demo__design__", nested)
         self.assertIn("其他主题的关联成果", nested)
         self.assertIn("demo__runtime__", nested)
+
+    def test_research_plan_requires_leaf_even_without_child_directories(self):
+        self.registry()
+        for header in ("", "---\nschema_version: 3\nkind: research-plan\ntheme: agent-memory\n---\n"):
+            self.write("research-reports/agent/memory/plan.md", header + "# 记忆\n")
+            with self.assertRaisesRegex(ValueError, "叶子主题"):
+                self.build()
+
+    def test_parent_navigation_retains_child_plan_and_parent_analysis(self):
+        self.registry()
+        self.write("analysis-reports/agent/memory/plan.md",
+                   "---\nschema_version: 3\nkind: analysis-plan\ntheme: agent-memory\n---\n# 记忆分析\n")
+        self.write("research-reports/agent/memory/architecture/plan.md",
+                   "---\nschema_version: 3\nkind: research-plan\ntheme: agent-memory-architecture\n---\n# 记忆架构\n")
+        graph = self.build()
+        generate_artifacts(self.root, graph, "https://example.org", preview=False)
+        parent = self.root / "research-reports/agent/memory"
+        index = (parent / "README.md").read_text(encoding="utf8")
+        self.assertIn("architecture/README.md", index)
+        self.assertIn("architecture/plan.md", index)
+        self.assertIn("analysis-reports/agent/memory/plan.md", index)
+        self.assertNotIn("[调研计划](plan.md)", index)
+        self.assertFalse((parent / "plan.md").exists())
 
     def test_new_plan_requires_matching_registered_path(self):
         self.registry()

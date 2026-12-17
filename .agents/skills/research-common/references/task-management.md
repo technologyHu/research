@@ -10,31 +10,31 @@ Windows 调用 Python 可加 `-X utf8 -B`，读写文档使用 UTF-8。用 subpr
 
 项目根目录须有 themes.yaml；用 themes --workspace . 查看规范 ID、父子层次、完整主题名和别名。新工作区先 init-themes，再 add-theme 登记实际主题，见 [注册表说明](theme-registry.md)。create 的 --theme 接受已登记 ID 或别名，持久保存规范 ID，不能传路径或临时发明同义名称。
 
-先按 [计划纳入条件](theme-planning.md#计划纳入条件) 确认有具体任务、明确纳入的报告或用户指定加入计划的对象。主题分类登记只维护 `themes.yaml`。符合条件的正式对象调研先定位当前计划，没有则由代理自动创建，包含单对象、brief 与已有报告补查。单次任务的 outline／fields 留在本节创建的临时目录。只维护主题计划时直接编辑 Markdown。create 命令只负责执行任务，计划准备与回写由代理负责。
+先按 [计划纳入条件](theme-planning.md#计划纳入条件) 确认有具体任务、明确纳入的报告或用户指定加入计划的对象。主题分类登记只维护 `themes.yaml`。正式对象调研须选 `is_leaf` 为 true 的主题。分析任务可选父主题。符合条件的正式对象调研先定位叶子主题的当前计划，没有则由代理自动创建，包含单对象、brief 与已有报告补查。单次任务的 outline／fields 留在本节创建的临时目录。只维护主题计划时直接编辑 Markdown。create 命令只负责执行任务，计划准备与回写由代理负责。
 
 从主题计划进入执行、回写成果及清理前同步，使用 [流程交接表](theme-planning.md#流程接入与交接)。创建／维护主题计划本身不调用本节 list/show 代替查找计划，也不以缺少旧 .tmp 为由中断纯计划编辑。
 
 创建新任务前按 [已有成果核对](routing.md#已有成果核对与复用) 明确可采用内容与实际缺口。对象证据可由 research-deep 获取，analysis 主题／问题分析由当前调用方执行；两者共用本任务格式和公共报告流程，不调用顶层入口。补查只为实际缺口创建／恢复任务，不能因输入跨类型或提出新判断重复创建全部基础调研。
 
 ```text
-python <skills_root>/research-common/scripts/research_task.py create --workspace . --topic "研究主题" --theme agent-memory --type paper --target memory-method --depth standard --field "method=方法怎样解决问题？" --field "limitations=主要适用边界是什么？"
+python <skills_root>/research-common/scripts/research_task.py create --workspace . --topic "研究主题" --theme agent-memory-architecture --type paper --target memory-method --depth standard --field "method=方法怎样解决问题？" --field "limitations=主要适用边界是什么？"
 python <skills_root>/research-common/scripts/research_task.py list --workspace .
 python <skills_root>/research-common/scripts/research_task.py show --work-dir <work_dir>
 ```
 
 create 自动生成带北京时间戳的报告目录，并返回 report_id、theme_id、theme_slug、created_at、updated_at。两个入口共用嵌套主题路径，工具按对象与专题生成报告名。create 按类型自动选择 report-root：paper／open-source／product／benchmark 使用 research-reports，analysis 使用 analysis-reports；两个独立入口共用本工具。返回 run_id 和相对于项目根的任务、计划与报告路径。所有中间资料集中在对应报告目录的 `<report-dir>/.tmp/<run-id>/`，包含 owner.json 标记；同名主题产生独立 run，不覆盖旧任务。完整目录模板见 [交付规范](delivery-policy.md)。list 查找当前项目各调研目录内的任务，跳过临时目录内部的源码、下载资料及其他项目任务，可用 `--topic` 筛选。多个任务匹配时明确选择 run_id／work_dir，不自动采用第一项。
 
-后续命令和编辑使用返回的 outline、fields 相对路径，例如 `research-reports/agent/memory/example-paper__20261108-120000/.tmp/<run-id>/outline.json`。受管任务默认 outline.json、fields.json；已有 fields.yaml／fields.yml 由 show 返回实际路径。自动发现时若同时存在多个 fields 配置就报错，不静默选择一份；手工校验可明确传 --fields，但不要为追加对象或字段另建同名配置。受管 outline 始终为 outline.json，旧手工 YAML 计划用检查脚本明确传路径，不伪造 owner。
+后续命令和编辑使用返回的 outline、fields 相对路径，例如 `research-reports/agent/memory/architecture/example-paper__20261108-120000/.tmp/<run-id>/outline.json`。受管任务默认 outline.json、fields.json；已有 fields.yaml／fields.yml 由 show 返回实际路径。自动发现时若同时存在多个 fields 配置就报错，不静默选择一份；手工校验可明确传 --fields，但不要为追加对象或字段另建同名配置。受管 outline 始终为 outline.json，旧手工 YAML 计划用检查脚本明确传路径，不伪造 owner。
 
-create 创建调研目录及其 .tmp/ 任务目录，但不创建或覆盖 report.md。按 [目录归类规则](delivery-policy.md#类型与主题归类) 输出到 [交付规范](delivery-policy.md#最终目录) 定义的报告目录；`--theme agent-memory` 指定英文主题，省略时为 general。`--target` 指定本篇报告的研究专题或范围，不要求等于对象 id；未指定时单对象任务默认采用明确给定的英文对象 id。同类型对比任务按需加 compare-。跨类型对象分别创建任务；基于已有成果的分析洞察单独使用 analysis。中文正式名称通过 `--native-target-name 扣子` 明确声明例外，内部仍可使用 `--item coze:product=扣子`。`--topic` 是中文或英文调研标题，不能因此把一般中文描述用作目录；无英文对象 id 时传 --target。`--output` 相对于 `--workspace`，新建位置必须匹配对应入口的主题层级与带时间后缀的目录结构，已有报告可原地复用。
+create 创建调研目录及其 .tmp/ 任务目录，但不创建或覆盖 report.md。按 [目录归类规则](delivery-policy.md#类型与主题归类) 输出到 [交付规范](delivery-policy.md#最终目录) 定义的报告目录；`--theme agent-memory-architecture` 指定英文主题，省略时为 general。`--target` 指定本篇报告的研究专题或范围，不要求等于对象 id；未指定时单对象任务默认采用明确给定的英文对象 id。同类型对比任务按需加 compare-。跨类型对象分别创建任务；基于已有成果的分析洞察单独使用 analysis。中文正式名称通过 `--native-target-name 扣子` 明确声明例外，内部仍可使用 `--item coze:product=扣子`。`--topic` 是中文或英文调研标题，不能因此把一般中文描述用作目录；无英文对象 id 时传 --target。`--output` 相对于 `--workspace`，新建位置必须匹配对应入口的主题层级与带时间后缀的目录结构，已有报告可原地复用。
 
-例如，先登记或确认 harness 主题后，调研 Codex 的上下文工程可使用：
+例如，确认 harness-architecture 为叶子主题后，可用以下命令调研 Codex 的上下文工程。
 
 ```bash
-python <skills_root>/research-common/scripts/research_task.py create --workspace . --topic "Codex 上下文工程" --theme harness --type product --item codex:product=Codex --target codex__context-engineering
+python <skills_root>/research-common/scripts/research_task.py create --workspace . --topic "Codex 上下文工程" --theme harness-architecture --perspective open-source --item codex=Codex --target context-engineering
 ```
 
-输出目录为 `research-reports/harness/codex__context-engineering__YYYYMMDD-HHmmss/`，成稿保存为其中的 report.md；结构化证据仍使用对象 id codex。`--target` 用双下划线拼接任意数量的非空片段，如 `codex__context-engineering__context-compaction`，片段内用单连字符连接单词，总长不超过 64 字符。双下划线在规范化时保留，片段内的空格和单下划线转成单连字符。同一对象的另一专题可另设 target；续查同一报告时恢复原任务或显式传 --output，已有单连字符及双连字符名称均原样保留。
+输出目录为 `research-reports/harness/architecture/codex__context-engineering__YYYYMMDD-HHmmss/`，成稿保存为其中的 report.md；结构化证据仍使用对象 id codex。`--target` 用双下划线拼接任意数量的非空片段，如 `codex__context-engineering__context-compaction`，片段内用单连字符连接单词，总长不超过 64 字符。双下划线在规范化时保留，片段内的空格和单下划线转成单连字符。同一对象的另一专题可另设 target；续查同一报告时恢复原任务或显式传 --output，已有单连字符及双连字符名称均原样保留。
 
 默认只有一个对象，名称取调研标题；可重复 `--item id[:type]=名称` 明确对象，两个以上自动使用 comparison。同一任务中的 items 使用同一实际类型。分析洞察例如 `--type analysis --theme agent-memory-architecture --target mechanisms__tradeoffs --item architecture:analysis=记忆架构维度`，输出为 `analysis-reports/agent/memory/architecture/mechanisms__tradeoffs__YYYYMMDD-HHmmss/`。主题层级取自注册表，theme_id 为 agent-memory-architecture，theme_slug 为 agent__memory__architecture；省略专题时不重复主题名。显式 --output 可恢复新旧主题拼接格式；已有报告的主题拼接及日期分隔符在 stamp-report 时保持原样。输入报告记录为来源，不把论文、项目、产品混合为分析对象。create／show 返回 classification，便于核对分类，不代表证据已更新。
 

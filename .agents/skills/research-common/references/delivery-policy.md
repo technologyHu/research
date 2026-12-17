@@ -4,7 +4,7 @@
 
 ## 最终目录
 
-项目根的 [统一主题注册表](theme-registry.md) 定义父子关系。主题路径按各级 slug 逐层展开，例如 `super-agent/team-agent`。每个主题可有子主题、独立计划和报告，允许仅有子主题。
+项目根的 [统一主题注册表](theme-registry.md) 定义父子关系。主题路径按各级 slug 逐层展开，例如 `super-agent/team-agent`。对象调研计划与报告只存于叶子主题。父主题使用自动生成的 README 组织和汇总子主题。分析洞察及分析计划可位于任意已登记主题。
 
 | 成果与入口 | 正式报告 | 当前主题计划 |
 | --- | --- | --- |
@@ -32,7 +32,7 @@
 ### 目录命名
 
 - 主题 ID、显示名称、英文 slug 和 parent 关系以 themes.yaml 为准。两个入口使用同一 ID，不能在技能内各起同义主题名；新主题先登记、校验，再创建报告。别名可用于输入，持久记录采用规范 ID；各入口按主题层级逐级建目录。
-- target 表示本篇报告的研究专题或范围，可以是对象简称、对象加研究切面或比较专题，不要求等于 items 中的对象 ID。例如调研 Codex 的上下文工程时，item.id 为 codex，target 为 codex__context-engineering，报告保存为 `research-reports/harness/codex__context-engineering__YYYYMMDD-HHmmss/report.md`。同一对象的不同专题可各自形成报告；修订同一报告则沿用原 target 和 report_id。
+- target 表示本篇报告的研究专题或范围，可以是对象简称、对象加研究切面或比较专题，不要求等于 items 中的对象 ID。例如调研 Codex 的上下文工程时，item.id 为 codex，target 为 context-engineering，报告保存为 `research-reports/harness/architecture/codex__context-engineering__YYYYMMDD-HHmmss/report.md`。同一对象的不同专题可各自形成报告；修订同一报告则沿用原 target 和 report_id。
 - 英文 target 的片段内用单连字符 `-` 连接单词，片段间用双下划线 `__` 分隔，如 `codex__context-engineering__context-compaction`。片段数量不固定，可为一个、两个或更多，按报告范围从整体到具体排列，不固定为“对象＋专题”两段；只需一个片段时无需添加分隔符。每个片段使用小写英文、数字及单连字符，不能有空片段、首尾连字符或三个及以上连续下划线。
 - 旧单连字符名称（如 codex-context-engineering）和旧双连字符名称（如 codex--context-engineering）继续接受，读取、续查、修订和图谱索引时保留原样，不推断或自动重写片段边界，不迁移已有报告。新专题采用双下划线分隔；明确要求迁移已有报告时再单独处理目录与引用。
 - target 总长（含分隔符及 survey-／compare- 前缀）最长 64 字符；analysis 未另指定专题时，target 采用末级主题 slug。新目录以双下划线追加时间戳，如 `codex__context-engineering__20261108-120000`；日期与时间之间仍用单连字符。时间戳是独立后缀，不计入 target，不作为专题片段。旧时间戳前的单连字符继续兼容，续查和修订保持原分隔符。工具保留双下划线边界，仅将片段内的空格和单下划线规范成单连字符，不能包含路径分隔符或 Windows 保留名称。主题 ID、每级 slug 和 item.id 保留各自的单连字符。
@@ -63,13 +63,13 @@ stamp-report 核对源、目标、链接属性和重名冲突后，在项目内�
 
 ## 主题计划的保存与收口
 
-两个入口共用计划模板和维护规则。对象调研的当前计划保存在 `research-reports/<主题路径>/plan.md`，分析任务的当前计划保存在 `analysis-reports/<主题路径>/plan.md`。计划 front matter 使用稳定的 theme，兼容旧 theme_id。符合 [纳入条件](theme-planning.md#计划纳入条件) 的正式对象调研先复用对应计划，缺失时自动创建，包含单对象、brief 和已有报告补查。已有计划原地维护，同一入口同一主题只保留一份当前计划。
+两个入口共用计划模板和维护规则。对象调研的当前计划只保存在叶子主题的 `research-reports/<主题路径>/plan.md`，分析任务的当前计划保存在 `analysis-reports/<主题路径>/plan.md`。计划 front matter 使用稳定的 theme，兼容旧 theme_id。符合 [纳入条件](theme-planning.md#计划纳入条件) 的正式对象调研先复用对应计划，缺失时自动创建，包含单对象、brief 和已有报告补查。已有计划原地维护，同一入口同一主题只保留一份当前计划。
 
 新分析计划例如 `analysis-reports/agent/memory/architecture/plan.md`。旧版根目录的 *.plan.md 仍可原地复用，不创建重复计划。
 
 对象调研计划只列对象调研与补查，analysis 计划只列分析主题／问题；跨入口依赖登记对方计划或报告、稳定 ID、采用版本与接受条件，不复制同一范围的计划。研究范围收口、恢复与状态归档直接更新当前文件，不另存 archive/、日期或修订号副本；历史通过 Git 追溯，保存不自动提交或推送。
 
-同一主题的计划用 `<报告目录>/report.md` 引用成果。从 `analysis-reports/agent/memory/plan.md` 引用同主题调研报告时，使用 `../../../research-reports/agent/memory/<报告目录>/report.md`。实际文件存在后再添加链接。
+同一主题的计划用 `<报告目录>/report.md` 引用成果。从 `analysis-reports/agent/memory/plan.md` 引用架构子主题的调研报告时，使用 `../../../research-reports/agent/memory/architecture/<报告目录>/report.md`。实际文件存在后再添加链接。
 
 ### 收口与恢复
 

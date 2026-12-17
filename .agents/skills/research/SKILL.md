@@ -17,6 +17,8 @@ description: 统筹论文、开源项目、产品和评测的对象调研与计�
 
 用户只要求登记主题或子主题时，按 [主题注册表](../research-common/references/theme-registry.md) 更新 `themes.yaml`，校验后即可交付。需要调研或维护计划时，再核对 [计划纳入条件](../research-common/references/theme-planning.md#计划纳入条件)。只有主题名称或宽泛方向时，先明确具体目标或要维护的已有报告，暂不写计划或任务条目。
 
+对象调研先从注册表选取叶子主题。用户指定父主题时，按研究问题定位合适的叶子主题，跨方向任务分别写入对应计划。仅需浏览或汇总进展时读取父主题 README，不在父主题创建调研计划或报告。细分主题的迁移规则见[计划纳入条件](../research-common/references/theme-planning.md#计划纳入条件)。
+
 先读取项目根的 themes.yaml，按 [主题注册表](../research-common/references/theme-registry.md) 复用规范主题 ID；新主题先登记。主题逐层建目录。先查对象索引和已有成果，跨主题复用对象 ID。具体路径与北京时间戳由工具按注册表生成。target 表示本篇报告的研究专题，多个片段用双下划线分隔，片段内单词用单连字符连接，如 codex__context-engineering__context-compaction；片段数量不固定，旧单连字符和双连字符名称原样维护。items 中的 codex 仍表示研究对象，两者不必相同。完整规则见 [交付规范](../research-common/references/delivery-policy.md#目录命名)。
 
 1. 提取目标、实际对象、深度、版本／时间范围和交付范围。按 [类型与成果复用](../research-common/references/routing.md) 选择对象类型；仅需源码解释时使用代码理解入口。已有信息可推定时直接推进，只澄清会改变方向或位置的关键缺口。

@@ -2,7 +2,7 @@
 
 # Super Agent / Benchmark
 
-[调研计划](../../super-agent__benchmark/plan.md) · [上级主题](../README.md) · [对象索引](../../../docs/indexes/objects.md) · [视角索引](../../../docs/indexes/perspectives.md)
+[调研计划](plan.md) · [上级主题](../README.md) · [对象索引](../../../docs/indexes/objects.md) · [视角索引](../../../docs/indexes/perspectives.md)
 
 ## 调研报告
 

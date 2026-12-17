@@ -8,7 +8,7 @@
 
 | 方向 | 已有报告的对象 | 调研报告 | 分析洞察 | 计划任务 |
 | --- | ---: | ---: | ---: | ---: |
-| [架构设计](architecture/README.md) | 1 | 2 | 0 | 0 |
+| [架构设计](architecture/README.md) | 1 | 2 | 0 | [2 项 · 查看计划](architecture/plan.md) |
 
 ## 调研报告
 

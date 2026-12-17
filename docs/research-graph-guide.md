@@ -17,6 +17,8 @@
 
 ## 自动索引
 
+父主题的调研 README 只负责导航和汇总。子主题表中的任务数按对应入口统计，有计划时可直接点击查看。调研计划和报告归在叶子主题，按注册表的 parent 关系判断。分析计划和洞察报告可位于任意层级。细分已有主题后，先核对并迁移该主题直属调研资料，再重建索引。
+
 运行图谱脚本时，同步生成[对象索引](indexes/objects.md)、[视角索引](indexes/perspectives.md)和有实际内容的主题 README。手写说明放在 research-index 标记以外。若要在本地预览未跟踪的计划与报告，使用 `python -B scripts/research_graph.py --working-tree`。此模式不会暂存文件。发布前按 Git 已跟踪范围重新生成。
 
 ## 输入边界

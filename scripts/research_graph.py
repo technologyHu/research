@@ -29,7 +29,7 @@ import yaml
 # The same catalog is used by the portable task tools and the repository graph.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".agents/skills/research-common/scripts"))
 import report_frontmatter as front
-from research_catalog import tree_directory, date_separator, LOCAL_REVIEW_LABELS, analysis_subject, has_generated_report_opening, read_registry, normalize_theme, report_metadata_path, split_name, theme_lookup
+from research_catalog import require_research_leaf, tree_directory, date_separator, LOCAL_REVIEW_LABELS, analysis_subject, has_generated_report_opening, read_registry, normalize_theme, report_metadata_path, split_name, theme_lookup
 
 TYPES = {"paper": "论文", "open-source": "开源项目", "product": "产品",
          "benchmark": "评测", "analysis": "分析洞察"}
@@ -491,6 +491,11 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
             plan_kind = "analysis-plan" if group == "analysis-reports" else "research-plan"
             if not theme_data or meta.get("kind") != plan_kind or path != root.joinpath(group, *theme_data["path"], "plan.md"):
                 raise ValueError(f"Plan path or kind disagrees with registered theme: {path}")
+        if group == "research-reports":
+            # Also reject a newly handwritten parent plan without a version header.
+            physical = registered("__".join(path.relative_to(root).parts[1:-1]))
+            if physical and path.parent == root.joinpath(group, *physical["path"]):
+                require_research_leaf(physical)
         display_label = theme_data["label"] if theme_data else theme
         theme = theme_key(group, theme)
         if theme in plans:

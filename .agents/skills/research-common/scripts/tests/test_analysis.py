@@ -152,8 +152,8 @@ class AnalysisWorkflow(unittest.TestCase):
         self.assertEqual({p.name for p in self.workspace.iterdir()}, {"themes.yaml"})
 
     def test_survey_directory_preserves_paper_classification(self):
-        job = task.create_task(self.workspace, "综述论文", "paper", theme="agent-memory", target="survey-memory")
-        self.assertEqual(Path(job["output_dir"]).relative_to(self.workspace).as_posix(), "research-reports/agent/memory/survey-memory__20261108-120000")
+        job = task.create_task(self.workspace, "综述论文", "paper", theme="agent-memory-architecture", target="survey-memory")
+        self.assertEqual(Path(job["output_dir"]).relative_to(self.workspace).as_posix(), "research-reports/agent/memory/architecture/survey-memory__20261108-120000")
         self.assertEqual(job["classification"]["type"], "paper")
 
 

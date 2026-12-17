@@ -11,6 +11,8 @@ description: 基于已有调研输出，围绕某一主题或问题开展综合�
 
 ## 进入与范围
 
+分析计划与洞察报告可放在任意已登记主题。跨子主题综合时，选能覆盖研究问题的最近共同父主题，引用各叶子主题的报告。若发现基础调研缺口，标明对应叶子主题，不在父主题新建对象调研计划。
+
 用户只要求登记主题或子主题时，按 [主题注册表](../research-common/references/theme-registry.md) 更新 `themes.yaml`，校验后即可交付。分析计划按共用的 [纳入条件](../research-common/references/theme-planning.md#计划纳入条件) 维护。仅有主题名称时，先明确具体分析目标或要维护的已有报告。
 
 - 先读取项目根的 themes.yaml，按 [统一主题词表](../research-common/references/theme-registry.md) 选择稳定主题 ID。新主题先登记。主题路径逐层展开，例如 `analysis-reports/agent/memory/architecture/`。以独立的专题命名报告，旧名称原地维护。

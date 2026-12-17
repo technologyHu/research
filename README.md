@@ -43,9 +43,10 @@
 | 主题计划 | 类别 | 状态 |
 | --- | --- | --- |
 | [Agent OS](research-reports/agent-os/plan.md) | 调研 | 进行中 |
-| [Super Agent / Benchmark](research-reports/super-agent__benchmark/plan.md) | 调研 | 进行中 |
-| [Super Agent / Personal Agent](research-reports/super-agent__personal-agent/plan.md) | 调研 | 进行中 |
-| [Super Agent / Team Agent](research-reports/super-agent__team-agent/plan.md) | 调研 | 进行中 |
+| [Harness / 架构设计](research-reports/harness/architecture/plan.md) | 调研 | 进行中 |
+| [Super Agent / Benchmark](research-reports/super-agent/benchmark/plan.md) | 调研 | 进行中 |
+| [Super Agent / Personal Agent](research-reports/super-agent/personal-agent/plan.md) | 调研 | 进行中 |
+| [Super Agent / Team Agent](research-reports/super-agent/team-agent/plan.md) | 调研 | 进行中 |
 
 ## 调研图谱
 

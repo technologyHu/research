@@ -126,9 +126,12 @@ def render_indexes(root: Path, graph: dict) -> dict[str, str]:
                     rows = [r for r in local if r["themeId"] in subset]
                     research = [r for r in rows if r["type"] != "analysis"]
                     count = len({obj for r in research for obj in r["objectIds"]})
-                    total = sum(t["theme"].split("/")[-1] in subset for t in tasks)
+                    total = sum(t["theme"].startswith(group + "/") and t["theme"].split("/")[-1] in subset
+                                for t in tasks)
+                    plan = plans.get(group + "/" + child)
+                    task_link = link(path, plan, f"{total} 项 · 查看计划") if plan else str(total)
                     child_link = link(path, "/".join([group, *sub, "README.md"]), title(child).split(" / ")[-1])
-                    lines.append(f"| {child_link} | {count} | {len(research)} | {len(rows)-len(research)} | {total} |")
+                    lines.append(f"| {child_link} | {count} | {len(research)} | {len(rows)-len(research)} | {task_link} |")
             for analysis, heading in [(False, "调研报告"), (True, "分析洞察")]:
                 rows = [r for r in local if (r["type"] == "analysis") == analysis]
                 if rows or group.startswith("analysis") == analysis:

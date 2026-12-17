@@ -122,7 +122,22 @@ def validate_registry(data):
             if normalized in aliases and aliases[normalized] != key:
                 raise ValueError("Ambiguous theme name or alias: " + value)
             aliases[normalized] = key
+    # Only the registry defines leaf status, including children without files.
+    for entry in entries.values():
+        entry["children"] = []
+    for key, entry in entries.items():
+        if entry["parent"] is not None:
+            entries[entry["parent"]]["children"].append(key)
+    for entry in entries.values():
+        entry["is_leaf"] = not entry["children"]
     return entries
+
+
+def require_research_leaf(entry):
+    if not entry["is_leaf"]:
+        children = "、".join(entry["children"])
+        raise ValueError(f"对象调研的计划和报告仅限叶子主题。{entry['id']} 是父主题，请从子主题继续选择（{children}）。"
+                         "跨主题综合分析可以保留在父主题。")
 
 
 def normalize_theme(value):
@@ -187,6 +202,8 @@ def tree_directory(workspace, kind, entry, target, timestamp, items, separator="
     """Use registered path components only. v1/v2 names stay in report_directory."""
     if separator not in {"__", "-"} or not target or any(c in target for c in "/\\:"):
         raise ValueError("Invalid tree report name")
+    if kind != "analysis":
+        require_research_leaf(entry)
     group = "analysis-reports" if kind == "analysis" else "research-reports"
     base = target
     if kind != "analysis" and len(items) == 1:
@@ -252,7 +269,7 @@ def register_theme(workspace, key, slug, name, parent=None, aliases=()):
     entries = read_registry(workspace)
     if key in entries:
         raise ValueError("Theme already exists; update its stable entry in themes.yaml")
-    computed = {"path", "names", "directory", "label"}
+    computed = {"path", "names", "directory", "label", "children", "is_leaf"}
     data = {"schema_version": 1, "themes": [{field: value for field, value in entry.items() if field not in computed}
                                            for entry in entries.values()]}
     data["themes"].append({"id": key, "slug": slug, "name": name, "parent": parent, "aliases": list(aliases)})

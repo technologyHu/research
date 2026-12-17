@@ -17,9 +17,9 @@ class ClassificationAndCleanup(unittest.TestCase):
     write_report = fixtures.TaskWorkflow.write_report
 
     def test_single_object_is_grouped_by_actual_type_theme_and_id(self):
-        job = task.create_task(self.workspace, "示例项目架构", "open-source", items=["library:open-source=示例库"], theme="Agent Memory")
-        self.assertEqual(Path(job["output_dir"]).relative_to(self.workspace).as_posix(), "research-reports/agent/memory/library__20261108-120000")
-        self.assertEqual(job["classification"], {"type": "open-source", "theme": "agent-memory", "target": "library"})
+        job = task.create_task(self.workspace, "示例项目架构", "open-source", items=["library:open-source=示例库"], theme="Agent Memory Architecture")
+        self.assertEqual(Path(job["output_dir"]).relative_to(self.workspace).as_posix(), "research-reports/agent/memory/architecture/library__20261108-120000")
+        self.assertEqual(job["classification"], {"type": "open-source", "theme": "agent-memory-architecture", "target": "library"})
         self.assertFalse((Path(job["output_dir"]) / "report.md").exists())
 
     def test_report_roots_separate_object_research_from_analysis(self):
@@ -39,11 +39,11 @@ class ClassificationAndCleanup(unittest.TestCase):
                         "codex__context-engineering", "codex__context-engineering__context-compaction",
                         "codex__context-engineering__context-compaction__recovery"):
             job = task.create_task(self.workspace, "Codex 专题调研", "product",
-                                   theme="harness", items=["codex:product=Codex"], target=subject)
+                                   theme="harness-architecture", items=["codex:product=Codex"], target=subject)
             jobs.append(job)
             self.assertEqual(Path(job["output_dir"]).relative_to(self.workspace).as_posix(),
-                             f"research-reports/harness/{subject}__20261108-120000")
-            self.assertEqual(job["classification"], {"type": "product", "theme": "harness", "target": subject})
+                             f"research-reports/harness/architecture/{subject}__20261108-120000")
+            self.assertEqual(job["classification"], {"type": "product", "theme": "harness-architecture", "target": subject})
             work_dir, outline, report = self.write_report(job)
             self.assertEqual(outline["items"][0]["id"], "codex")
             self.assertEqual({p.name for p in (work_dir / "results").glob("*.json")}, {"codex.json"})
@@ -137,12 +137,12 @@ class ClassificationAndCleanup(unittest.TestCase):
                 self.assertTrue(any("Report path" in error for error in errors))
 
     def test_same_type_comparison_is_placed_and_mixed_types_are_rejected(self):
-        same = self.create(items=["a=论文 A", "b=论文 B"], theme="agent-memory")
+        same = self.create(items=["a=论文 A", "b=论文 B"], theme="agent-memory-architecture")
         self.assertEqual(same["classification"]["type"], "paper")
         self.assertTrue(same["classification"]["target"].startswith("compare-"))
-        self.assertEqual(Path(same["output_dir"]).parent.name, "memory")
+        self.assertEqual(Path(same["output_dir"]).parent.name, "architecture")
         with self.assertRaisesRegex(ValueError, "separate tasks"):
-            self.create(items=["a:paper=论文", "b:open-source=代码库"], theme="agent-memory")
+            self.create(items=["a:paper=论文", "b:open-source=代码库"], theme="agent-memory-architecture")
 
     def test_existing_output_and_classification_survive_derivation(self):
         legacy = self.workspace / "reports/legacy-location"
@@ -192,11 +192,11 @@ class ClassificationAndCleanup(unittest.TestCase):
 
     def test_cli_exposes_classification_and_relative_cleanup_scope(self):
         script = str(Path(task.__file__).resolve())
-        command = [sys.executable, "-X", "utf8", "-B", script, "create", "--workspace", ".", "--topic", "对象调研", "--type", "paper", "--theme", "agent-memory", "--item", "paper-a=论文 A", "--target", "paper-a__methods__limits"]
+        command = [sys.executable, "-X", "utf8", "-B", script, "create", "--workspace", ".", "--topic", "对象调研", "--type", "paper", "--theme", "agent-memory-architecture", "--item", "paper-a=论文 A", "--target", "paper-a__methods__limits"]
         run = subprocess.run(command, cwd=self.workspace, text=True, encoding="utf-8", capture_output=True)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         created = json.loads(run.stdout)
-        self.assertRegex(created["output_dir"], r"^research-reports/agent/memory/paper-a__methods__limits__\d{8}-\d{6}$")
+        self.assertRegex(created["output_dir"], r"^research-reports/agent/memory/architecture/paper-a__methods__limits__\d{8}-\d{6}$")
         self.assertEqual(created["classification"]["target"], "paper-a__methods__limits")
         path, _, _ = self.write_report(task.describe_task(self.workspace / created["work_dir"]))
         task.verify_task(path)
@@ -209,10 +209,10 @@ class ClassificationAndCleanup(unittest.TestCase):
 
     def test_chinese_research_title_requires_an_english_directory_target(self):
         with self.assertRaisesRegex(ValueError, "English slug"):
-            task.create_task(self.workspace, "记忆机制调研", "paper", theme="agent-memory")
+            task.create_task(self.workspace, "记忆机制调研", "paper", theme="agent-memory-architecture")
         self.assertEqual({p.name for p in self.workspace.iterdir()}, {"themes.yaml"})
-        job = task.create_task(self.workspace, "记忆机制调研", "paper", theme="agent-memory", target="memory-method")
-        self.assertEqual(Path(job["output_dir"]).relative_to(self.workspace).as_posix(), "research-reports/agent/memory/memory-method__20261108-120000")
+        job = task.create_task(self.workspace, "记忆机制调研", "paper", theme="agent-memory-architecture", target="memory-method")
+        self.assertEqual(Path(job["output_dir"]).relative_to(self.workspace).as_posix(), "research-reports/agent/memory/architecture/memory-method__20261108-120000")
         _, _, outline = task.open_task(job["work_dir"])
         self.assertEqual(outline["topic"], "记忆机制调研")
 
@@ -230,13 +230,13 @@ class ClassificationAndCleanup(unittest.TestCase):
         for destination in ("paper/agent-memory/project", "reports/custom", "agent-memory/paper/普通研究标题", "agent-memory/product/project"):
             with self.subTest(destination=destination), self.assertRaises(ValueError):
                 task.create_task(self.workspace, "研究", "paper", output=destination)
-        job = task.create_task(self.workspace, "研究", "paper", output="research-reports/agent__memory/project-20261108-120000")
-        self.assertEqual(job["classification"], {"type": "paper", "theme": "agent-memory", "target": "project"})
+        job = task.create_task(self.workspace, "研究", "paper", output="research-reports/agent__memory__architecture/project-20261108-120000")
+        self.assertEqual(job["classification"], {"type": "paper", "theme": "agent-memory-architecture", "target": "project"})
 
     def test_english_comparison_name_is_independent_of_chinese_report_title(self):
-        job = task.create_task(self.workspace, "多个记忆方法比较", "paper", theme="agent-memory",
+        job = task.create_task(self.workspace, "多个记忆方法比较", "paper", theme="agent-memory-architecture",
                                items=["a=方法甲", "b=方法乙"], target="memory-methods")
-        self.assertEqual(Path(job["output_dir"]).relative_to(self.workspace).as_posix(), "research-reports/agent/memory/compare-memory-methods__20261108-120000")
+        self.assertEqual(Path(job["output_dir"]).relative_to(self.workspace).as_posix(), "research-reports/agent/memory/architecture/compare-memory-methods__20261108-120000")
 
     def test_existing_chinese_named_report_can_be_reused_in_place(self):
         destination = self.workspace / "existing-theme/product/中文产品"

@@ -8,9 +8,9 @@
 
 | 方向 | 已有报告的对象 | 调研报告 | 分析洞察 | 计划任务 |
 | --- | ---: | ---: | ---: | ---: |
-| [Personal Agent](personal-agent/README.md) | 1 | 1 | 0 | 16 |
-| [Benchmark](benchmark/README.md) | 0 | 0 | 0 | 95 |
-| [Team Agent](team-agent/README.md) | 1 | 1 | 0 | 12 |
+| [Personal Agent](personal-agent/README.md) | 1 | 1 | 0 | [16 项 · 查看计划](personal-agent/plan.md) |
+| [Benchmark](benchmark/README.md) | 0 | 0 | 0 | [95 项 · 查看计划](benchmark/plan.md) |
+| [Team Agent](team-agent/README.md) | 1 | 1 | 0 | [12 项 · 查看计划](team-agent/plan.md) |
 
 ## 调研报告
 
