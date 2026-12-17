@@ -17,7 +17,7 @@
   const filters = ["theme", "type", "category", "status", "author", "kind", "month"].map(key => $(key + "-filter"));
   const reportAccent = getComputedStyle(canvas).getPropertyValue("--report-accent").trim();
   const displayLabel = node => node.displayLabel || node.taskId || node.label;
-  const relationNames = {includes: "关联", depends: "依赖", covers: "研究对象", cites: "引用"};
+  const relationNames = {includes: "关联", depends: "依赖", covers: "研究对象", classifies: "工作分类", cites: "引用"};
   const reportById = new Map(data.reports.map(r => [r.id, r]));
   let neighbors = new Map(data.nodes.map(n => [n.id, new Set()]));
   for (const e of data.edges) {
@@ -84,10 +84,12 @@
     if (!knownThemes.has(key)) option($("theme-filter"), key, key.split("/").pop());
   }
   const categoryKey = (report, name) => JSON.stringify([report.themeId, name]);
+  const categoryTheme = r => original.themeTree?.[r.themeId]?.label || r.themeId;
+  const selectedCategories = new Set();
   const monthOf = report => (report.updatedAt || "").slice(0, 7);
   const choices = {category: new Map(), status: new Map(), author: new Map(), month: new Map()};
   for (const r of data.reports) {
-    for (const c of r.categories || []) choices.category.set(categoryKey(r, c), r.themeId + " · " + c);
+    for (const c of r.categories || []) choices.category.set(categoryKey(r, c), categoryTheme(r) + " · " + c);
     choices.status.set(r.status, r.statusLabel);
     if (r.researcher) choices.author.set(r.researcher, r.researcher);
     if (monthOf(r)) choices.month.set(monthOf(r), monthOf(r));
@@ -123,13 +125,26 @@
     }
   }
 
-  function reportView(groupObjects) {
-    const hubs = new Map(), rows = [], edges = [];
+  function reportView(view) {
+    const hubs = new Map(), rows = [], edges = [], sectors = new Map();
     for (const r of original.reports) {
       const row = {...r, theme: themeKeys(r)[0], themes: themeKeys(r), kind: "object",
         color: data.colors[r.type], reportIds: [r.id], displayLabel: r.label, sourceKind: "report"};
       rows.push(row);
-      if (groupObjects) {
+      if (view === "category") {
+        if (!sectors.has(r.themeId)) sectors.set(r.themeId, {rows: [], hubs: new Set()});
+        const sector = sectors.get(r.themeId);
+        sector.rows.push(row);
+        for (const name of r.categories || []) {
+          const category = categoryKey(r, name), key = "category:" + category;
+          if (!hubs.has(key)) hubs.set(key, {id: key, kind: "theme", type: "theme", theme: key,
+            label: name, displayLabel: name, category, owner: categoryTheme(r), hub: true,
+            definition: original.categoryDefinitions?.["research-reports/" + r.themeId]?.[name],
+            color: "#b7a1ff"});
+          sector.hubs.add(hubs.get(key));
+          edges.push({source: key, target: r.id, relation: "classifies", evidence: r.path});
+        }
+      } else if (view === "object") {
         for (const id of r.type === "analysis" ? [] : r.objectIds || []) {
           const key = "item:" + id;
           if (!hubs.has(key)) hubs.set(key, {id: key, kind: "theme", type: "theme", theme: key,
@@ -144,23 +159,36 @@
       }
     }
     const centers = [...hubs.values()];
-    const ring = (items, radius) => items.forEach((n, i) => {
-      const angle = 2 * Math.PI * i / items.length - Math.PI / 2;
+    const ring = (items, radius, start = 0, span = 1) => items.forEach((n, i) => {
+      const angle = 2 * Math.PI * (start + i * span / items.length) - Math.PI / 2;
       n.x = .5 + Math.cos(angle) * radius;
       n.y = .5 + Math.sin(angle) * radius;
     });
-    if (groupObjects) {
+    if (view === "object") {
       rows.sort((a, b) => (a.objectIds?.[0] || "").localeCompare(b.objectIds?.[0] || ""));
       centers.sort((a, b) => a.id.localeCompare(b.id));
       ring(centers, centers.length > 1 ? .21 : 0);
     }
-    ring(rows, .39);
+    if (view === "category") {
+      // Center each group of categories around its reports, even for uneven groups.
+      const slots = [...sectors.values()].reduce((n, s) => n + Math.max(s.rows.length, s.hubs.size), 0);
+      let start = 0;
+      for (const sector of sectors.values()) {
+        const span = Math.max(sector.rows.length, sector.hubs.size) / slots;
+        ring(sector.rows, .2, start + span / (2 * sector.rows.length), span);
+        if (sector.hubs.size) ring([...sector.hubs], .39, start + span / (2 * sector.hubs.size), span);
+        start += span;
+      }
+      const counts = new Map();
+      for (const hub of centers) counts.set(hub.label, (counts.get(hub.label) || 0) + 1);
+      for (const hub of centers) if (counts.get(hub.label) > 1) hub.displayLabel = hub.owner + " · " + hub.label;
+    } else ring(rows, .39);
     return {...original, nodes: [...centers, ...rows], edges};
   }
 
   function changeView(view) {
     mode = view;
-    data = view === "theme" ? original : reportView(view === "object");
+    data = view === "theme" ? original : reportView(view);
     byId = new Map(data.nodes.map(n => [n.id, n]));
     neighbors = new Map(data.nodes.map(n => [n.id, new Set()]));
     for (const e of data.edges) {
@@ -170,11 +198,12 @@
     phases = new Map(data.nodes.map(n => [n.id, hash(n.id) * Math.PI * 2]));
     offsets.clear(); camera = {x: 0, y: 0, zoom: 1};
     selected = hovered = null;
-    kindNames.theme = view === "object" ? "研究对象" : "主题";
+    kindNames.theme = view === "category" ? "工作分类" : view === "object" ? "研究对象" : "主题";
     kindNames.object = view === "theme" ? "调研工作" : "报告";
     $("center-label").textContent = kindNames.theme;
     $("center-label").parentElement.hidden = view === "citation";
     $("view-note").textContent = view === "theme" ? "按主题查看调研工作" :
+      view === "category" ? "圆点为分类，菱形为报告。一篇报告可连接多个分类" :
       view === "object" ? "圆点为对象，菱形为报告" :
       data.edges.length ? "箭头指向被引用的报告" : "现有报告之间暂无引用";
     for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed", String(b.dataset.view === mode));
@@ -182,18 +211,36 @@
   }
   for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => changeView(b.dataset.view));
 
+  function renderCategoryTags() {
+    const tags = $("category-tags"), select = $("category-filter");
+    tags.replaceChildren();
+    select.value = "all";
+    select.options[0].textContent = selectedCategories.size ? "添加分类…" : "全部分类";
+    for (const opt of select.options) opt.disabled = selectedCategories.has(opt.value);
+    if (selectedCategories.size) tags.append(element("span", "", "匹配任一分类"));
+    for (const key of selectedCategories) {
+      const name = choices.category.get(key);
+      const chip = element("button", "badge", name + " ×");
+      chip.setAttribute("aria-label", "移除分类 " + name);
+      chip.onclick = () => {
+        selectedCategories.delete(key);
+        renderCategoryTags(); applyFilters(); select.focus();
+      };
+      tags.append(chip);
+    }
+  }
   function applyFilters() {
     const query = $("search").value.trim().toLocaleLowerCase();
-    const [theme, type, category, status, author, kind, month] = filters.map(filter => filter.value);
+    const [theme, type, , status, author, kind, month] = filters.map(filter => filter.value);
     const candidates = data.nodes.filter(n => {
       if (n.hub) return false;
       if (n.kind === "theme" && theme !== "all" && n.theme !== theme) return false;
-      if (n.kind === "theme" && filters.slice(1).some(f => f.value !== "all")) return false;
+      if (n.kind === "theme" && (selectedCategories.size || filters.slice(1).some(f => f.value !== "all"))) return false;
       if (n.kind === "object" && !(n.reportIds || []).some(id => {
         const r = reportById.get(id);
         return r && (theme === "all" || theme === n.theme || themeKeys(r).includes(theme))
           && (type === "all" || (r.perspectives || [r.type]).includes(type))
-          && (category === "all" || (r.categories || []).some(c => categoryKey(r, c) === category))
+          && (!selectedCategories.size || (r.categories || []).some(c => selectedCategories.has(categoryKey(r, c))))
           && (status === "all" || status === r.status)
           && (author === "all" || author === r.researcher)
           && (kind === "all" || kind === (r.type === "analysis" ? "analysis" : "research"))
@@ -202,9 +249,10 @@
       return !query || `${displayLabel(n)} ${n.label} ${n.target || ""} ${n.path} ${(n.objectIds || []).join(" ")} ${(n.categories || []).join(" ")} ${n.taskId || ""}`.toLocaleLowerCase().includes(query);
     });
     const matched = candidates;
-    if (mode === "object") {
+    if (mode === "object" || mode === "category") {
       const selectedIds = new Set(candidates.map(n => n.id));
       for (const hub of data.nodes.filter(n => n.hub)) {
+        if (hub.category && selectedCategories.size && !selectedCategories.has(hub.category)) continue;
         if ([...neighbors.get(hub.id)].some(id => selectedIds.has(id))) matched.push(hub);
       }
     }
@@ -234,7 +282,7 @@
       swatch.style.color = n.color;
       button.append(swatch, element("span", "result-label", displayLabel(n)),
         element("span", "result-kind", reportLabels[state] || kindNames[n.kind]));
-      button.title = displayLabel(n);
+      button.title = n.category ? n.owner + " · " + n.label : displayLabel(n);
       button.addEventListener("click", () => select(n.id));
       $("results").append(button);
     }
@@ -242,6 +290,8 @@
   }
   function clearFilters() {
     $("search").value = "";
+    selectedCategories.clear();
+    renderCategoryTags();
     for (const filter of filters) filter.value = "all";
     applyFilters();
   }
@@ -275,7 +325,10 @@
     const state = reportState(n);
     if (state) badges.append(element("span", `badge report-state ${state}`, reportLabels[state]));
     if (n.target) detail.append(element("p", "", n.target));
-    if (n.hub) detail.append(element("p", "path", n.objectIds[0]));
+    if (n.category) {
+      detail.append(element("p", "path", n.owner));
+      if (n.definition) detail.append(element("p", "", n.definition));
+    } else if (n.hub) detail.append(element("p", "path", n.objectIds[0]));
     const openLabel = n.inferredFromDirectory ? "打开相关资料 ↗" : n.kind === "theme" || n.sourceKind === "plan" ? "打开主题计划 ↗" : "打开调研报告 ↗";
     if (!n.hub) detail.append(badges, element("div", "path", n.path), link(openLabel, n.url, "open-link"));
     if (n.inferredFromDirectory) detail.append(element("p", "edge-note", "由报告目录归类；尚未发现主题计划。"));
@@ -291,6 +344,7 @@
       let relation = relationNames[edge.relation];
       if (edge.relation === "cites") relation = edge.source === n.id ? "引用了" : "被引用";
       if (edge.relation === "covers") relation = n.hub ? "报告" : "研究对象";
+      if (edge.relation === "classifies" && n.hub) relation = "报告";
       if (edge.relation === "depends") relation = edge.target === n.id ? "前置调研工作" : "后续调研工作";
       const action = element("button", "text-button", displayLabel(target));
       action.style.marginLeft = "0";
@@ -407,6 +461,7 @@
       if (!active || (visible.length > 35 && state === "planned" && n.id !== focus && camera.zoom < 1.7)) continue;
       const p = points.get(n.id), r = radius(n);
       let label = displayLabel(n);
+      if (mode === "category" && n.kind === "object" && n.id !== focus) label = label.split(/[：｜]/)[0];
       if (label.length > 26 && n.id !== focus) label = label.slice(0, 25) + "…";
       const font = n.kind === "theme" ? "12px" : state === "reported" ? "600 12px" : "10px";
       ctx.font = `${font} "Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif`;
@@ -508,7 +563,13 @@
     }
   });
   $("search").addEventListener("input", applyFilters);
-  for (const filter of filters) filter.addEventListener("change", applyFilters);
+  for (const filter of filters) filter.addEventListener("change", () => {
+    if (filter === $("category-filter") && filter.value !== "all") {
+      selectedCategories.add(filter.value);
+      renderCategoryTags();
+    }
+    applyFilters();
+  });
   $("clear-filters").addEventListener("click", clearFilters);
   new ResizeObserver(resize).observe(container);
   new IntersectionObserver(entries => { inViewport = entries[0].isIntersecting; lastTime = 0; if (inViewport) requestDraw(); }).observe(container);

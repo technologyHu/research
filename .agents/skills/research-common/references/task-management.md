@@ -4,6 +4,8 @@
 
 Windows 调用 Python 可加 `-X utf8 -B`，读写文档使用 UTF-8。用 subprocess 捕获脚本输出时显式指定 `text=True, encoding="utf-8"`，不要让系统默认 GBK 解码中文或数学符号。脚本的 JSON／Markdown 输出采用 UTF-8。
 
+解析计划表使用 `markdown-it-py`，依赖列在 [requirements.txt](../requirements.txt)。新建任务默认继承计划行的工作分类。同一对象对应多个不同分类时，加 `--plan-task T001` 指定计划行。要调整实际归属，重复使用 `--category`，每次只填[本主题已定义的一个名称](markdown-metadata.md#工作分类的继承与校验)。
+
 新任务优先用可重复的 `--perspective` 选择[调研视角](markdown-metadata.md)，按需重复 `--category` 和 `--related-theme`。单视角仍接受 `--type`，分析入口沿用 `--type analysis`。
 
 ## 创建与定位

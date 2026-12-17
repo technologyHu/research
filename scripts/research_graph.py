@@ -20,15 +20,12 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-import unicodedata
 from urllib.parse import unquote, urlsplit, quote
-
-from markdown_it import MarkdownIt
-import yaml
 
 # The same catalog is used by the portable task tools and the repository graph.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".agents/skills/research-common/scripts"))
 import report_frontmatter as front
+from research_plan import TASK_SECTIONS, parse_markdown, work_ids, plan_categories, check_categories
 from research_catalog import require_research_leaf, tree_directory, date_separator, LOCAL_REVIEW_LABELS, analysis_subject, has_generated_report_opening, read_registry, normalize_theme, report_metadata_path, split_name, theme_lookup
 
 TYPES = {"paper": "论文", "open-source": "开源项目", "product": "产品",
@@ -45,109 +42,13 @@ STATUS = {"draft": "草案", "active": "进行中", "paused": "暂停",
           "done": "已完成", "deferred": "暂缓", "cancelled": "已取消",
           "complete": "完整", "unknown": "未标注",
           **{f"review_{key}": value for key, value in LOCAL_REVIEW_LABELS.items()}}
-MD = MarkdownIt("commonmark").enable("table")
 START, END = "<!-- research-graph:start -->", "<!-- research-graph:end -->"
-TASK_SECTIONS = {"对象与任务", "调研任务"}
 EXCLUDED = {".tmp", "references", "assets", "archive", "node_modules", ".git", ".agents"}
 SUPPORT_ROOTS = EXCLUDED | {"docs", "scripts", "tests", "plans", "reports"} | set(REPORT_GROUPS)
 
 
 def digest(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()[:16]
-
-
-def inline_text(token) -> str:
-    if token.children is None:
-        return token.content
-    return "".join(t.content if t.type not in {"softbreak", "hardbreak"} else " "
-                   for t in token.children if t.type in {"text", "code_inline", "softbreak", "hardbreak"})
-
-
-def work_ids(headers: list[str], row: list[str]) -> list[str]:
-    """Read identity columns only; dependency/reference IDs are not owners."""
-    identity_fields = {"id", "任务", "工作", "任务id", "工作id", "任务编号", "工作编号",
-                       "调研工作id", "调研工作编号", "关联任务", "关联工作", "关联任务id", "关联工作id",
-                       "任务/对象id", "工作/对象id"}
-    values = []
-    for header, value in zip(headers, row):
-        normalized = re.sub(r"\s+", "", unicodedata.normalize("NFKC", header)).casefold()
-        if normalized in identity_fields:
-            values.append(value)
-    return list(dict.fromkeys(re.findall(r"\bT\d+\b", " ".join(values))))
-
-
-def parse_markdown(text: str) -> dict:
-    """Read headings, actual Markdown links and tables; ignore links in code/comments."""
-    meta = {}
-    body = text
-    front = re.match(r"\A---\s*\n(.*?)\n---\s*(?:\n|$)", text, re.S)
-    if front:
-        value = yaml.safe_load(front.group(1))
-        if not isinstance(value, dict):
-            raise ValueError("Markdown front matter must be a mapping")
-        meta = value
-        body = text[front.end():]
-    tokens = MD.parse(body)
-    body_lines = body.splitlines()
-    title, section, tables, links, summaries, paragraphs = "", "", [], [], [], []
-    rows, row = [], []
-    in_table = False
-    headings, table_headers, row_links = [], [], []
-    table_order = 0
-    for i, token in enumerate(tokens):
-        if token.type == "heading_open":
-            section = inline_text(tokens[i + 1])
-            level = int(token.tag[1:])
-            while headings and headings[-1][0] >= level:
-                headings.pop()
-            headings.append((level, section))
-            if token.tag == "h1" and not title:
-                title = section
-        elif token.type == "html_block":
-            match = re.search(r"<!--\s*research-summary\s*\n(.*?)-->", token.content, re.S)
-            if match:
-                summaries.append(match.group(1))
-        elif token.type == "table_open":
-            rows = []
-            in_table = True
-            table_headers = []
-            table_order = i
-        elif token.type == "tr_open":
-            row = []
-            row_links = []
-        elif token.type == "inline":
-            cell_index = len(row)
-            if i and tokens[i - 1].type in {"th_open", "td_open"}:
-                row.append(inline_text(token))
-            elif not in_table and i and tokens[i - 1].type != "heading_open":
-                paragraphs.append({"section": section, "sections": [h[1] for h in headings],
-                                   "order": i, "text": inline_text(token)})
-            children = token.children or []
-            for child in children:
-                if child.type == "link_open":
-                    link = {"href": child.attrGet("href"), "section": section,
-                            "sections": [h[1] for h in headings], "inTable": in_table,
-                            "field": table_headers[cell_index] if cell_index < len(table_headers) else "",
-                            "text": inline_text(token),
-                            "context": "\n".join(body_lines[slice(*token.map)]) if token.map else token.content}
-                    links.append(link)
-                    if in_table:
-                        row_links.append(link)
-        elif token.type == "tr_close":
-            if not table_headers:
-                table_headers = list(row)
-            else:
-                # Bind a report cell to the row's work-ID column, never IDs in
-                # a prerequisite/reference column elsewhere on the same row.
-                for link in row_links:
-                    link["taskIds"] = work_ids(table_headers, row)
-            rows.append(row)
-        elif token.type == "table_close" and rows:
-            tables.append({"section": section, "sections": [h[1] for h in headings],
-                           "order": table_order, "headers": rows[0], "rows": rows[1:]})
-            in_table = False
-    return {"meta": meta, "title": title, "tables": tables, "links": links, "summaries": summaries,
-            "paragraphs": paragraphs}
 
 
 def next_steps(parsed: dict) -> list[str]:
@@ -471,6 +372,7 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
             report.update({key: primary[key] for key in ("theme", "themeId", "themePath")})
 
     plans, tasks = {}, {}
+    category_definitions = {}
     plan_candidates = {path for path in root.glob("*/plan.md") if path.parent.name not in SUPPORT_ROOTS}
     plan_candidates.update(tree_plans)
     plan_candidates.update((root / "plans").glob("*/plan.md"))
@@ -509,6 +411,10 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
                           status=canonical_status(text_value(meta.get("status"))), path=rel,
                           revision=meta.get("revision"), updatedAt=text_value(meta.get("updated_at")))
         plans[theme] = (theme_node, parsed)
+        assignments = {}
+        if group == "research-reports" and meta.get("schema_version") == 3:
+            vocabulary, assignments = plan_categories(parsed, rel)
+            category_definitions[theme] = vocabulary
         for table in parsed["tables"]:
             section = next((title for title in table["sections"]
                             if title in TASK_SECTIONS or "对象与任务" in title), None)
@@ -528,11 +434,13 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
                 task_type = re.split(r"[、,，]", planned)[0].strip() if planned else re.split(r"[／/：:]", target)[0].strip()
                 object_id = next((value.strip() for header, value in zip(table["headers"], row)
                                   if re.sub(r"\s+", "", header).casefold() == "对象id"), "")
+                categories = assignments.get(task_id, ("", []))[1]
                 task = node(id=identity, kind="task", type=task_type if task_type in TYPES else "unknown",
                             label=table_value(table["headers"], row, "本次目标", "目标") or target,
                             displayLabel=object_id or task_id, target=target,
                             taskId=task_id, theme=theme, path=rel, objectId=object_id,
-                            plannedViews=planned, plannedCategory=table_value(table["headers"], row, "工作分类"),
+                            plannedViews=planned, plannedCategories=categories,
+                            plannedCategory="、".join(categories) if task_id in assignments else table_value(table["headers"], row, "工作分类"),
                             status=canonical_status(table_value(table["headers"], row, "状态")),
                             priority=table_value(table["headers"], row, "优先级"),
                             runId=table_value(table["headers"], row, "run_id"),
@@ -543,6 +451,8 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
     # Report directories remain browsable even when no persistent theme plan exists.
     for rel, (report, _) in reports.items():
         theme = report["theme"]
+        if rel in tree_report_paths and report["type"] != "analysis":
+            check_categories(report["categories"], category_definitions.get(theme, {}), rel)
         if theme not in plans:
             group, _, short_theme = theme.partition("/")
             theme_data = registered(short_theme)
@@ -699,9 +609,9 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
             "updatedAt": max((n.get("updatedAt", "") for n in output), default=""),
             "nodes": output, "edges": sorted(output_edges.values(), key=lambda e: (e["source"], e["target"], e["relation"])),
             "reports": sorted(report_metadata.values(), key=lambda r: r["id"]),
-            "themeOverview": overview,
+            "themeOverview": overview, "categoryDefinitions": category_definitions,
             "themeTree": {k: {f: entry[f] for f in ("label", "path", "parent")} for k, entry in registry.items()},
-            "planEntries": [{f: t[f] for f in ("taskId", "theme", "path", "target", "objectId", "plannedViews", "plannedCategory", "statusLabel")}
+            "planEntries": [{f: t[f] for f in ("taskId", "theme", "path", "target", "objectId", "plannedViews", "plannedCategory", "plannedCategories", "statusLabel")}
                             for t, _ in tasks.values()],
             "warnings": sorted(set(warnings))}
 

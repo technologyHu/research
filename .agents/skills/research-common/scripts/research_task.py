@@ -19,6 +19,7 @@ import validate_results
 import research_update
 import report_frontmatter as front
 import research_catalog as catalog
+from research_plan import task_categories
 import research_articles as articles
 from research_paths import MODE, TEMP, LOCAL_LAYOUT, REPORT_ROOTS, checked_paths, delivery_entries, display_paths, encode_outline, relative
 
@@ -216,7 +217,7 @@ def claimed_metadata(output, workspace, outline, implicit):
     return metadata
 
 
-def create_task(workspace, topic, kind, depth="standard", workflow="auto", items=None, fields=None, output=None, goal=None, extras=None, report="report.md", theme=None, references=None, target=None, native_target_name=None, *, researcher=None, perspectives=None, categories=None, related_themes=None):
+def create_task(workspace, topic, kind, depth="standard", workflow="auto", items=None, fields=None, output=None, goal=None, extras=None, report="report.md", theme=None, references=None, target=None, native_target_name=None, *, researcher=None, perspectives=None, categories=None, related_themes=None, plan_task=None):
     workspace = Path(workspace).resolve()
     if not workspace.is_dir() or not topic.strip() or kind not in validate_results.TYPES or depth not in {"brief", "standard", "detailed"}:
         raise ValueError("An existing workspace, topic, type and valid depth are required")
@@ -356,12 +357,18 @@ def create_task(workspace, topic, kind, depth="standard", workflow="auto", items
     if directory_layout == "dated-flat":
         outline.update(metadata, theme_id=theme_id, theme_slug=theme_slug,
                        theme_path=entry["path"], theme_name=entry["label"])
+    if plan_task and (not tree or category == "analysis"):
+        raise ValueError("--plan-task requires a research task in the theme tree")
     if directory_layout == "dated-flat" and (not existing_report or front.is_report(previous) and previous.get("schema_version") in (2, 3)):
         views = perspectives if perspectives is not None else previous.get("perspectives", [] if category == "analysis" else [category])
         if views and views[0] != category:
             raise ValueError("The first perspective must match the primary task type")
         related = previous.get("related_themes", []) if related_themes is None else related_themes
         related = [catalog.theme_entry(workspace, name)["id"] for name in related]
+        if tree and category != "analysis":
+            categories = task_categories(workspace, entry, parsed, previous, categories, plan_task)
+            if plan_task:
+                outline["plan_task"] = plan_task
         outline.update(report_format=3 if tree else 2, report_revision=previous.get("revision", 1),
                        perspectives=views, related_themes=related,
                        categories=previous.get("categories", []) if categories is None else categories)
@@ -767,7 +774,8 @@ def main():
     create.add_argument("--topic", required=True)
     create.add_argument("--type", choices=sorted(validate_results.TYPES), dest="kind")
     create.add_argument("--perspective", choices=front.VIEWS, action="append", dest="perspectives")
-    create.add_argument("--category", action="append", dest="categories")
+    create.add_argument("--category", action="append", dest="categories", help="Override planned categories (repeatable)")
+    create.add_argument("--plan-task", help="Select a plan task by ID, e.g. T001, for category inheritance")
     create.add_argument("--related-theme", action="append", dest="related_themes")
     create.add_argument("--depth", choices=("brief", "standard", "detailed"), default="standard")
     create.add_argument("--workflow", choices=("auto", "light", "full"), default="auto")
@@ -866,7 +874,7 @@ def main():
             kind = args.kind or (args.perspectives or [None])[0]
             if not kind:
                 parser.error("create requires --perspective or --type")
-            result = create_task(args.workspace, args.topic, kind, args.depth, args.workflow, args.items, args.fields, args.output, args.goal, extras, args.report, args.theme, args.references, args.target, args.native_target_name, researcher=args.researcher, perspectives=args.perspectives, categories=args.categories, related_themes=args.related_themes)
+            result = create_task(args.workspace, args.topic, kind, args.depth, args.workflow, args.items, args.fields, args.output, args.goal, extras, args.report, args.theme, args.references, args.target, args.native_target_name, researcher=args.researcher, perspectives=args.perspectives, categories=args.categories, related_themes=args.related_themes, plan_task=args.plan_task)
         elif args.command == "list":
             result = list_tasks(args.workspace, args.topic)
         elif args.command == "show":

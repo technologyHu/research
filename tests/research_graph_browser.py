@@ -48,6 +48,26 @@ def exercise(page, url, expected):
         page.locator("#clear-filters").click()
         require(not errors, "empty state must have no JavaScript errors")
         return
+    page.locator('[data-view="category"]').click()
+    groups = {}
+    for report in expected["reports"]:
+        for label in report.get("categories", []):
+            key = json.dumps([report["themeId"], label], ensure_ascii=False, separators=(",", ":"))
+            groups.setdefault(key, set()).add(report["id"])
+    require(page.locator(".result").count() == len(expected["reports"]) + len(groups),
+            "category view keeps one node per report and one per theme/category")
+    if groups:
+        page.locator('button[data-node-id^="category:"]').first.click()
+        require(page.locator("#detail .detail-links li").count() > 0, "category opens linked reports")
+        chosen = list(groups)[:2]
+        for key in chosen:
+            page.locator("#category-filter").select_option(key)
+        united = set().union(*(groups[key] for key in chosen))
+        require(page.locator(".result").count() == len(united) + len(chosen), "multi-select uses a deduplicated union")
+        page.locator("#category-tags button").first.click()
+        require(page.locator("#category-tags button").count() == len(chosen) - 1, "remove a category")
+        page.locator("#clear-filters").click()
+        require(page.locator("#category-tags button").count() == 0, "clear category filters")
     page.locator('[data-view="object"]').click()
     ids = {obj for r in expected["reports"] if r["type"] != "analysis" for obj in r.get("objectIds", [])}
     require(page.locator(".result").count() == len(expected["reports"]) + len(ids), "objects share one hub per ID")

@@ -12,6 +12,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 import report_frontmatter as front
+from research_plan import read_categories, check_categories
 from research_catalog import has_generated_report_opening, report_metadata_path, require_research_leaf, theme_entry
 from research_context import OPENING_VERSION, delivery_config, legacy_visible_note, render_report_note, report_context
 from research_update import check_update, note_span, split_preamble
@@ -282,7 +283,10 @@ def validate(root, outline_path=None, fields_path=None):
                 if data["schema_version"] == 3 and data["kind"] == "research":
                     group = next((p for p in root.parents if p.name == "research-reports"), None)
                     if group and (group.parent / "themes.yaml").is_file():
-                        require_research_leaf(theme_entry(group.parent, data["theme"]))
+                        entry = theme_entry(group.parent, data["theme"])
+                        require_research_leaf(entry)
+                        vocabulary, _ = read_categories(group.parent, entry)
+                        check_categories(data.get("categories", []), vocabulary, document)
                 if report_metadata_path(document).exists() or "<!-- research-summary" in without_code(body, keep_comments=True):
                     raise ValueError("Duplicate report metadata")
                 inline[document] = (data, body)

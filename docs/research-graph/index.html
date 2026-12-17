@@ -25,6 +25,7 @@
       <section class="map-panel" aria-label="交互调研图谱">
         <div class="graph-views" role="group" aria-label="浏览方式">
           <button data-view="theme" aria-pressed="true">主题视图</button>
+          <button data-view="category" aria-pressed="false">分类视图</button>
           <button data-view="object" aria-pressed="false">对象视图</button>
           <button data-view="citation" aria-pressed="false">引用视图</button>
           <span id="view-note">按主题查看调研工作</span>
@@ -34,13 +35,14 @@
           <div class="filter-row">
             <select id="theme-filter" aria-label="按主题筛选"><option value="all">全部主题</option></select>
             <select id="type-filter" aria-label="按调研视角筛选"><option value="all">全部视角</option></select>
-            <select id="category-filter" aria-label="按工作分类筛选"><option value="all">全部分类</option></select>
+            <select id="category-filter" aria-label="按工作分类筛选，可多选"><option value="all">全部分类</option></select>
             <select id="status-filter" aria-label="按报告状态筛选"><option value="all">全部状态</option></select>
             <select id="author-filter" aria-label="按调研人筛选"><option value="all">全部调研人</option></select>
             <select id="kind-filter" aria-label="按文档性质筛选"><option value="all">全部文档</option><option value="research">调研报告</option><option value="analysis">分析洞察</option></select>
             <select id="month-filter" aria-label="按修订月份筛选"><option value="all">全部月份</option></select>
           </div>
         </div>
+        <div id="category-tags" aria-label="已选工作分类" aria-live="polite"></div>
         <div class="map" id="map">
           <canvas id="graph" tabindex="0" role="img" aria-label="调研关系网络；可使用下方结果列表选择节点"></canvas>
           <div class="map-caption"><span class="live-dot"></span><span id="visible-count">正在读取图谱</span></div>

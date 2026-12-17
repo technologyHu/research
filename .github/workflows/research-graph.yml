@@ -7,6 +7,7 @@ on:
       - 'themes.yaml'
       - '.agents/skills/research-common/scripts/research_catalog.py'
       - '.agents/skills/research-common/scripts/report_frontmatter.py'
+      - '.agents/skills/research-common/scripts/research_plan.py'
       - 'research-reports/**'
       - 'analysis-reports/**'
       - '*/plan.md'

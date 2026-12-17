@@ -32,5 +32,8 @@ main{max-width:1680px;margin:0 auto;padding:0 4%}.intro{display:flex;justify-con
 .graph-views button{padding:7px 12px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:12px;cursor:pointer}
 .graph-views button[aria-pressed=true]{border-color:#33736d;background:#143437;color:#78edd4}
 .graph-views button:hover{background:#1a3040;color:white}
+#category-tags:not(:empty){display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:10px 16px;color:var(--muted);font-size:12px}
+#category-tags button{font:inherit;color:#8aeedc;background:#133434;border-color:#31655d;cursor:pointer;max-width:100%;text-align:left}
+#category-tags button:hover{border-color:#8aeedc}
 #view-note{margin-left:auto;font-size:11px;color:var(--muted)}
 @media(max-width:760px){#view-note{width:100%;margin:4px 0}.graph-views{padding:12px 12px 0}}

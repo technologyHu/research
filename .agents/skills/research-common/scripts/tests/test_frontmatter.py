@@ -18,6 +18,7 @@ class ReportFrontMatter(unittest.TestCase):
     write_report = fixtures.TaskWorkflow.write_report
 
     def test_multi_view_round_trip(self):
+        self.plan()
         views = ["paper", "open-source", "benchmark"]
         job = self.create(theme="harness-example", items=["iptc=I-PTC"], perspectives=views,
                           categories=["方法优化", "Benchmark"], related_themes=["harness"])
@@ -44,6 +45,59 @@ class ReportFrontMatter(unittest.TestCase):
         resume = task.create_task(self.workspace, "复核", "benchmark", output=result.parent,
                                   items=["iptc=I-PTC"], perspectives=views[::-1])
         self.assertEqual(resume["report_id"], data["report_id"])
+
+    def plan(self, extra=""):
+        path = self.workspace / "research-reports/harness/example/plan.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("""---
+schema_version: 3
+kind: research-plan
+theme: harness-example
+---
+## 工作分类
+
+| 工作分类 | 判断依据 |
+| --- | --- |
+| 方法优化 | 改进实现 |
+| Benchmark | 提供评测 |
+
+## 对象与任务
+
+| ID | 对象 ID | 工作分类 |
+| --- | --- | --- |
+| T001 | `iptc` | 方法优化、Benchmark |
+""" + extra, encoding="utf8")
+        return path
+
+    def test_plan_drives_categories_but_report_keeps_its_actual_selection(self):
+        plan = self.plan()
+        args = dict(theme="harness-example", items=["iptc=I-PTC"])
+        job = self.create(**args)
+        self.assertEqual(job["categories"], ["方法优化", "Benchmark"])
+        _, _, report = self.write_report(job)
+        self.assertEqual(front.split(report.read_text(encoding="utf8"))[0]["categories"], job["categories"])
+        self.plan("| T002 | iptc | Benchmark |\n")
+        self.assertEqual(self.create(output=report.parent)["categories"], job["categories"])
+        with self.assertRaisesRegex(ValueError, "plan-task"):
+            self.create(**args, target="other")
+        self.assertEqual(self.create(**args, target="two", plan_task="T002")["categories"], ["Benchmark"])
+        self.assertEqual(self.create(**args, target="three", categories=["方法优化"])["categories"], ["方法优化"])
+        with self.assertRaisesRegex(ValueError, "不匹配"):
+            self.create(theme="harness-example", items=["other=Other"], plan_task="T001")
+        plan.write_text(plan.read_text(encoding="utf8").replace("Benchmark", "评测"), encoding="utf8")
+        self.assertFalse(reports.validate(report.parent)["valid"])
+
+    def test_invalid_plan_and_undeclared_categories(self):
+        args = dict(theme="harness-example", items=["iptc=I-PTC"])
+        with self.assertRaisesRegex(ValueError, "未在本主题"):
+            self.create(**args, categories=["其他"])
+        for bad in ("方法优化、方法优化", "未知分类", "方法优化、"):
+            self.plan(f"| T002 | demo | {bad} |\n")
+            with self.assertRaises(ValueError):
+                self.create(**args)
+        self.plan()
+        with self.assertRaisesRegex(ValueError, "未在本主题"):
+            self.create(theme="harness-architecture", categories=["Benchmark"])
 
     def test_ambiguous_or_unrecognized_yaml_is_not_overwritten(self):
         work, _, report = self.write_report(self.create())

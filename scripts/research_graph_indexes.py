@@ -76,11 +76,11 @@ def render_indexes(root: Path, graph: dict) -> dict[str, str]:
     if not by_object:
         lines += ["暂无已交付报告。", ""]
     if by_plan:
-        lines += ["## 计划中的对象", "", "| 对象 | 对象 ID | 主题与任务 | 计划视角 | 进度 |", "| --- | --- | --- | --- | --- |"]
+        lines += ["## 计划中的对象", "", "| 对象 | 对象 ID | 主题与任务 | 计划视角 | 工作分类 | 进度 |", "| --- | --- | --- | --- | --- | --- |"]
         for obj in sorted(by_plan):
             for t in by_plan[obj]:
                 label = title(t["theme"].split("/", 1)[1]) + " · " + t["taskId"]
-                lines.append(f'| {cell(t["target"])} | {cell(obj)} | {link(objects, t["path"], label)} | {cell(t["plannedViews"])} | {t["statusLabel"]} |')
+                lines.append(f'| {cell(t["target"])} | {cell(obj)} | {link(objects, t["path"], label)} | {cell(t["plannedViews"])} | {cell(t["plannedCategory"]) or "—"} | {t["statusLabel"]} |')
     result[objects] = managed(root, objects, lines)
     lines = ["# 调研视角索引", "", "按报告实际覆盖的视角收录。同一篇报告可在多个视角下查看。",
              "", link(views, objects, "按研究对象浏览")]
@@ -132,13 +132,23 @@ def render_indexes(root: Path, graph: dict) -> dict[str, str]:
                     task_link = link(path, plan, f"{total} 项 · 查看计划") if plan else str(total)
                     child_link = link(path, "/".join([group, *sub, "README.md"]), title(child).split(" / ")[-1])
                     lines.append(f"| {child_link} | {count} | {len(research)} | {len(rows)-len(research)} | {task_link} |")
+            pending = [t for t in tasks if t["theme"] == group + "/" + key]
+            definitions = graph.get("categoryDefinitions", {}).get(group + "/" + key, {})
+            if definitions:
+                actual = [r for r in local if r["themeId"] == key and r["type"] != "analysis"]
+                lines += ["", "## 工作分类", "",
+                          f"共 {len(pending)} 项任务、{len(actual)} 篇报告。每类分别统计，同一项工作可归入多类。", "",
+                          "| 工作分类 | 计划任务 | 已有报告 | 判断依据 |", "| --- | ---: | ---: | --- |"]
+                for name, definition in definitions.items():
+                    planned = sum(name in t["plannedCategories"] for t in pending)
+                    delivered = sum(name in r["categories"] for r in actual)
+                    lines.append(f"| {cell(name)} | {planned} | {delivered} | {cell(definition)} |")
             for analysis, heading in [(False, "调研报告"), (True, "分析洞察")]:
                 rows = [r for r in local if (r["type"] == "analysis") == analysis]
                 if rows or group.startswith("analysis") == analysis:
                     lines += ["", "## " + heading, "", *report_table(path, rows)]
             if related:
                 lines += ["", "## 其他主题的关联成果", "", *report_table(path, related)]
-            pending = [t for t in tasks if t["theme"] == group + "/" + key]
             if len(pending) > 15:
                 lines += ["", f"计划共 {len(pending)} 项任务，完整清单及进度见本页顶部的计划链接。"]
             elif pending:

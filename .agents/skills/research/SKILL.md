@@ -5,7 +5,7 @@ description: 统筹论文、开源项目、产品和评测的对象调研与计�
 
 # Research：调研报告入口
 
-先确定主主题和专题，再按实际目标组合[调研视角](../research-common/references/markdown-metadata.md)。一个对象的论文、实现和评测可共用一次取证与一篇报告。工作分类沿用主题定义。
+先确定主主题和专题，再按实际目标组合[调研视角](../research-common/references/markdown-metadata.md)。一个对象的论文、实现和评测可共用一次取证与一篇报告。工作分类只在本主题计划中定义。每个任务按对象 ID 和任务编号匹配一行，多选分类用顿号分隔，成稿时核对实际归属。
 
 负责 `paper`、`open-source`、`product`、`benchmark` 的对象调研，正式报告保存到 `research-reports/<主题路径>/<对象 ID>[__<专题>]__<时间>/report.md`。OpenJiuwen Harness 是组织归属，不限定研究对象。
 
