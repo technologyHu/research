@@ -567,11 +567,11 @@ Category
 Compatibility
 :   Requires iOS 18.0 or later.
 
-    * **iPhone**\
+    * **iPhone**
       Requires iOS 18.0 or later.
-    * **iPad**\
+    * **iPad**
       Requires iPadOS 18.0 or later.
-    * **Apple Watch**\
+    * **Apple Watch**
       Requires watchOS 9.0 or later.
 
 Location
@@ -587,18 +587,18 @@ Age Rating
 
     * 18+
     * [Learn More](https://apps.apple.com/us/iphone/story/id1825160725)
-    * **Infrequent**\
-      Cartoon or Fantasy Violence\
-      Realistic Violence\
-      Profanity or Crude Humor\
-      Mature or Suggestive Themes\
-      Horror/Fear Themes\
-      Alcohol, Tobacco, Drug Use or References\
-      Sexual Content or Nudity\
-      Guns or Other Weapons\
+    * **Infrequent**
+      Cartoon or Fantasy Violence
+      Realistic Violence
+      Profanity or Crude Humor
+      Mature or Suggestive Themes
+      Horror/Fear Themes
+      Alcohol, Tobacco, Drug Use or References
+      Sexual Content or Nudity
+      Guns or Other Weapons
 
-      **Contains**\
-      Unrestricted Web Access\
+      **Contains**
+      Unrestricted Web Access
       Health or Wellness Topics
 
 Copyright

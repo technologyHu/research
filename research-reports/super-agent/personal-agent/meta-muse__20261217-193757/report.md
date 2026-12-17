@@ -1,5 +1,4 @@
 ---
-schema_version: 3
 kind: research
 report_id: report-53d86c7aa1c24703bd9664d84451e62e
 title: Meta Muse 产品调研｜个人目标、周期购物与授权履约
@@ -13,23 +12,24 @@ categories:
 - 生活事务代办
 - 授权与人工接手
 items:
-- completion: partial
-  id: meta-muse
+- id: meta-muse
   name: Meta Muse
-  type: product
-  version: 消费版，2026-11-11 公开资料快照，五个有一手开放证据的市场
 status: partial
-revision: 1
 created_at: '2026-11-11T17:06:29+08:00'
-updated_at: '2026-11-11T23:09:07+08:00'
-researcher: technologyHu
+updated_at: '2026-12-17T19:37:57+08:00'
+created_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
+updated_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
 core_gaps:
 - item_id: meta-muse
   question: 第二轮偏好复用、缺货替代、含配送费总价和商家订单结果是否实测？
   reason: 本轮未使用合资格测试账号、受控付款和商家订单环境。跨天偏好复用、缺货处理、含配送费总价、接单回执与重复提交仍待实测。
 run_id: 20261111t145715z-78702444
 workflow: full
-research_digest: aaea05c9a22f986e368ea54022f22eaf9e3b135b9dad27448bbcf3b39aa4e452
+research_digest: 71860b0c5407ead5bd4b3c60c59e956a7f81ad225f254042e89c609777a36e7f
 ---
 # Meta Muse 产品调研｜个人目标、周期购物与授权履约
 
