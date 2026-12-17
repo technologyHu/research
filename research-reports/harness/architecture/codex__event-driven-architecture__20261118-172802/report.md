@@ -8,7 +8,9 @@ target: event-driven-architecture
 related_themes: []
 perspectives:
 - product
-categories: []
+categories:
+- 事件与轮次调度
+- 状态与恢复
 items:
 - completion: complete
   id: codex
@@ -32,7 +34,7 @@ update:
   - '### 9.1 Core EventMsg 的生产者'
 run_id: 20261118t091454z-f57de6fc
 workflow: light
-research_digest: 04232e6d5e09af9decec94f47c099228f0ab3e5dcee0e3c3848eb2c6f0f79dbb
+research_digest: d2218c210ccd02daf7e6e89f3da1d9ffb212249b468d66afdd60e567153fa3f6
 ---
 # Codex 的事件驱动机制
 
