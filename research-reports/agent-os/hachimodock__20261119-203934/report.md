@@ -1,16 +1,50 @@
+---
+schema_version: 3
+kind: research
+report_id: report-c9579138f6094b519dc5247fd63e155f
+title: HachimoDock 调研：从桌面 Agent 状态跟随到宠物语音控制
+theme: agent-os
+target: hachimodock
+related_themes: []
+perspectives:
+- open-source
+categories: []
+items:
+- completion: complete
+  id: hachimodock
+  name: HachimoDock
+  type: open-source
+  version: 786e03940510b05cab25fa996b799ce3a5e90751
+status: complete
+revision: 1
+created_at: '2026-11-19T11:35:26+08:00'
+updated_at: '2026-11-19T20:39:34+08:00'
+researcher: technologyHu
+non_core_gaps:
+- item_id: hachimodock
+  question: 补充问题
+  reason: 本轮按固定版本源码核对接口，未联调运行中的桥接服务或实体设备。
+update:
+  added_sections: []
+  allow_files: []
+  baseline_date: 原报告未单独标注；原文日期说明保留
+  baseline_gaps: 补充问题：本次未在运行中的 PC Pet Manager、实机或在线服务上执行示例。；更早记录：补充问题：本次未做设备和在线模型联调。
+  baseline_sha256: 1dd0e06e2723fc59e3faaeab90038c813970ba7377cda7c26a79cb6060432752
+  baseline_version: HachimoDock（786e03940510b05cab25fa996b799ce3a5e90751）
+  files_sha256: 25acd2fbb807ff4d25ee586a2cf733a261454b25db614ace066ed6c491c8f475
+  sections:
+  - '## 4. 扩展开发与复用许可'
+run_id: 20261119t122848z-0be04ea6
+workflow: light
+delivery:
+  extra_files:
+  - path: assets/LICENSE.txt
+    reason: 随原报告动画提供许可
+  report: report.md
+research_digest: 985cacdb1c667a2d6248b5b582f970d77667ccff2877438ea126207d407a6908
+---
 # HachimoDock 调研：从桌面 Agent 状态跟随到宠物语音控制
 
-> 调研状态：局部复查完成
->
-> 采用版本：HachimoDock（786e03940510b05cab25fa996b799ce3a5e90751）
->
-> 调研人：technologyHu
->
-> 最近修订时间：2026-11-19 20:39:34（北京时间）
->
-> 其他待确认事项：本轮按固定版本源码核对接口，未联调运行中的桥接服务或实体设备。
->
-> 附加交付：[assets/LICENSE.txt](<assets/LICENSE.txt>)
 
 HachimoDock 由桌上的 ESP32-P4 小屏和用户电脑上的 Pet Manager 组成。小屏可以显示编程任务进度、接收按键和语音，也能独立运行番茄钟等本地组件。涉及编程会话、对话模型或米家账号时，由电脑连接相应的应用和服务。[项目说明][overview] · [设备协议][pcm]
 
