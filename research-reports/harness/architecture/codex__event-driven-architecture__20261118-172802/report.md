@@ -1,5 +1,4 @@
 ---
-schema_version: 3
 kind: research
 report_id: report-a09a845301ca4e51b17a9226a2cc2c57
 title: Codex 的事件驱动机制
@@ -12,13 +11,9 @@ categories:
 - 事件与轮次调度
 - 状态与恢复
 items:
-- completion: complete
-  id: codex
+- id: codex
   name: Codex
-  type: product
-  version: 3dbc6f86570ec10aaf1df2b1011912d47274622b
 status: complete
-revision: 1
 created_at: '2026-11-18T11:29:17+08:00'
 updated_at: '2026-11-18T17:28:02+08:00'
 update:
@@ -35,6 +30,12 @@ update:
 run_id: 20261118t091454z-f57de6fc
 workflow: light
 research_digest: d2218c210ccd02daf7e6e89f3da1d9ffb212249b468d66afdd60e567153fa3f6
+created_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
+updated_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
 ---
 # Codex 的事件驱动机制
 
