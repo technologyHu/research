@@ -1,5 +1,4 @@
 ---
-schema_version: 3
 kind: research
 report_id: report-fd2531e6d5e24ef4817433ef6534fcf1
 title: Claude Tag 产品调研：共享任务、组织身份与长期协作
@@ -13,16 +12,11 @@ categories:
 - 共享上下文
 - 权限与审计
 items:
-- completion: complete
-  id: claude-tag
+- id: claude-tag
   name: Claude Tag
-  type: product
-  version: Public Beta；公开文档快照 2026-11-09
 status: complete
-revision: 1
 created_at: '2026-11-09T00:37:09+08:00'
 updated_at: '2026-11-09T15:48:39+08:00'
-researcher: technologyHu
 non_core_gaps:
 - display_question: 真实任务的成功率、能省多少人工时间和长期成本
   item_id: claude-tag
@@ -202,6 +196,12 @@ derived_from:
     title: 'Claude on call: How Claude Tag serves as Anthropic’s first responder for CI/CD failures'
     url: https://claude.com/resources/articles/ai-ci-cd-on-call
 research_digest: e25419cc3ebff2181d43a6fba67819be1c2bd3bd62ffa37dbb9739e366f4e72e
+created_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
+updated_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
 ---
 # Claude Tag 产品调研：共享任务、组织身份与长期协作
 
