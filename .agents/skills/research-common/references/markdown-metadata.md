@@ -2,7 +2,7 @@
 
 ## 选择归属
 
-对象调研的主主题必须是叶子主题，分析的主主题可以有子主题。只存一份报告。根据主要研究目标选一个已注册的主主题 `theme`，用 `related_themes` 记录其他相关主题的 ID。父主题由注册表推导。专题 `target` 用于命名目录，研究对象在 `items` 里记录。例如 Harness / 架构设计主题下的 Codex 整体架构可用 `overall-architecture`，同一主题下研究 Codex 的上下文工程可用 `context-engineering`，工具结合对象 ID 自动生成 `codex__context-engineering__<时间>`。
+对象调研的主主题必须是叶子主题，分析的主主题可以有子主题。只存一份报告。根据主要研究目标选一个已注册的主主题 `theme`，用 `related_themes` 记录其他相关主题的 ID。父主题由注册表推导。专题 `target` 用于命名目录，研究对象在 `items` 里记录。例如 Harness / 架构设计主题下的 Codex 整体架构可用 `overall-architecture`，PTC 主题下研究 Codex 的实现可用 `ptc-implementation`，工具结合对象 ID 自动生成 `codex__ptc-implementation__<时间>`。
 
 计划以研究对象为行，分别记录计划调研视角和工作分类。多选用顿号分隔。已有计划的「类型／对象」列可以继续读取。分类由本主题计划解释，只选对象的主要贡献，名称在主题内保持一致。
 

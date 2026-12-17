@@ -32,7 +32,7 @@
 ### 目录命名
 
 - 主题 ID、显示名称、英文 slug 和 parent 关系以 themes.yaml 为准。两个入口使用同一 ID，不能在技能内各起同义主题名；新主题先登记、校验，再创建报告。别名可用于输入，持久记录采用规范 ID；各入口按主题层级逐级建目录。
-- target 表示本篇报告的研究专题或范围，可以是对象简称、对象加研究切面或比较专题，不要求等于 items 中的对象 ID。例如调研 Codex 的上下文工程时，item.id 为 codex，target 为 context-engineering，报告保存为 `research-reports/harness/architecture/codex__context-engineering__YYYYMMDD-HHmmss/report.md`。同一对象的不同专题可各自形成报告；修订同一报告则沿用原 target 和 report_id。
+- target 表示本篇报告的研究专题或范围，可以是对象简称、对象加研究切面或比较专题，不要求等于 items 中的对象 ID。例如调研 Codex 的 PTC 实现时，item.id 为 codex，target 为 ptc-implementation，报告保存为 `research-reports/harness/ptc/codex__ptc-implementation__YYYYMMDD-HHmmss/report.md`。同一对象的不同专题可各自形成报告；修订同一报告则沿用原 target 和 report_id。
 - 英文 target 的片段内用单连字符 `-` 连接单词，片段间用双下划线 `__` 分隔，如 `codex__context-engineering__context-compaction`。片段数量不固定，可为一个、两个或更多，按报告范围从整体到具体排列，不固定为“对象＋专题”两段；只需一个片段时无需添加分隔符。每个片段使用小写英文、数字及单连字符，不能有空片段、首尾连字符或三个及以上连续下划线。
 - 旧单连字符名称（如 codex-context-engineering）和旧双连字符名称（如 codex--context-engineering）继续接受，读取、续查、修订和图谱索引时保留原样，不推断或自动重写片段边界，不迁移已有报告。新专题采用双下划线分隔；明确要求迁移已有报告时再单独处理目录与引用。
 - target 总长（含分隔符及 survey-／compare- 前缀）最长 64 字符；analysis 未另指定专题时，target 采用末级主题 slug。新目录以双下划线追加时间戳，如 `codex__context-engineering__20261108-120000`；日期与时间之间仍用单连字符。时间戳是独立后缀，不计入 target，不作为专题片段。旧时间戳前的单连字符继续兼容，续查和修订保持原分隔符。工具保留双下划线边界，仅将片段内的空格和单下划线规范成单连字符，不能包含路径分隔符或 Windows 保留名称。主题 ID、每级 slug 和 item.id 保留各自的单连字符。

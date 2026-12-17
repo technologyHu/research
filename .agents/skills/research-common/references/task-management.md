@@ -30,13 +30,13 @@ create 自动生成带北京时间戳的报告目录，并返回 report_id、the
 
 create 创建调研目录及其 .tmp/ 任务目录，但不创建或覆盖 report.md。按 [目录归类规则](delivery-policy.md#类型与主题归类) 输出到 [交付规范](delivery-policy.md#最终目录) 定义的报告目录；`--theme agent-memory-architecture` 指定英文主题，省略时为 general。`--target` 指定本篇报告的研究专题或范围，不要求等于对象 id；未指定时单对象任务默认采用明确给定的英文对象 id。同类型对比任务按需加 compare-。跨类型对象分别创建任务；基于已有成果的分析洞察单独使用 analysis。中文正式名称通过 `--native-target-name 扣子` 明确声明例外，内部仍可使用 `--item coze:product=扣子`。`--topic` 是中文或英文调研标题，不能因此把一般中文描述用作目录；无英文对象 id 时传 --target。`--output` 相对于 `--workspace`，新建位置必须匹配对应入口的主题层级与带时间后缀的目录结构，已有报告可原地复用。
 
-例如，确认 harness-architecture 为叶子主题后，可用以下命令调研 Codex 的上下文工程。
+例如，确认 harness-ptc 为叶子主题后，可用以下命令调研 Codex 的 PTC 实现。
 
 ```bash
-python <skills_root>/research-common/scripts/research_task.py create --workspace . --topic "Codex 上下文工程" --theme harness-architecture --perspective open-source --item codex=Codex --target context-engineering
+python <skills_root>/research-common/scripts/research_task.py create --workspace . --topic "Codex PTC 实现" --theme harness-ptc --perspective open-source --item codex=Codex --target ptc-implementation
 ```
 
-输出目录为 `research-reports/harness/architecture/codex__context-engineering__YYYYMMDD-HHmmss/`，成稿保存为其中的 report.md；结构化证据仍使用对象 id codex。`--target` 用双下划线拼接任意数量的非空片段，如 `codex__context-engineering__context-compaction`，片段内用单连字符连接单词，总长不超过 64 字符。双下划线在规范化时保留，片段内的空格和单下划线转成单连字符。同一对象的另一专题可另设 target；续查同一报告时恢复原任务或显式传 --output，已有单连字符及双连字符名称均原样保留。
+输出目录为 `research-reports/harness/ptc/codex__ptc-implementation__YYYYMMDD-HHmmss/`，成稿保存为其中的 report.md；结构化证据仍使用对象 id codex。`--target` 用双下划线拼接任意数量的非空片段，如 `codex__context-engineering__context-compaction`，片段内用单连字符连接单词，总长不超过 64 字符。双下划线在规范化时保留，片段内的空格和单下划线转成单连字符。同一对象的另一专题可另设 target；续查同一报告时恢复原任务或显式传 --output，已有单连字符及双连字符名称均原样保留。
 
 默认只有一个对象，名称取调研标题；可重复 `--item id[:type]=名称` 明确对象，两个以上自动使用 comparison。同一任务中的 items 使用同一实际类型。分析洞察例如 `--type analysis --theme agent-memory-architecture --target mechanisms__tradeoffs --item architecture:analysis=记忆架构维度`，输出为 `analysis-reports/agent/memory/architecture/mechanisms__tradeoffs__YYYYMMDD-HHmmss/`。主题层级取自注册表，theme_id 为 agent-memory-architecture，theme_slug 为 agent__memory__architecture；省略专题时不重复主题名。显式 --output 可恢复新旧主题拼接格式；已有报告的主题拼接及日期分隔符在 stamp-report 时保持原样。输入报告记录为来源，不把论文、项目、产品混合为分析对象。create／show 返回 classification，便于核对分类，不代表证据已更新。
 
