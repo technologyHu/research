@@ -8,7 +8,10 @@ target: claude-tag
 related_themes: []
 perspectives:
 - product
-categories: []
+categories:
+- 事件响应与自动化
+- 共享上下文
+- 权限与审计
 items:
 - completion: complete
   id: claude-tag
