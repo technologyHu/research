@@ -3,7 +3,7 @@ window.RESEARCH_GRAPH = {
   "schemaVersion": 2,
   "repository": "technologyHu/research",
   "branch": "openjiuwen-harness",
-  "fingerprint": "6b9dca67fe4fced7",
+  "fingerprint": "29af1dd354f24d5a",
   "types": {
     "paper": "论文",
     "open-source": "开源项目",
@@ -37,7 +37,15 @@ window.RESEARCH_GRAPH = {
       "displayLabel": "Agent OS",
       "status": "active",
       "path": "research-reports/agent-os/plan.md",
-      "revision": 49,
+      "createdBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "updatedBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "createdAt": "2026-11-18",
       "updatedAt": "2026-12-17",
       "color": "#b0a0ff",
       "statusLabel": "进行中",
@@ -54,7 +62,15 @@ window.RESEARCH_GRAPH = {
       "displayLabel": "Harness / 架构设计",
       "status": "active",
       "path": "research-reports/harness/architecture/plan.md",
-      "revision": 99,
+      "createdBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "updatedBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "createdAt": "2026-11-18",
       "updatedAt": "2026-12-17",
       "color": "#b0a0ff",
       "statusLabel": "进行中",
@@ -71,7 +87,15 @@ window.RESEARCH_GRAPH = {
       "displayLabel": "Super Agent / Personal Agent",
       "status": "active",
       "path": "research-reports/super-agent/personal-agent/plan.md",
-      "revision": 10,
+      "createdBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "updatedBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "createdAt": "2026-11-11",
       "updatedAt": "2026-12-17",
       "color": "#b0a0ff",
       "statusLabel": "进行中",
@@ -88,7 +112,15 @@ window.RESEARCH_GRAPH = {
       "displayLabel": "Super Agent / Team Agent",
       "status": "active",
       "path": "research-reports/super-agent/team-agent/plan.md",
-      "revision": 24,
+      "createdBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "updatedBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "createdAt": "2026-11-09",
       "updatedAt": "2026-12-17",
       "color": "#b0a0ff",
       "statusLabel": "进行中",
@@ -448,7 +480,14 @@ window.RESEARCH_GRAPH = {
       "objectNames": {
         "muse-gadget-sdk": "Muse Gadget SDK"
       },
-      "researcher": "technologyHu",
+      "createdBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "updatedBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
       "associationStatus": "explicit",
       "workIds": [
         "work:research-reports/agent-os:T001"
@@ -457,12 +496,12 @@ window.RESEARCH_GRAPH = {
     {
       "id": "report:report-53d86c7aa1c24703bd9664d84451e62e",
       "label": "Meta Muse 产品调研｜个人目标、周期购物与授权履约",
-      "path": "research-reports/super-agent/personal-agent/meta-muse__20261111-230907/report.md",
-      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/super-agent/personal-agent/meta-muse__20261111-230907/report.md",
+      "path": "research-reports/super-agent/personal-agent/meta-muse__20261217-193757/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/super-agent/personal-agent/meta-muse__20261217-193757/report.md",
       "status": "partial",
       "statusLabel": "部分完成",
       "type": "product",
-      "updatedAt": "2026-11-11T23:09:07+08:00",
+      "updatedAt": "2026-12-17T19:37:57+08:00",
       "createdAt": "2026-11-11T17:06:29+08:00",
       "themeId": "personal-agent",
       "themePath": [
@@ -485,7 +524,14 @@ window.RESEARCH_GRAPH = {
       "objectNames": {
         "meta-muse": "Meta Muse"
       },
-      "researcher": "technologyHu",
+      "createdBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "updatedBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
       "associationStatus": "explicit",
       "workIds": [
         "work:research-reports/personal-agent:T001"
@@ -520,6 +566,14 @@ window.RESEARCH_GRAPH = {
       "sourceReports": [],
       "objectNames": {
         "codex": "Codex"
+      },
+      "createdBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "updatedBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
       },
       "associationStatus": "explicit",
       "workIds": [
@@ -557,7 +611,14 @@ window.RESEARCH_GRAPH = {
       "objectNames": {
         "codex": "Codex"
       },
-      "researcher": "technologyHu",
+      "createdBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "updatedBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
       "associationStatus": "explicit",
       "workIds": [
         "work:research-reports/harness-architecture:T002"
@@ -591,7 +652,14 @@ window.RESEARCH_GRAPH = {
       "objectNames": {
         "hachimodock": "HachimoDock"
       },
-      "researcher": "technologyHu",
+      "createdBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "updatedBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
       "associationStatus": "explicit",
       "workIds": [
         "work:research-reports/agent-os:T002"
@@ -628,7 +696,14 @@ window.RESEARCH_GRAPH = {
       "objectNames": {
         "claude-tag": "Claude Tag"
       },
-      "researcher": "technologyHu",
+      "createdBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "updatedBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
       "associationStatus": "explicit",
       "workIds": [
         "work:research-reports/team-agent:T001"
@@ -786,6 +861,24 @@ window.RESEARCH_GRAPH = {
       "nextSteps": [
         "事件与轮次调度、状态与恢复：过载时序与吞吐量仍待实测，托管服务内部行为超出可见源码范围。",
         "系统分层与接入、事件与轮次调度、工具与执行环境：桌面具体传输、托管内部部署仍缺少公开证据；PID／IPC 端到端、资源隔离、性能、恢复和跨平台权限效果未实测。 SVG清理待完成：两份源文件删除被工具策略拒绝（blocked by policy），原文件保留，未换工具或路径绕过。"
+      ]
+    },
+    {
+      "theme": "research-reports/harness-ptc",
+      "title": "调研报告 · Harness / PTC",
+      "status": "draft",
+      "statusLabel": "草案",
+      "planPath": "research-reports/harness/ptc/plan.md",
+      "reportIds": [],
+      "nextSteps": [
+        "I-PTC：对照论文表 2、3、5 与官方实现，核对 v1.0 之后答案、验证器和 Token 统计的修订。",
+        "The Bitter Lesson of Tool Calling：核对 BFCL v4 主实验的 309 条样本如何抽取，区分主实验与额外构造的并行样本。",
+        "Six Pitfalls in Measuring the Cost of Coding Agents：查计费记录和两套任务集的结果，追踪至少一例成本结论反转的原因。",
+        "Beyond Plain MCP：核对无路由器实验配置，区分预注册测试和开发集探索，排除微调路由器的结果。",
+        "Deploying Programmatic Tool Calling for Large-Scale Agentic Systems：查明 26,528 次调用的统计范围、流量分布与同期改动，明确观察性对照的归因限制。",
+        "Is Bash All You Need?：核对各组能访问的数据、命令、接口和执行预算，指出哪些差异无法单独归因于调用方式。",
+        "FlashScript：查编译与人工修订成本是否计入，区分同模板新实例和跨模板泛化。",
+        "Compiling Agent Traces into Typed Workflows：核对 AppWorld 三个任务族、30 个留出实例的划分，检查均值、中位数及零模型调用样本对结论的影响。"
       ]
     },
     {
@@ -983,6 +1076,12 @@ window.RESEARCH_GRAPH = {
       "状态与恢复": "说明会话状态、历史记录和中断恢复如何衔接。",
       "工具与执行环境": "分析工具注册、调用、隔离和审批的实现。"
     },
+    "research-reports/harness-ptc": {
+      "PTC 方法优化": "改变工具接口、状态管理、程序校验或复用方式，能说明执行过程发生了什么变化。",
+      "效果分析": "以比较调用方式、解释结果差异或检验成本估算为主要目标。只为验证自有方法做实验的论文不另加此标签。",
+      "工程实践": "记录实际部署、运行规模和上线前后的变化，能说明生产条件与约束。",
+      "Benchmark": "提出可供不同调用方式共用的评测任务、环境和判分规则。使用现成基准做对照的工作归入效果分析。"
+    },
     "research-reports/super-agent-benchmark": {
       "Super Agent 通用": "评测跨场景的任务执行、工具使用或资源开销，不限定个人或团队身份。",
       "Personal Agent 专属": "评分依赖个人身份、偏好、历史或授权的连续性。",
@@ -1078,6 +1177,14 @@ window.RESEARCH_GRAPH = {
       "path": [
         "harness",
         "architecture"
+      ],
+      "parent": "harness"
+    },
+    "harness-ptc": {
+      "label": "Harness / PTC",
+      "path": [
+        "harness",
+        "ptc"
       ],
       "parent": "harness"
     },
@@ -2768,6 +2875,113 @@ window.RESEARCH_GRAPH = {
         "工具与执行环境"
       ],
       "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T001",
+      "theme": "research-reports/harness-ptc",
+      "path": "research-reports/harness/ptc/plan.md",
+      "target": "I-PTC",
+      "objectId": "i-ptc",
+      "plannedViews": "paper、open-source、benchmark",
+      "plannedCategory": "PTC 方法优化、Benchmark",
+      "plannedCategories": [
+        "PTC 方法优化",
+        "Benchmark"
+      ],
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T006",
+      "theme": "research-reports/harness-ptc",
+      "path": "research-reports/harness/ptc/plan.md",
+      "target": "The Bitter Lesson of Tool Calling",
+      "objectId": "bitter-lesson-of-tool-calling",
+      "plannedViews": "paper",
+      "plannedCategory": "效果分析",
+      "plannedCategories": [
+        "效果分析"
+      ],
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T008",
+      "theme": "research-reports/harness-ptc",
+      "path": "research-reports/harness/ptc/plan.md",
+      "target": "Six Pitfalls in Measuring the Cost of Coding Agents",
+      "objectId": "six-pitfalls",
+      "plannedViews": "paper",
+      "plannedCategory": "效果分析",
+      "plannedCategories": [
+        "效果分析"
+      ],
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T002",
+      "theme": "research-reports/harness-ptc",
+      "path": "research-reports/harness/ptc/plan.md",
+      "target": "Beyond Plain MCP",
+      "objectId": "beyond-plain-mcp",
+      "plannedViews": "paper",
+      "plannedCategory": "PTC 方法优化、效果分析",
+      "plannedCategories": [
+        "PTC 方法优化",
+        "效果分析"
+      ],
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T003",
+      "theme": "research-reports/harness-ptc",
+      "path": "research-reports/harness/ptc/plan.md",
+      "target": "Deploying Programmatic Tool Calling for Large-Scale Agentic Systems",
+      "objectId": "deploying-ptc",
+      "plannedViews": "paper",
+      "plannedCategory": "PTC 方法优化、工程实践",
+      "plannedCategories": [
+        "PTC 方法优化",
+        "工程实践"
+      ],
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T007",
+      "theme": "research-reports/harness-ptc",
+      "path": "research-reports/harness/ptc/plan.md",
+      "target": "Is Bash All You Need?",
+      "objectId": "is-bash-all-you-need",
+      "plannedViews": "paper",
+      "plannedCategory": "效果分析",
+      "plannedCategories": [
+        "效果分析"
+      ],
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T004",
+      "theme": "research-reports/harness-ptc",
+      "path": "research-reports/harness/ptc/plan.md",
+      "target": "FlashScript",
+      "objectId": "flashscript",
+      "plannedViews": "paper",
+      "plannedCategory": "PTC 方法优化",
+      "plannedCategories": [
+        "PTC 方法优化"
+      ],
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T005",
+      "theme": "research-reports/harness-ptc",
+      "path": "research-reports/harness/ptc/plan.md",
+      "target": "Compiling Agent Traces into Typed Workflows",
+      "objectId": "compiling-agent-traces",
+      "plannedViews": "paper",
+      "plannedCategory": "PTC 方法优化",
+      "plannedCategories": [
+        "PTC 方法优化"
+      ],
+      "statusLabel": "待开始"
     },
     {
       "taskId": "T003",

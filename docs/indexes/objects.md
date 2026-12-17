@@ -2,7 +2,7 @@
 
 # 研究对象索引
 
-共 248 个对象，其中 5 个已有调研报告。按对象 ID 汇总跨主题成果。
+共 256 个对象，其中 5 个已有调研报告。按对象 ID 汇总跨主题成果。
 
 [按调研视角浏览](perspectives.md)
 
@@ -31,7 +31,7 @@
 
 | 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
 | --- | --- | --- | --- | --- | --- |
-| [Meta Muse 产品调研｜个人目标、周期购物与授权履约](../../research-reports/super-agent/personal-agent/meta-muse__20261111-230907/report.md) | Super Agent / Personal Agent | 产品 | 主动跟进、生活事务代办、授权与人工接手 | 部分完成 | 2026-11-11 |
+| [Meta Muse 产品调研｜个人目标、周期购物与授权履约](../../research-reports/super-agent/personal-agent/meta-muse__20261217-193757/report.md) | Super Agent / Personal Agent | 产品 | 主动跟进、生活事务代办、授权与人工接手 | 部分完成 | 2026-12-17 |
 
 ### Muse Gadget SDK（muse-gadget-sdk）
 
@@ -91,7 +91,9 @@
 | AutoBuddy-Bench ⭐ | autobuddy-bench | [Super Agent / Benchmark · T014](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | 百度办公搭子 Dumate 企业版 | baidu-dumate-enterprise | [Super Agent / Team Agent · T005](../../research-reports/super-agent/team-agent/plan.md) | product | 共享上下文、分派与交接、权限与审计 | 待开始 |
 | BEAM | beam | [Super Agent / Benchmark · T021](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
+| Beyond Plain MCP | beyond-plain-mcp | [Harness / PTC · T002](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化、效果分析 | 待开始 |
 | BFCL V4 Memory | bfcl-v4-memory | [Super Agent / Benchmark · T064](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
+| The Bitter Lesson of Tool Calling | bitter-lesson-of-tool-calling | [Harness / PTC · T006](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 待开始 |
 | BuckyOS仓库 | buckyos | [Agent OS · T017](../../research-reports/agent-os/plan.md) | open-source | 个人智能与多设备系统 | 待开始 |
 | ChatGPT agent 的虚拟浏览器接管产品说明 | chatgpt-agent-virtual-browser | [Agent OS · T123](../../research-reports/agent-os/plan.md) | product | 人工干预与控制权转移 | 待开始 |
 | ChatGPT Workspace Agents | chatgpt-workspace-agents | [Super Agent / Team Agent · T010](../../research-reports/super-agent/team-agent/plan.md) | product | 事件响应与自动化、分派与交接、权限与审计 | 待开始 |
@@ -114,12 +116,14 @@
 | CoMem（记忆控制） | comem | [Super Agent / Benchmark · T045](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | CoMemBench | comembench | [Super Agent / Benchmark · T079](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 部分完成 |
 | Company Agent Bench ⭐ | company-agent-bench | [Super Agent / Benchmark · T016](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Team Agent 专属 | 待开始 |
+| Compiling Agent Traces into Typed Workflows | compiling-agent-traces | [Harness / PTC · T005](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化 | 待开始 |
 | CoworkerBench ⭐ | coworkerbench | [Super Agent / Benchmark · T017](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Team Agent 专属 | 待开始 |
 | CRAB Benchmark-v0 | crab-benchmark-v0 | [Super Agent / Benchmark · T053](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | Cua仓库 | cua | [Agent OS · T032](../../research-reports/agent-os/plan.md) | open-source | 专用计算机与虚拟化 | 待开始 |
 | Daytona产品 · 仓库 | daytona | [Agent OS · T034](../../research-reports/agent-os/plan.md) | product | 专用计算机与虚拟化 | 待开始 |
 | DeltaBox论文 · 项目 | deltabox | [Agent OS · T045](../../research-reports/agent-os/plan.md) | paper | 状态管理与可靠执行 | 待开始 |
 | DeltaBox Lite仓库 | deltabox-lite | [Agent OS · T052](../../research-reports/agent-os/plan.md) | open-source | 状态管理与可靠执行 | 待开始 |
+| Deploying Programmatic Tool Calling for Large-Scale Agentic Systems | deploying-ptc | [Harness / PTC · T003](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化、工程实践 | 待开始 |
 | DeputyBench ⭐ | deputybench | [Super Agent / Benchmark · T015](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Team Agent 专属 | 部分完成 |
 | DeskIF-Bench 与 ANIS论文 | deskif-bench-anis | [Agent OS · T063](../../research-reports/agent-os/plan.md) | benchmark | 应用模型与软件生态 | 待开始 |
 | Docker Sandboxes隔离架构 | docker-sandboxes | [Agent OS · T081](../../research-reports/agent-os/plan.md) | product | 专用计算机与虚拟化 | 待开始 |
@@ -137,6 +141,7 @@
 | 飞书 aily · 企业工作伙伴 | feishu-aily-enterprise | [Super Agent / Team Agent · T004](../../research-reports/super-agent/team-agent/plan.md) | product | 事件响应与自动化、共享上下文、权限与审计 | 待开始 |
 | FerrumOS仓库 · 技术报告 | ferrumos | [Agent OS · T019](../../research-reports/agent-os/plan.md) | open-source | 原生内核 | 待开始 |
 | Filesystem-Based Memory for LLM Agents论文 | filesystem-based-memory-for-llm-agents | [Agent OS · T100](../../research-reports/agent-os/plan.md) | paper | 文件系统与上下文 | 待开始 |
+| FlashScript | flashscript | [Harness / PTC · T004](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化 | 待开始 |
 | Fly.io Sprites产品 | fly-io-sprites | [Agent OS · T082](../../research-reports/agent-os/plan.md) | product | 专用计算机与虚拟化 | 待开始 |
 | Fork, Explore, Commit论文 | fork-explore-commit | [Agent OS · T051](../../research-reports/agent-os/plan.md) | paper | 状态管理与可靠执行 | 待开始 |
 | Formal Methods as the Harness for AIOS研讨会论文 · SOSP 2026 AgenticOS 研讨会 | formal-methods-as-the-harness-for-aios | [Agent OS · T121](../../research-reports/agent-os/plan.md) | paper | 可观测性与系统验证 | 暂缓 |
@@ -158,11 +163,13 @@
 | Herald OS仓库 | herald-os | [Agent OS · T005](../../research-reports/agent-os/plan.md) | open-source | Agent 原生发行版 | 待开始 |
 | Home Assistant Datasets | home-assistant-datasets | [Super Agent / Benchmark · T049](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | HomeBench | homebench | [Super Agent / Benchmark · T050](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
+| I-PTC | i-ptc | [Harness / PTC · T001](../../research-reports/harness/ptc/plan.md) | paper、open-source、benchmark | PTC 方法优化、Benchmark | 待开始 |
 | Instant OS仓库 | instant-os | [Agent OS · T061](../../research-reports/agent-os/plan.md) | open-source | 自然语言与生成式界面 | 待开始 |
 | Instinct | instinct | [Super Agent / Personal Agent · T002](../../research-reports/super-agent/personal-agent/plan.md) | product | 持续记忆、生活事务代办、沟通与日程协调 | 部分完成 |
 | InterruptBench | interruptbench | [Super Agent / Benchmark · T091](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 部分完成 |
 | InterventionBench | interventionbench | [Super Agent / Benchmark · T090](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 部分完成 |
 | iPrefBench | iprefbench | [Super Agent / Benchmark · T042](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Personal Agent 专属 | 待开始 |
+| Is Bash All You Need? | is-bash-all-you-need | [Harness / PTC · T007](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 待开始 |
 | Isolation in the Age of Agents研讨会论文 · SOSP 2026 AgenticOS 研讨会 | isolation-in-the-age-of-agents | [Agent OS · T085](../../research-reports/agent-os/plan.md) | paper | 身份与授权安全 | 待开始 |
 | It is Time to Virtualize Foundation Models研讨会论文 · ASPLOS 2026 AgenticOS 研讨会 | it-is-time-to-virtualize-foundation-models | [Agent OS · T069](../../research-reports/agent-os/plan.md) | paper | 基础理论与系统抽象 | 待开始 |
 | JarvisBench ⭐ | jarvisbench | [Super Agent / Benchmark · T007](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 部分完成 |
@@ -254,6 +261,7 @@
 | ShellOrScreen | shellorscreen | [Super Agent / Benchmark · T044](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | SimuHome | simuhome | [Super Agent / Benchmark · T046](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | Simular Sai · Screens多机操作 · 接管说明 | simular-sai-screens | [Agent OS · T090](../../research-reports/agent-os/plan.md) | product | 一人多 Agent 与团队协作 | 待开始 |
+| Six Pitfalls in Measuring the Cost of Coding Agents | six-pitfalls | [Harness / PTC · T008](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 待开始 |
 | Skills are the new Apps · Skill OS研讨会论文 · ASPLOS 2026 AgenticOS 研讨会 | skills-are-the-new-apps | [Agent OS · T064](../../research-reports/agent-os/plan.md) | paper | 应用模型与软件生态 | 待开始 |
 | Slack Disentangled Conversations 2.0 | slack-disentangled-conversations-2-0 | [Super Agent / Benchmark · T086](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Team Agent 专属 | 部分完成 |
 | SmartBench | smartbench | [Super Agent / Benchmark · T051](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
