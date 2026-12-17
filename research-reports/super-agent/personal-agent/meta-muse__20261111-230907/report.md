@@ -1,14 +1,35 @@
+---
+schema_version: 3
+kind: research
+report_id: report-53d86c7aa1c24703bd9664d84451e62e
+title: Meta Muse 产品调研｜个人目标、周期购物与授权履约
+theme: personal-agent
+target: meta-muse
+related_themes: []
+perspectives:
+- product
+categories: []
+items:
+- completion: partial
+  id: meta-muse
+  name: Meta Muse
+  type: product
+  version: 消费版，2026-11-11 公开资料快照，五个有一手开放证据的市场
+status: partial
+revision: 1
+created_at: '2026-11-11T17:06:29+08:00'
+updated_at: '2026-11-11T23:09:07+08:00'
+researcher: technologyHu
+core_gaps:
+- item_id: meta-muse
+  question: 第二轮偏好复用、缺货替代、含配送费总价和商家订单结果是否实测？
+  reason: 本轮未使用合资格测试账号、受控付款和商家订单环境。跨天偏好复用、缺货处理、含配送费总价、接单回执与重复提交仍待实测。
+run_id: 20261111t145715z-78702444
+workflow: full
+research_digest: a8a4b5336518af9ff1ad7fad352d4eb650bec0178197d055649e188aa8d36e74
+---
 # Meta Muse 产品调研｜个人目标、周期购物与授权履约
 
-> 调研状态：部分完成
->
-> 采用版本：Meta Muse（消费版，2026-11-11 公开资料快照，五个有一手开放证据的市场）
->
-> 调研人：technologyHu
->
-> 最近修订时间：2026-11-11 23:09:07（北京时间）
->
-> 主要待确认事项：第二轮偏好复用、缺货替代、含配送费总价和商家订单结果是否实测。
 
 本报告对应 Personal Agent 计划 T001，研究 Meta Platforms 的消费版 Muse。资料核验截止北京时间 2026-11-11，主要覆盖美国及已找到官方开放说明的其他市场。本文用周期购物追踪目标、比价、审批、付款、接单和售后，并核对跨天偏好与中断后的状态。本轮查阅公开网页与归档，并核验三张官方原图。测试账号操作、付款和订单验证待执行。
 
