@@ -1,5 +1,4 @@
 ---
-schema_version: 3
 kind: research
 report_id: report-c9579138f6094b519dc5247fd63e155f
 title: HachimoDock 调研：从桌面 Agent 状态跟随到宠物语音控制
@@ -11,16 +10,11 @@ perspectives:
 categories:
 - 专用硬件与终端
 items:
-- completion: complete
-  id: hachimodock
+- id: hachimodock
   name: HachimoDock
-  type: open-source
-  version: 786e03940510b05cab25fa996b799ce3a5e90751
 status: complete
-revision: 1
 created_at: '2026-11-19T11:35:26+08:00'
 updated_at: '2026-11-19T20:39:34+08:00'
-researcher: technologyHu
 non_core_gaps:
 - item_id: hachimodock
   question: 补充问题
@@ -43,6 +37,12 @@ delivery:
     reason: 随原报告动画提供许可
   report: report.md
 research_digest: 985cacdb1c667a2d6248b5b582f970d77667ccff2877438ea126207d407a6908
+created_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
+updated_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
 ---
 # HachimoDock 调研：从桌面 Agent 状态跟随到宠物语音控制
 
