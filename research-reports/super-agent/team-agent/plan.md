@@ -1,13 +1,16 @@
 ---
-schema_version: 3
 kind: research-plan
 theme: team-agent
 title: Team Agent 调研计划
 status: active
-revision: 24
 created_at: "2026-11-09"
 updated_at: "2026-12-17"
-archived_at: null
+created_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
+updated_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
 changes:
   - "2026-12-17 r24 统一工作分类定义与任务标注，支持一项工作归入多类。"
   - "2026-12-17 r23 改用主题树目录，保留原任务编号和调研范围。"

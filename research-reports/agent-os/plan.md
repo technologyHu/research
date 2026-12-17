@@ -1,13 +1,16 @@
 ---
-schema_version: 3
 kind: research-plan
 theme: agent-os
 title: Agent OS 调研计划
 status: active
-revision: 49
 created_at: "2026-11-18"
 updated_at: "2026-12-17"
-archived_at: null
+created_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
+updated_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
 changes:
   - "2026-12-17 r49 统一工作分类定义与任务标注，支持一项工作归入多类。"
 ---

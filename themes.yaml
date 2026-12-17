@@ -40,6 +40,10 @@ themes:
     slug: architecture
     name: 架构设计
     parent: harness
+  - id: harness-ptc
+    slug: ptc
+    name: PTC
+    parent: harness
   - id: rsi
     slug: rsi
     name: RSI

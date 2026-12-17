@@ -1,14 +1,18 @@
 ---
-schema_version: 3
 kind: research-plan
 theme: "personal-agent"
 title: "Personal Agent 调研计划"
 status: active
-revision: 10
 created_at: "2026-11-11"
 updated_at: "2026-12-17"
-archived_at: null
+created_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
+updated_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
 changes:
+  - "2026-12-17 修复 T001 的 6 条参考文章归档校验：核对接受快照，恢复 App Store 归档误加字符，更新归档记录并通过任务验证；保留原访问日期和实测缺口。"
   - "2026-12-17 r10 统一工作分类定义与任务标注，支持一项工作归入多类。"
   - "2026-12-17 r9 改用主题树目录，保留原任务编号和调研范围。"
   - "2026-11-11 r1 建立计划，登记 16 款通用个人助理及横向对比任务"
@@ -43,7 +47,7 @@ changes:
 
 | ID | 研究对象 | 计划调研视角 | 工作分类 | 对象 ID | 主题问题 | 本次目标 | 评估与证据 | 优先级 | 前置任务 | 状态 | 调研人 | 调研或修订时间（北京时间） | 实际 run_id | 交付与验收 | 实际成果 | 缺口与下一步 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| T001 | Meta Muse | product | 主动跟进、生活事务代办、授权与人工接手 | meta-muse |  | 以消费版建立生活事务基线。观察长期目标如何触发建议，以及跨商家比价、下单确认和结果回传。 | 已核对美国、加拿大、日本、新加坡、墨西哥的公开开放资料，以及美国 Link 与符合条件的 Shopify 结账。能力可信度为中，独立体验支持搜索与监测个案，跨商家履约及持续采用待核实。2026-11-11 核对。[Meta 首发说明](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) · [Shopify 接入说明](https://www.shopify.com/ca/enterprise/blog/muse-shop-pay) | P1 | 无 | partial | technologyHu | 2026-11-11 23:09:07 | 20261111t145715z-78702444 | 交付独立产品调研报告。验证第二轮购物是否复用偏好，记录缺货处理、含配送费总价和订单状态。 | [独立调研报告（详细修订）](meta-muse__20261111-230907/report.md)。覆盖五个市场的开放证据、版本变化、购物与状态接续、Secure VM、商家回执及实测验收。已通过校验。原 run 20261111t090629z-38bcd5c1，本轮范围 r5 → r6，沿用原验收。 | 用合资格消费账号和受控商户复跑两轮采购，核对新偏好、缺货替代、含配送费总价、批准与扣款、商家订单号。补核地区支付覆盖、套餐配额和持续采用。 |
+| T001 | Meta Muse | product | 主动跟进、生活事务代办、授权与人工接手 | meta-muse |  | 以消费版建立生活事务基线。观察长期目标如何触发建议，以及跨商家比价、下单确认和结果回传。 | 已核对美国、加拿大、日本、新加坡、墨西哥的公开开放资料，以及美国 Link 与符合条件的 Shopify 结账。能力可信度为中，独立体验支持搜索与监测个案，跨商家履约及持续采用待核实。2026-11-11 核对。[Meta 首发说明](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) · [Shopify 接入说明](https://www.shopify.com/ca/enterprise/blog/muse-shop-pay) | P1 | 无 | partial | technologyHu | 2026-12-17 19:37:57 | 20261111t145715z-78702444 | 交付独立产品调研报告。验证第二轮购物是否复用偏好，记录缺货处理、含配送费总价和订单状态。 | [独立调研报告（详细修订）](meta-muse__20261217-193757/report.md)。覆盖五个市场的开放证据、版本变化、购物与状态接续、Secure VM、商家回执及实测验收。已通过校验。原 run 20261111t090629z-38bcd5c1，本轮范围 r5 → r6，沿用原验收。 2026-12-17 修复 6 条归档校验，已核对原快照并恢复 App Store 归档误加字符；原访问日期与实测缺口保留，任务 verify 通过。 | 用合资格消费账号和受控商户复跑两轮采购，核对新偏好、缺货替代、含配送费总价、批准与扣款、商家订单号。补核地区支付覆盖、套餐配额和持续采用。 |
 | T002 | Instinct | product | 持续记忆、生活事务代办、沟通与日程协调 | instinct |  | 研究从日常消息交办后，助理能否保存任务背景、联系外部服务并跨天继续。 | Spear Street Technology 的产品与隐私资料确认其个人助理服务。能力可信度待核实，消息入口和跨天跟进是主要选样理由，持续采用待核实。2026-11-11 核对。[官网](https://instinct.com/) · [运营主体与服务说明](https://instinct.com/privacy-policy) | P1 | 无 | partial | technologyHu | 2026-11-11 17:13:11 | 20261111t090630z-b8cb0afe | 交付独立产品调研报告。验证预约改期时是否接续旧任务、拿到确认并保留用户介入记录。 | 历史交付路径 `product/instinct__20261111-171311/report.md`。Instinct 个人服务公开资料。已完成公开资料核对及报告校验。范围 r1 → r2，验收条件一致。 当前报告文件已移除，待重新交付后核验。 | 未确认测试账号开放及实际消息通道，跨天接续、第三方改期确认、写入日历和用户介入均待验证。 |
 | T003 | OpenAI dots | product | 主动跟进、持续记忆、授权与人工接手 | openai-dots |  | 研究个人 dot 怎样使用记忆与授权应用，以及离线推进、请示和暂停。按个人账号权限取证。 | OpenAI 文档说明成员各自创建个人 dot，个人账号分批开放。能力可信度为中，真实使用规模和长期效果待核实。2026-11-11 核对。[产品帮助](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) · [工作区权限](https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces) | P1 | 无 | partial | technologyHu | 2026-11-11 17:13:18 | 20261111t090630z-4b3490be | 交付独立产品调研报告。记录主动发现、后台推进、暂停和权限撤销各步的可见结果。 | 历史交付路径 `product/openai-dots__20261111-171318/report.md`。ChatGPT 个人 dot，Pro 分批开放阶段。已完成公开资料核对及报告校验。范围 r1 → r2，验收条件一致。 当前报告文件已移除，待重新交付后核验。 | 未确认本轮有合资格个人 Pro 测试账号。主动发现、跨会话偏好、暂停后的子任务和撤销连接后的数据行为未实测。 |
 | T004 | Claude Duet | product | 主动跟进、授权与人工接手、沟通与日程协调 | claude-duet |  | 研究 Duet 如何从个人邮箱、日历中发现该处理的事项，准备下一步并请求用户授权。 | Anthropic 以候补制研究预览发布 Duet。产品流程有官方说明，能力可信度为中，主动判断的准确性和持续采用待核实。2026-11-11 核对。[Claude 帮助](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) | P1 | 无 | partial | technologyHu | 2026-11-11 17:13:22 | 20261111t090631z-e39ed4c5 | 交付独立产品调研报告。有资格时验证改期、误提醒和授权等待。仅有公开资料时记录预览条件及待测步骤。 | 历史交付路径 `product/claude-duet__20261111-171322/report.md`。Claude Duet 美国研究预览。已完成公开资料核对及报告校验。范围 r1 → r2，验收条件一致。 当前报告文件已移除，待重新交付后核验。 | 未取得美国研究预览资格，未量测改期发现的延迟、误提醒率、审批等待和最终日历变化。 |

@@ -1,13 +1,16 @@
 ---
-schema_version: 3
 kind: research-plan
 theme: harness-architecture
 title: Harness / 架构设计调研计划
 status: active
-revision: 99
 created_at: "2026-11-18"
 updated_at: "2026-12-17"
-archived_at: null
+created_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
+updated_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
 changes:
   - "2026-12-17 r99 统一工作分类定义与任务标注，支持一项工作归入多类。"
   - "2026-12-17 r98 T002局部完成工具模块复查：新增图4，按四类来源说明工具信息的保存、读取与注册，校准ToolRegistry/ToolRouter/ToolCallRuntime的持有、执行和生命周期；补充MCP单次调用准备与动态声明恢复的边界，原场景图顺延5—9。固定源码核对、图文/编号/链接及报告verify通过；39个Rust块和10份旧图件资产保留。未执行运行实验；其他模块沿用原证据，原缺口保留。"
