@@ -62,6 +62,8 @@ def delivery_config(outline):
 
 def light_fingerprint(outline, legacy_update=False):
     payload = {key: outline.get(key) for key in ("topic", "goal", "time_range", "depth", "object_type", "items")}
+    if len(outline.get("perspectives", [])) > 1:
+        payload["perspectives"] = outline["perspectives"]
     if legacy_update and "update" in outline:
         payload["update"] = outline["update"]
     return digest(payload)
@@ -215,7 +217,7 @@ def report_context_with_inputs(outline_path, fields_path=None):
                     gap["display_question"] = fields[field_id]["display_question"]
                 target.append(gap)
             kind = item.get("type", outline["object_type"])
-            selected = results.applicable_fields(fields, key, kind, {x["id"]: x for x in outline["items"]})
+            selected = results.applicable_fields(fields, key, kind, {x["id"]: x for x in outline["items"]}, outline.get("perspectives"))
             source_map = {source["id"]: source["url"] for source in data["sources"]}
             for field_id in selected:
                 record = data["fields"][field_id]
@@ -264,6 +266,16 @@ def report_context_with_inputs(outline_path, fields_path=None):
             if source["url"] in source_urls and (source["url"], source["accessed_at"]) in current_sources:
                 inherited.append(source)
         context["derived_from"] = {"run_id": origin["run_id"], "sources": inherited}
+    if outline.get("report_format") in (2, 3):
+        context["report_format"] = outline["report_format"]
+        for key in ("perspectives", "categories", "related_themes", "report_revision"):
+            context[key] = outline[key]
+        if outline["object_type"] == "analysis":
+            from research_catalog import report_summary
+            from research_paths import repo_report_path
+            ids = [report_summary(repo_report_path(url, Path(outline["workspace"]))).get("report_id")
+                   for url in context["source_urls"] if url.startswith("repo:")]
+            context["source_reports"] = sorted(set(filter(None, ids)))
     return context, payload
 
 

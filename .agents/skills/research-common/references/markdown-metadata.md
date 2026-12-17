@@ -1,0 +1,50 @@
+# 主题、调研视角与 Markdown 元数据
+
+## 选择归属
+
+只存一份报告。根据主要研究目标选一个已注册的主主题 `theme`，用 `related_themes` 记录其他相关主题的 ID。父主题由注册表推导。专题 `target` 用于命名目录，研究对象在 `items` 里记录。例如 Harness / 架构设计主题下的 Codex 整体架构可用 `overall-architecture`，PTC 主题下研究 Codex 的实现可用 `ptc-implementation`，工具结合对象 ID 自动生成 `codex__ptc-implementation__<时间>`。
+
+计划以研究对象为行，分别记录计划调研视角和工作分类。多选用顿号分隔。已有计划的「类型／对象」列可以继续读取。分类由本主题计划解释，只选对象的主要贡献，名称在主题内保持一致。
+
+创建前在 [对象索引](../../../../docs/indexes/objects.md)、已有计划和报告中核对对象 ID。正式单对象任务用 --item 明确给出已有或新建的英文 ID 和名称，避免将通用占位 ID 当作真实对象。跨主题复用同一 ID，名称相同但身份不明时核对原始来源。分类只解释主主题中的主要贡献。父主题按注册表自动汇总，无需手写重复计划。
+
+## 从计划到执行
+
+| 视角 | 需要回答的内容 |
+| --- | --- |
+| [paper](../../research-paper/SKILL.md) | 研究问题、方法、实验与局限 |
+| [open-source](../../research-open-source/SKILL.md) | 固定版本的源码、关键路径与实现约束 |
+| [product](../../research-product/SKILL.md) | 用户流程、功能边界和产品表现 |
+| [benchmark](../../research-benchmark/SKILL.md) | 任务、评分协议、对照和可比性 |
+
+同一对象可组合多个视角。分别列出问题与验收依据，复用相同证据，按研究问题合写正文。例如精读 I-PTC 时可同时分析实现和 PTC-Bench。仅在论文里看到一个仓库链接，不足以认领源码视角。
+
+从项目根创建多视角任务的示例（仅在获准执行时使用）：
+
+```text
+python .agents/skills/research-common/scripts/research_task.py create --workspace . --topic "I-PTC 的持久状态与评测" --theme harness-ptc --target i-ptc --item i-ptc=I-PTC --perspective paper --perspective open-source --perspective benchmark --category "PTC 方法优化" --category Benchmark --field mechanism=跨轮次保留什么状态 --field implementation=状态如何隔离 --field scoring=如何判定故障恢复
+```
+
+`--perspective`、`--category` 和 `--related-theme` 均可重复。第一个视角为旧任务接口兼容所用的主类型，沿用 `--type paper` 相当于只选择 paper。分析使用 `--type analysis`。多个独立对象有不同主类型时分别维护任务。同一对象的多个视角不新增 item。full 任务的字段可用 `applies_to` 限定视角，有交集才适用。多视角变化需重新核对证据指纹。
+
+计划记录预期覆盖范围，执行配置只填实际开展的视角。成稿前逐项核对。整项未覆盖时，收窄本次任务的视角并重新校验受影响证据，将未做的范围留在计划里。已取证但仍有缺口时按实际范围标记部分完成。
+
+## 文档头
+
+所有新文档使用 YAML Front Matter，首行为 `---`，结束行后写 Markdown 标题。计划的 `kind` 为 `research-plan` 或 `analysis-plan`，见[计划模板](theme-plan-template.md)。调研报告和分析报告分别使用以下文档类型。
+
+```yaml
+kind: research
+```
+
+```yaml
+kind: analysis
+```
+
+两者的状态词表分别沿用计划、报告规范。
+
+- 报告由 `report-note` 预览、`sync-report-note` 写入。标题取正文一级标题。修订用 `stamp-report`，保留 `report_id` 和 `created_at`，同步修订号、北京时间与引用。格式迁移不重设调研时间。
+- `schema_version: 3`、`kind`、`title`、`theme`、`status`、`revision`、`created_at`、`updated_at` 为共用字段。报告还记录 `report_id`、`target`、`related_themes`、`items`、`categories`、实际 `perspectives` 及有依据的 `researcher`。工作分类和关联主题均可为空。
+- 分析报告的 `perspectives` 为空。采用仓库报告时，工具从已核实的本地来源提取可用的稳定 ID 到 `source_reports`，同时保留本地引用路径，正文用相对链接。普通外部网址在正文引用。
+- 保留必要的任务标识、局部修订范围、未决问题、冲突、来源沿用记录和额外交付说明。文档头的 `research_digest` 用于检测证据变化，完整执行记录与校验回执放在任务目录。正文说明对结论有实质影响的版本或缺口。
+- 旧类型目录、同名 JSON 及旧内嵌摘要可继续读取。已有报告用原路径恢复，避免把两套元数据同时写入同一交付。迁移须保留原 ID、正文、附件、来源、时间和可恢复的任务记录，核对引用及校验结果。

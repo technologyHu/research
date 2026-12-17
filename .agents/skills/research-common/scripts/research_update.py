@@ -140,6 +140,10 @@ def validate_intro(value):
 
 
 def skeleton(content, names):
+    from report_frontmatter import split, is_report
+    meta, body = split(content)
+    if is_report(meta):
+        content = body
     spans = selected_spans(content, names)
     for entry in reversed(spans):
         content = content[:entry["start"]] + content[entry["end"]:]
@@ -189,7 +193,7 @@ def capture(work_dir, report, sections, added=None, allow_files=None, baseline_d
         match = re.search(r"^> " + re.escape(label) + r"：(.+)$", preamble, re.M)
         return match[1] if match else None
 
-    summary = report_summary(report) if report_metadata_path(report).is_file() else {}
+    summary = report_summary(report)
     item_versions = "、".join(f"{item['name']}（{item['version'] or '版本待确认'}）" for item in summary.get("items", []))
     version = baseline_version or item_versions or labelled("本次采用版本") or labelled("采用版本") or labelled("调研版本") or "原报告未标注"
     previous_update = summary.get("update", {})
@@ -198,6 +202,7 @@ def capture(work_dir, report, sections, added=None, allow_files=None, baseline_d
         version += "；更早未复核记录：" + inherited
     reviewed = (baseline_date or labelled("调研日期") or labelled("资料日期")
                 or previous_update.get("baseline_date") or labelled("未复核部分原日期")
+                or (summary.get("updated_at", "")[:10] if summary.get("schema_version") in (2, 3) else None)
                 or "原报告未单独标注；原文日期说明保留")
     gaps = labelled("本次核心缺口") or labelled("核心缺口") or "原报告未单独标注"
     if summary:

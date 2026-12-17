@@ -115,7 +115,7 @@ class ArticleWorkflow(unittest.TestCase):
         self.assertEqual(record["status"], "failed")
         self.assertIsNone(record["local_path"])
         report = self.write_report(path, outline, "指定文章未获得正文，相关判断不作结论。")
-        self.assertIn("未能核对的参考资料：" + record["url"], report.read_text(encoding="utf-8"))
+        self.assertIn(record["url"], report.read_text(encoding="utf-8"))
         self.assertEqual(task.verify_task(path)["completion"], "partial")
 
     def test_body_fallback_requires_explicit_review_and_rejection_keeps_gap(self):

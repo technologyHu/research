@@ -5,6 +5,8 @@ description: 把已有证据组织成中文调研报告或分析洞察报告，�
 
 # Research Report：成稿与交付
 
+成稿按研究问题组织。依照[文档头规范](../research-common/references/markdown-metadata.md)核对实际视角、分类、关联主题和交付状态，正文无需重复元数据。
+
 接收已核对的对象调研证据，或成果采用记录、综合过程、核心发现与可选贡献者观点，完成成稿与校验。发现缺口时向调用方返回具体问题与受影响范围，不调用顶层入口，也不在成稿阶段重做来源主体背景调查。
 
 新格式报告完成创建或实际修订后，按 [修订时间与目录更新](../research-common/references/task-management.md#报告修订时间与目录更新) 执行 stamp-report；使用返回的新 work_dir 继续校验。仅复查不更新时间。工具同步本地引用，不替下游重新接受证据散列；受影响依据仍需实际复核。
@@ -26,7 +28,7 @@ description: 把已有证据组织成中文调研报告或分析洞察报告，�
 5. 局部更新在润色对照通过后才 apply-update；不再对整份报告执行一轮润色，保留未复核章节的原文、版本、日期和缺口。随后完成文章和图片归档、同步报告链接。仅保存允许保留的参考文章与实际引用的本地图片；源码、实验、配置和原始 JSON 默认不随报告交付。用户明确要求的额外交付逐个登记到 delivery.extra_files，写明理由。
    按 [文章归档流程](../research-common/references/article-acquisition.md#实际引用后归档) 将实际引用且已核对的原文转入 references/，保留来源 URL，并链接本地原文；报告实际嵌入的图片转入 assets/，其他图片恢复网络链接。未引用文章仍留临时目录。候选来源索引不代替正文引用，获取缺口和归档限制须可见。
    自绘图按 [保存规则](../research-common/references/delivery-policy.md#自绘图的保存) 归档并检查最终嵌入效果。
-6. 按 [报告开头](../research-common/references/writing-policy.md#报告开头) 写一段简短说明。初稿可用 `report-note` 预览，落盘后运行 `research_task.py sync-report-note --work-dir <work_dir>`，由工具同步开头和同目录的 `.meta.json` 文件。沿用来源及原日期保留在元数据中，来源和证据限制在正文交代。核对事实、限定条件和引用位置，按修订规则执行 `stamp-report`，再用返回的工作目录运行 `verify`。后续改动需重新校验。`verify` 只写临时回执，检查报告与任务是否一致。
+6. 按 [报告开头](../research-common/references/writing-policy.md#报告开头) 核对文档头。初稿可用 `report-note` 预览，落盘后运行 `research_task.py sync-report-note --work-dir <work_dir>`，由工具同步 Markdown 文档头。沿用来源及原日期保留在元数据中，来源和证据限制在正文交代。核对事实、限定条件和引用位置，按修订规则执行 `stamp-report`，再用返回的工作目录运行 `verify`。后续改动需重新校验。`verify` 只写临时回执，检查报告与任务是否一致。
    报告 verify 不替代绘图检查和视觉复核；按 [配图验收规则](../research-common/references/writing-policy.md#自绘技术图) 核对必需图的交付情况，未完成时不得仅凭 verify 通过就宣称全部交付或回写任务 done。
 7. 按类型清单人工复核。已关联主题计划时，先按 [主题计划维护](../research-common/references/theme-planning.md) 回填真实报告链接、版本／日期、问题覆盖、完整／部分结果及缺口；阶段收口或主题结束按交付规范直接更新当前计划的状态与收口记录。准备交付且无需保留工作资料时，再运行 cleanup-plan，向用户展示待删目录、文件数／大小和保留目录并取得明确确认。确认后复核 plan_id 未变，及时用原生操作清理精确任务目录并检查结果；同范围不重复询问。用户尚未确认、仍需补查或要求保留时保留临时资料。不要删除技能、其他任务、用户既有资料或项目根索引。汇报产物、缺口及实际清理状态。
    报告 verify 通过不自动表示主题任务或主题整体完成，长期计划始终保留；主题归档与执行目录清理分别处理。

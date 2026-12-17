@@ -29,9 +29,9 @@ class CatalogAndRevision(unittest.TestCase):
         self.assertEqual(research["theme_id"], analysis["theme_id"])
         self.assertEqual(research["theme_slug"], "agent__memory__long-term")
         self.assertEqual(Path(research["output_dir"]).relative_to(self.workspace).as_posix(),
-                         "research-reports/agent__memory__long-term/paper/survey-memory__20261108-120000")
+                         "research-reports/agent/memory/long-term/survey-memory__20261108-120000")
         self.assertEqual(Path(analysis["output_dir"]).relative_to(self.workspace).as_posix(),
-                         "analysis-reports/agent__memory__long-term__20261108-120000")
+                         "analysis-reports/agent/memory/long-term/long-term__20261108-120000")
 
     def test_hyphenated_theme_and_hierarchy_are_distinct_directories(self):
         catalog.register_theme(self.workspace, "lab", "lab", "Lab")
@@ -43,17 +43,17 @@ class CatalogAndRevision(unittest.TestCase):
         self.assertEqual((flat["theme_id"], flat["theme_slug"]), ("flat", "lab-team-agent"))
         self.assertNotEqual(nested["output_dir"], flat["output_dir"])
 
-    def test_multilevel_analysis_theme_and_subject_are_flat_and_keep_canonical_ids(self):
+    def test_multilevel_analysis_theme_and_subject_use_tree_and_keep_canonical_ids(self):
         theme = "agent-memory-architecture"
         for target in (None, theme, "agent__memory__architecture", "mechanisms__tradeoffs"):
             with self.subTest(target=target):
                 job = task.create_task(self.workspace, "分析", "analysis", theme=theme, target=target)
-                expected_base = "agent__memory__architecture" + ("__" + target if target == "mechanisms__tradeoffs" else "")
+                expected_base = target if target == "mechanisms__tradeoffs" else "architecture"
                 self.assertEqual(Path(job["output_dir"]).relative_to(self.workspace).parts,
-                                 ("analysis-reports", expected_base + "__20261108-120000"))
+                                 ("analysis-reports", "agent", "memory", "architecture", expected_base + "__20261108-120000"))
                 self.assertEqual(job["theme_id"], theme)
                 self.assertEqual(job["theme_slug"], "agent__memory__architecture")
-                self.assertEqual(job["classification"]["target"], target if target == "mechanisms__tradeoffs" else "agent__memory__architecture")
+                self.assertEqual(job["classification"]["target"], expected_base)
 
     def test_new_and_legacy_analysis_styles_survive_revision_and_restore(self):
         subject = "mechanisms__tradeoffs"
@@ -155,12 +155,12 @@ class CatalogAndRevision(unittest.TestCase):
         task.verify_task(work)
         old_relative = report.relative_to(self.workspace).as_posix()
         plan = self.workspace / "research-reports/memory/plan.md"
-        plan.write_text(f"# 计划\n\n[报告](product/{report.parent.name}/report.md)\n", encoding="utf8")
+        plan.write_text(f"# 计划\n\n[报告]({report.relative_to(plan.parent).parent.as_posix()}/report.md)\n", encoding="utf8")
         changed = revision.stamp_report(work, "2026-11-09T13:14:15+08:00")
         new_work, _, current = task.open_task(changed["work_dir"])
         new_report = Path(current["output_dir"]) / "report.md"
         self.assertEqual(new_report.relative_to(self.workspace).as_posix(),
-                         f"research-reports/memory/product/{subject}{separator}20261109-131415/report.md")
+                         f"research-reports/memory/{'product/' if output else ''}{subject}{separator}20261109-131415/report.md")
         self.assertFalse(report.exists())
         self.assertEqual(current["report_id"], outline["report_id"])
         self.assertEqual(current["created_at"], outline["created_at"])
@@ -204,11 +204,11 @@ class CatalogAndRevision(unittest.TestCase):
         identity, created = outline["report_id"], outline["created_at"]
         old_relative = Path(outline["output_dir"]).relative_to(self.workspace).as_posix()
         plan = self.workspace / "research-reports/general/plan.md"
-        plan.write_text(f"# 计划\n\n[成果](paper/{report.parent.name}/report.md#分析)\n", encoding="utf8")
+        plan.write_text(f"# 计划\n\n[成果]({report.parent.name}/report.md#分析)\n", encoding="utf8")
         other = self.workspace / "analysis-reports/consumer-20261108-120000"
         other.mkdir(parents=True)
         citing = other / "report.md"
-        citing.write_text(f"# 引用\n\n[报告](../../{old_relative}/report.md#分析)\n\n`../../{old_relative}/report.md`\n", encoding="utf8")
+        citing.write_text(f"---\nsource_urls:\n- repo:{old_relative}/report.md\n---\n# 引用\n\n[报告](../../{old_relative}/report.md#分析)\n\n`../../{old_relative}/report.md`\n", encoding="utf8")
         consumer = task.create_task(self.workspace, "采用", "analysis", theme="agent-memory")
         consumer_work, _, consumer_outline = task.open_task(consumer["work_dir"])
         source = {"id": "s1", "url": "repo:" + old_relative + "/report.md", "sha256": "old-evidence-hash"}
@@ -222,6 +222,7 @@ class CatalogAndRevision(unittest.TestCase):
         self.assertIn("20261109-131415/report.md#分析", plan.read_text(encoding="utf8"))
         body = citing.read_text(encoding="utf8")
         self.assertIn("20261109-131415/report.md#分析", body)
+        self.assertIn("20261109-131415/report.md", body.split("---")[1])
         self.assertIn("`../../" + old_relative + "/report.md`", body)
         adopted = json.loads((consumer_work / "results/item-1.json").read_text())["sources"][0]
         self.assertIn("20261109-131415", adopted["url"])
@@ -231,7 +232,7 @@ class CatalogAndRevision(unittest.TestCase):
     def test_conflicting_destination_and_failed_writes_preserve_originals(self):
         work, outline, report = self.write_report(self.create())
         original = report.read_bytes()
-        parent = self.workspace / "research-reports/general/paper"
+        parent = self.workspace / "research-reports/general"
         conflict = parent / "example-research__20261109-131415"
         conflict.mkdir()
         with self.assertRaisesRegex(ValueError, "already exists"):
@@ -252,7 +253,7 @@ class CatalogAndRevision(unittest.TestCase):
         changed = revision.stamp_report(work, "2026-11-09T13:14:15+08:00")
         content = (Path(changed["output_dir"]) / "report.md").read_text(encoding="utf8")
         self.assertIn(remarks, content)
-        self.assertEqual(content.count("> 调研状态："), 1)
+        self.assertEqual(content.count("\nstatus: complete"), 1)
         self.assertTrue(task.verify_task(changed["work_dir"])["verified"])
 
     def test_interrupted_reference_write_restores_files_directory_and_task(self):

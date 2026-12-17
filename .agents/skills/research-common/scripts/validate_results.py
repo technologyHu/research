@@ -77,6 +77,9 @@ def input_fingerprint(outline, item, field, legacy_update=False):
         },
         "context": {key: outline.get(key) for key in ("topic", "depth", "goal", "time_range")},
     }
+    if len(outline.get("perspectives", [])) > 1:
+        payload["perspectives"] = outline["perspectives"]
+        payload["field"]["applies_to"] = field.get("applies_to")
     if legacy_update and "update" in outline:
         payload["update"] = outline["update"]
     encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -90,10 +93,10 @@ def matches_fingerprint(record, outline, item, field):
     return isinstance(record.get("input_fingerprint"), str) and record["input_fingerprint"] in expected
 
 
-def applicable_fields(field_map, item_id, kind, item_map):
+def applicable_fields(field_map, item_id, kind, item_map, perspectives=None):
     return {
         key for key, field in field_map.items()
-        if kind in field.get("applies_to", TYPES)
+        if any(view in field.get("applies_to", TYPES) for view in perspectives or [kind])
         and item_id in field.get("item_ids", item_map)
     }
 
@@ -203,7 +206,7 @@ def validate(outline_path, fields_path, results_dir=None, item_ids=None, progres
     if errors:
         return outcome()
     expected_by_item = {
-        item_id: applicable_fields(field_map, item_id, item_map[item_id].get("type", outline["object_type"]), item_map)
+        item_id: applicable_fields(field_map, item_id, item_map[item_id].get("type", outline["object_type"]), item_map, outline.get("perspectives"))
         for item_id in selected
     }
     for item_id, expected in expected_by_item.items():

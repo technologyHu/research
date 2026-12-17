@@ -4,23 +4,22 @@
 
 ## 最终目录
 
-主题层次统一维护在项目根的 themes.yaml。工具依据稳定主题 ID 查出父子关系和英文 slug，将完整层次压成一个主题名。调研报告、分析洞察及各自的计划统一用双下划线连接主题层级，例如 super-agent → team-agent 对应 `super-agent__team-agent`。每级 slug 内的单词仍用单连字符，目录中不展开主题嵌套。注册方式见 [统一主题注册表](theme-registry.md)。
+项目根的 [统一主题注册表](theme-registry.md) 定义父子关系。主题路径按各级 slug 逐层展开，例如 `super-agent/team-agent`。每个主题可有子主题、独立计划和报告，允许仅有子主题。
 
 | 成果与入口 | 正式报告 | 当前主题计划 |
 | --- | --- | --- |
-| 对象调研 | `research-reports/<主题名>/<type>/<target>__YYYYMMDD-HHmmss/report.md` | `research-reports/<主题名>/plan.md` |
-| 分析洞察 | `analysis-reports/<主题名>[__<专题>]__YYYYMMDD-HHmmss/report.md` | `analysis-reports/<主题名>.plan.md` |
+| 对象调研 | `research-reports/<主题路径>/<对象 ID>[__<专题>]__YYYYMMDD-HHmmss/report.md` | `research-reports/<主题路径>/plan.md` |
+| 分析洞察 | `analysis-reports/<主题路径>/<专题>__YYYYMMDD-HHmmss/report.md` | `analysis-reports/<主题路径>/plan.md` |
 
-对象调研的 type 为 paper、open-source、product、benchmark。analysis-reports 下只有一层报告目录，不再建主题父目录或 analysis 类型目录；未另指定专题时直接使用完整主题名，指定不同 --target 时追加专题标识。root 下的 *.plan.md 是当前分析计划，不是报告或历史副本。
+对象调研按[调研视角与文档头规范](markdown-metadata.md)登记。以对象 ID 为单对象报告名前缀，专题相同或已含对象前缀时不重复。对比报告沿用 compare- 专题。调研视角和工作分类不产生目录。
 
-分析主题支持任意注册的父子层级，主题各级、主题与可选专题、专题各片段和日期前均用 `__` 分隔。例如主题 agent → memory → architecture、专题 mechanisms__tradeoffs 对应 `analysis-reports/agent__memory__architecture__mechanisms__tradeoffs__YYYYMMDD-HHmmss/report.md`。层级来自注册表，不按文件名片段临时创建主题；分类中的 theme_id／theme_slug 仍是稳定 ID／双下划线层级目录名。旧单连字符主题与专题的拼接格式继续原地维护，修订不自动迁移。
+分析报告使用同样的主题树。例如 `analysis-reports/agent/memory/architecture/mechanisms__tradeoffs__YYYYMMDD-HHmmss/report.md`。分析未指定专题时采用末级主题 slug。旧扁平路径和既有计划按原位置恢复，修订时保留原布局。
 
 一个报告目录对应一份独立交付，主文件默认 report.md；自定义根目录 Markdown 文件名通过 outline.delivery.report 登记。下面用 `<report-dir>` 表示上表任一种报告目录：
 
 ```text
 <report-dir>/
 ├── report.md
-├── report.meta.json          # 图谱和校验所用的报告元数据
 ├── references/
 │   ├── sources.md           # 来源、日期、版本、限制
 │   └── <article>.md         # 实际采用且允许保留的原文
@@ -32,22 +31,22 @@
 
 ### 目录命名
 
-- 主题 ID、显示名称、英文 slug 和 parent 关系以 themes.yaml 为准。两个入口使用同一 ID，不能在技能内各起同义主题名；新主题先登记、校验，再创建报告。别名可用于输入，持久记录采用规范 ID；各入口的目录均用 `__` 连接主题层级。
-- target 表示本篇报告的研究专题或范围，可以是对象简称、对象加研究切面或比较专题，不要求等于 items 中的对象 ID。例如调研 Codex 的上下文工程时，item.id 为 codex，target 为 codex__context-engineering，报告保存为 `research-reports/harness/product/codex__context-engineering__YYYYMMDD-HHmmss/report.md`（harness 主题需先登记）。同一对象的不同专题可各自形成报告；修订同一报告则沿用原 target 和 report_id。
+- 主题 ID、显示名称、英文 slug 和 parent 关系以 themes.yaml 为准。两个入口使用同一 ID，不能在技能内各起同义主题名；新主题先登记、校验，再创建报告。别名可用于输入，持久记录采用规范 ID；各入口按主题层级逐级建目录。
+- target 表示本篇报告的研究专题或范围，可以是对象简称、对象加研究切面或比较专题，不要求等于 items 中的对象 ID。例如调研 Codex 的上下文工程时，item.id 为 codex，target 为 codex__context-engineering，报告保存为 `research-reports/harness/codex__context-engineering__YYYYMMDD-HHmmss/report.md`。同一对象的不同专题可各自形成报告；修订同一报告则沿用原 target 和 report_id。
 - 英文 target 的片段内用单连字符 `-` 连接单词，片段间用双下划线 `__` 分隔，如 `codex__context-engineering__context-compaction`。片段数量不固定，可为一个、两个或更多，按报告范围从整体到具体排列，不固定为“对象＋专题”两段；只需一个片段时无需添加分隔符。每个片段使用小写英文、数字及单连字符，不能有空片段、首尾连字符或三个及以上连续下划线。
 - 旧单连字符名称（如 codex-context-engineering）和旧双连字符名称（如 codex--context-engineering）继续接受，读取、续查、修订和图谱索引时保留原样，不推断或自动重写片段边界，不迁移已有报告。新专题采用双下划线分隔；明确要求迁移已有报告时再单独处理目录与引用。
-- target 总长（含分隔符及 survey-／compare- 前缀）最长 64 字符；analysis 未另指定专题时，target 沿用注册表的层级目录名（上限 96 字符）。新目录以双下划线追加时间戳，如 `codex__context-engineering__20261108-120000`；日期与时间之间仍用单连字符。时间戳是独立后缀，不计入 target，不作为专题片段。旧时间戳前的单连字符继续兼容，续查和修订保持原分隔符。工具保留双下划线边界，仅将片段内的空格和单下划线规范成单连字符，不能包含路径分隔符或 Windows 保留名称。主题 ID、每级 slug 和 item.id 保留各自的单连字符。
+- target 总长（含分隔符及 survey-／compare- 前缀）最长 64 字符；analysis 未另指定专题时，target 采用末级主题 slug。新目录以双下划线追加时间戳，如 `codex__context-engineering__20261108-120000`；日期与时间之间仍用单连字符。时间戳是独立后缀，不计入 target，不作为专题片段。旧时间戳前的单连字符继续兼容，续查和修订保持原分隔符。工具保留双下划线边界，仅将片段内的空格和单下划线规范成单连字符，不能包含路径分隔符或 Windows 保留名称。主题 ID、每级 slug 和 item.id 保留各自的单连字符。
 - 正式名称本身为中文的对象可通过 --native-target-name 声明例外，仍追加时间戳，内部 item.id 保持英文。不将一般中文研究标题当作目录名。
 - survey 论文归 paper，target 使用 survey-<专题标识>，专题标识可采用论文简称或体现阅读范围；同类型比较使用 compare-<slug>，多篇 survey 比较使用 compare-survey-<slug>。跨类型对象分别维护，来源报告不能作为混合 analysis items。
 - 新建时工具自动追加创建时间；修订后用 stamp-report 更新为最近修订时间。格式为 YYYYMMDD-HHmmss，时区固定 Asia/Shanghai（UTC+08:00），采用 24 小时制并精确到秒。
 
 ### 修订、引用与稳定标识
 
-新任务在 outline 和报告同目录的 `.meta.json` 中保存 `report_id`、`theme_id`、`classification.target`、`created_at`、`updated_at`。主文件 `report.md` 的元数据文件名为 `report.meta.json`，随报告保存和提交。旧报告内嵌的 `research-summary` 仍可读取。报告 ID 与主题 ID 不随时间、标题或目录改名变化。`created_at` 保留最初时间，`updated_at` 表示最近修订时间。
+新报告使用 YAML Front Matter，记录稳定 report_id、主主题 theme、专题 target 以及创建和修订时间。旧版 .meta.json 与内嵌 research-summary 按原格式读取。
 
 新建或真实修订完成后，使用 [任务工具的 stamp-report](task-management.md#报告修订时间与目录更新)，再按工具返回的新 work_dir 执行最终校验。单纯阅读、检查或复用证据不更新时间；不复制旧时间目录形成快照。规范主题、类型、target 和时间后缀均相同的并行任务共享同一交付标识，不能以再次调用 create 代替修订现有报告；同一对象的不同专题使用各自的交付标识。继续已有成果须显式传 --output 或恢复原 work_dir。
 
-目录名称不能单独证明两份任务属于同一报告。例如父主题加专题可能与子主题加专题拼成相同名称；工具检查目录内全部任务记录及报告摘要中的类型、规范主题、target、主报告文件名、report_id 和最初创建时间，仅在身份一致时复用 ID。隐式创建还核对对象 ID 与类型；有意调整同篇报告的对象范围须显式传 --output。分类不同、ID 矛盾或已有记录不完整时拒绝认领，不自动覆盖或追加数字后缀；选择能区分范围的 target 或核对正确的报告路径。任务记录已清理时，仍以正式报告摘要核对身份，不因缺少 .tmp 而忽略已有报告。
+目录名称不能单独证明两份任务属于同一报告。例如旧版扁平路径中，父主题加专题可能与子主题加专题拼成相同名称；工具检查目录内全部任务记录及报告摘要中的类型、规范主题、target、主报告文件名、report_id 和最初创建时间，仅在身份一致时复用 ID。隐式创建还核对对象 ID 与类型；有意调整同篇报告的对象范围须显式传 --output。分类不同、ID 矛盾或已有记录不完整时拒绝认领，不自动覆盖或追加数字后缀；选择能区分范围的 target 或核对正确的报告路径。任务记录已清理时，仍以正式报告摘要核对身份，不因缺少 .tmp 而忽略已有报告。
 
 创建与修订期间工具使用项目根 `.tmp/.report-write.lock` 的同一独占锁，串行化报告目录的认领和改名。锁处于固定位置，整轮修订及失败回滚期间同时保护新旧路径，不随报告目录移动。它是命名操作的临时控制文件，正常完成或异常退出函数时释放，不属于报告附件或单次研究资料；研究中间资料仍放在报告自己的 .tmp/<run-id>/。锁被占用时重试，不删除其他执行者的锁。进程被强制终止可能留下锁或不完整任务，应先核对锁内进程及现有任务记录，确认原进程已结束后再处理该精确锁文件并修复不完整记录，不自动清理或重新分配已有 ID。
 
@@ -64,13 +63,13 @@ stamp-report 核对源、目标、链接属性和重名冲突后，在项目内�
 
 ## 主题计划的保存与收口
 
-两个入口共用计划模板和维护规则。对象调研的当前计划保存在 `research-reports/<主题名>/plan.md`，分析任务的当前计划保存在 `analysis-reports/<主题名>.plan.md`。计划 front matter 使用稳定 theme_id。符合 [纳入条件](theme-planning.md#计划纳入条件) 的正式对象调研先复用对应计划，缺失时自动创建，包含单对象、brief 和已有报告补查。已有计划原地维护，同一入口同一主题只保留一份当前计划。
+两个入口共用计划模板和维护规则。对象调研的当前计划保存在 `research-reports/<主题路径>/plan.md`，分析任务的当前计划保存在 `analysis-reports/<主题路径>/plan.md`。计划 front matter 使用稳定的 theme，兼容旧 theme_id。符合 [纳入条件](theme-planning.md#计划纳入条件) 的正式对象调研先复用对应计划，缺失时自动创建，包含单对象、brief 和已有报告补查。已有计划原地维护，同一入口同一主题只保留一份当前计划。
 
-新分析计划的主题层级同样用双下划线连接，例如 `analysis-reports/agent__memory__architecture.plan.md`。已有 `agent-memory-architecture.plan.md` 等旧计划继续复用，不因命名变化创建第二份当前计划。
+新分析计划例如 `analysis-reports/agent/memory/architecture/plan.md`。旧版根目录的 *.plan.md 仍可原地复用，不创建重复计划。
 
 对象调研计划只列对象调研与补查，analysis 计划只列分析主题／问题；跨入口依赖登记对方计划或报告、稳定 ID、采用版本与接受条件，不复制同一范围的计划。研究范围收口、恢复与状态归档直接更新当前文件，不另存 archive/、日期或修订号副本；历史通过 Git 追溯，保存不自动提交或推送。
 
-从 research-reports/<主题名>/plan.md 引用本主题论文报告使用 `paper/<target>__<时间>/report.md`；从分析计划引用调研报告时，调研目录也按双下划线主题名定位，例如从 `analysis-reports/agent__memory.plan.md` 使用 `../research-reports/agent__memory/paper/<target>__<时间>/report.md`。预期路径先用行内代码，文件存在后再转为实际链接。
+同一主题的计划用 `<报告目录>/report.md` 引用成果。从 `analysis-reports/agent/memory/plan.md` 引用同主题调研报告时，使用 `../../../research-reports/agent/memory/<报告目录>/report.md`。实际文件存在后再添加链接。
 
 ### 收口与恢复
 
@@ -88,7 +87,7 @@ stamp-report 核对源、目标、链接属性和重名冲突后，在项目内�
 
 交付时分别说明报告和计划的 Git 状态，以及本地 README 和图谱是否已收录这次成果。报告生成、纳入 Git、图谱重建、提交、推送和发布按本轮授权分别处理。
 
-用户授权纳入 Git 时，精确暂存报告、同名元数据、实际交付的附件及指定的计划。新主题依赖的 `themes.yaml` 条目要随其登记纳入，保留其他已有暂存和工作区改动。用户同时授权重建时，按 [暂存区快照流程](../../../../docs/research-graph-guide.md#按暂存区快照重建) 生成本地 README 与图谱，核对最新报告路径、计划任务的类型及报告关联。生成文件的暂存按本轮授权执行。
+用户授权纳入 Git 时，精确暂存报告、旧格式所需的同名元数据、实际交付的附件及指定的计划。新主题依赖的 `themes.yaml` 条目要随其登记纳入，保留其他已有暂存和工作区改动。用户同时授权重建时，按 [暂存区快照流程](../../../../docs/research-graph-guide.md#按暂存区快照重建) 生成本地 README 与图谱，核对最新报告路径、计划任务的类型及报告关联。生成文件的暂存按本轮授权执行。
 
 ## 允许交付的内容
 

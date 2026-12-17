@@ -14,7 +14,15 @@ import research_update as updates
 
 class UpdateAndConflictChecks(unittest.TestCase):
     setUp = fixtures.TaskWorkflow.setUp
-    create = fixtures.TaskWorkflow.create
+    def create(self, **kwargs):
+        # Replay pre-v2 outlines to keep the legacy opening upgrade tests meaningful.
+        job = fixtures.TaskWorkflow.create(self, **kwargs)
+        path, _, config = task.open_task(job["work_dir"])
+        for key in ("report_format", "report_revision", "perspectives", "categories", "related_themes"):
+            config.pop(key, None)
+        task.write_json(path / "outline.json", config)
+        return job
+
     populate = fixtures.TaskWorkflow.populate
     write_report = fixtures.TaskWorkflow.write_report
 

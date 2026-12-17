@@ -22,7 +22,7 @@ class AnalysisWorkflow(unittest.TestCase):
                   "kind": "secondary", "version": "2026-11-07", "accessed_at": "2026-11-07",
                   "sha256": hashlib.sha256(adopted.read_bytes()).hexdigest(), "locator": "分类体系"}
         sources = [source]
-        citations = "根据[已有调研](../../research-reports/agent__memory/paper/survey-memory/report.md#分类体系)，在给定约束下作条件性判断。"
+        citations = "根据[已有调研](../../../../research-reports/agent__memory/paper/survey-memory/report.md#分类体系)，在给定约束下作条件性判断。"
         if thematic:
             project_report = self.workspace / "research-reports/agent__memory/open-source/library/report.md"
             project_report.parent.mkdir(parents=True, exist_ok=True)
@@ -30,7 +30,7 @@ class AnalysisWorkflow(unittest.TestCase):
             sources.append({"id": "project", "title": "已有项目调研", "url": "repo:research-reports/agent__memory/open-source/library/report.md",
                             "kind": "secondary", "version": "fixture-v1", "accessed_at": "2026-11-07",
                             "sha256": hashlib.sha256(project_report.read_bytes()).hexdigest(), "locator": "机制"})
-            citations = "综合[论文调研](../../research-reports/agent__memory/paper/survey-memory/report.md#分类体系)与[实现调研](../../research-reports/agent__memory/open-source/library/report.md#机制)，解释这些样本的部署形式与生命周期机制之间的关系，保留覆盖限制。"
+            citations = "综合[论文调研](../../../../research-reports/agent__memory/paper/survey-memory/report.md#分类体系)与[实现调研](../../../../research-reports/agent__memory/open-source/library/report.md#机制)，解释这些样本的部署形式与生命周期机制之间的关系，保留覆盖限制。"
         topic = "记忆架构的分析洞察" if thematic else "记忆服务取舍"
         question = "这些样本的架构机制有哪些联系与差异？" if thematic else "什么条件下需要独立记忆服务？"
         job = task.create_task(self.workspace, topic, "analysis", theme="agent-memory",
@@ -85,8 +85,8 @@ class AnalysisWorkflow(unittest.TestCase):
         legacy = self.workspace / "agent-memory/analysis/old"
         legacy.mkdir(parents=True)
         (legacy / "report.md").write_text(report.read_text(encoding="utf8").replace(
-            "../../research-reports/", "../../../research-reports/"), encoding="utf8")
-        (legacy / "report.meta.json").write_bytes(task.catalog.report_metadata_path(report).read_bytes())
+            "../../../../research-reports/", "../../../research-reports/"), encoding="utf8")
+        self.assertFalse(task.catalog.report_metadata_path(report).exists())
         self.assertTrue(reports.validate(legacy)["valid"])
 
     def test_theme_insight_without_contributor_viewpoints_keeps_one_analysis_subject(self):
@@ -119,7 +119,7 @@ class AnalysisWorkflow(unittest.TestCase):
         other = self.workspace / "research-reports/agent__memory/paper/other/report.md"
         other.parent.mkdir(parents=True)
         other.write_text("# 未采用的报告\n", encoding="utf-8")
-        report.write_text(original + "\n[未登记](../../research-reports/agent__memory/paper/other/report.md)\n", encoding="utf-8")
+        report.write_text(original + "\n[未登记](../../../../research-reports/agent__memory/paper/other/report.md)\n", encoding="utf-8")
         checked = reports.validate(outline["output_dir"], work / "outline.json")
         self.assertFalse(checked["valid"])
         self.assertTrue(any("target outside output" in e for e in checked["errors"]))
@@ -153,7 +153,7 @@ class AnalysisWorkflow(unittest.TestCase):
 
     def test_survey_directory_preserves_paper_classification(self):
         job = task.create_task(self.workspace, "综述论文", "paper", theme="agent-memory", target="survey-memory")
-        self.assertEqual(Path(job["output_dir"]).relative_to(self.workspace).as_posix(), "research-reports/agent__memory/paper/survey-memory__20261108-120000")
+        self.assertEqual(Path(job["output_dir"]).relative_to(self.workspace).as_posix(), "research-reports/agent/memory/survey-memory__20261108-120000")
         self.assertEqual(job["classification"]["type"], "paper")
 
 

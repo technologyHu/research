@@ -17,6 +17,7 @@ from research_context import delivery_config, digest, light_fingerprint, render_
 import validate_report
 import validate_results
 import research_update
+import report_frontmatter as front
 import research_catalog as catalog
 import research_articles as articles
 from research_paths import MODE, TEMP, LOCAL_LAYOUT, REPORT_ROOTS, checked_paths, delivery_entries, display_paths, encode_outline, relative
@@ -189,6 +190,9 @@ def claimed_metadata(output, workspace, outline, implicit):
     metadata = None
     for saved in claims:
         classification = saved.get("classification")
+        if (not implicit and outline.get("report_format") in (2, 3) and saved.get("perspectives")
+                and expected["type"] in front.VIEWS and isinstance(classification, dict)):
+            classification = {**classification, "type": expected["type"]}
         if (classification != expected or saved.get("theme_id") != expected["theme"]
                 or delivery_config(saved)["report"] != outline["delivery"]["report"]):
             raise ValueError("Report directory collision: existing delivery has a different type, theme, target or report filename; choose a distinct target or restore the correct report with --output")
@@ -212,7 +216,7 @@ def claimed_metadata(output, workspace, outline, implicit):
     return metadata
 
 
-def create_task(workspace, topic, kind, depth="standard", workflow="auto", items=None, fields=None, output=None, goal=None, extras=None, report="report.md", theme=None, references=None, target=None, native_target_name=None, *, researcher=None):
+def create_task(workspace, topic, kind, depth="standard", workflow="auto", items=None, fields=None, output=None, goal=None, extras=None, report="report.md", theme=None, references=None, target=None, native_target_name=None, *, researcher=None, perspectives=None, categories=None, related_themes=None):
     workspace = Path(workspace).resolve()
     if not workspace.is_dir() or not topic.strip() or kind not in validate_results.TYPES or depth not in {"brief", "standard", "detailed"}:
         raise ValueError("An existing workspace, topic, type and valid depth are required")
@@ -242,14 +246,24 @@ def create_task(workspace, topic, kind, depth="standard", workflow="auto", items
     parts = output.relative_to(workspace).parts if output else ()
     existing_report = bool(output and (output / report).is_file())
     previous = catalog.report_summary(output / report) if existing_report else {}
+    if previous.get("perspectives") and perspectives is None and category in previous["perspectives"]:
+        perspectives = [category] + [v for v in previous["perspectives"] if v != category]
     researcher = previous.get("researcher") if researcher is None else researcher
     dated_existing = bool(previous.get("report_id") and previous.get("directory_layout") == "dated-flat")
-    research_shape = len(parts) == 4 and parts[0] == "research-reports" and parts[2] == category and category != "analysis"
+    typed = len(parts) == 4 and parts[0] == "research-reports" and parts[2] == category
+    research_shape = len(parts) >= 3 and parts[0] == "research-reports" and category != "analysis"
+    nested_analysis = len(parts) >= 3 and parts[0] == "analysis-reports" and category == "analysis"
     analysis_shape = len(parts) == 2 and parts[0] == "analysis-reports" and category == "analysis"
     old_analysis_shape = len(parts) == 4 and parts[0] == "analysis-reports" and parts[2] == "analysis" and category == "analysis"
-    if parts and parts[0] in REPORT_ROOTS.values() and not (research_shape or analysis_shape or (existing_report and old_analysis_shape)):
+    if parts and parts[0] in REPORT_ROOTS.values() and not (research_shape or nested_analysis or analysis_shape or (existing_report and old_analysis_shape)):
         raise ValueError("The report root and type must match, including when updating an existing report")
     inferred = parts[1] if research_shape or old_analysis_shape else parts[0] if len(parts) == 3 else "general"
+    if research_shape or nested_analysis:
+        nested_key = "__".join(parts[1:-1])
+        # A registered child (e.g. super-agent/benchmark) can share a legacy type name.
+        if not (typed or old_analysis_shape) or (not existing_report and not theme and
+                nested_key in catalog.theme_lookup(catalog.read_registry(workspace))):
+            inferred = nested_key
     theme_value = theme or previous.get("theme_id") or inferred
     if existing_report and not dated_existing:
         try:
@@ -263,7 +277,15 @@ def create_task(workspace, topic, kind, depth="standard", workflow="auto", items
     theme_id, theme_slug = entry["id"], entry["directory"]
     if dated_existing and previous.get("theme_id") != theme_id:
         raise ValueError("Existing report must retain its registered theme identity")
-    if (research_shape or old_analysis_shape) and parts[1] != theme_slug:
+    canonical_tree = not output or tuple(entry.get("path", ())) == parts[1:-1]
+    tree = previous.get("schema_version") == 3 if existing_report else canonical_tree
+    if tree and existing_report and not items:
+        parsed = [parse_item(i["id"] + "=" + i["name"], category) for i in previous["items"]]
+    if tree and existing_report and {i["id"] for i in parsed} != {i["id"] for i in previous["items"]}:
+        raise ValueError("Existing report belongs to different objects")
+    if (research_shape or nested_analysis) and not canonical_tree and not (typed or old_analysis_shape) and len(parts) > 3:
+        raise ValueError("Report directory collision: --output must match the registered theme and type")
+    if not canonical_tree and (research_shape or old_analysis_shape) and parts[1] != theme_slug:
         if existing_report and parts[1] == "-".join(entry.get("path", [])):
             theme_slug = parts[1]
         elif not (existing_report and not dated_existing and catalog.theme_entry(workspace, parts[1])["id"] == theme_id):
@@ -281,15 +303,19 @@ def create_task(workspace, topic, kind, depth="standard", workflow="auto", items
                 metadata[key] = previous[key]
     else:
         base, supplied_time = catalog.split_name(parts[-1]) if parts else (None, None)
-        if output and (not (research_shape or analysis_shape) or supplied_time is None):
+        if output and (not (research_shape or nested_analysis or analysis_shape) or supplied_time is None):
             raise ValueError("New output directories require a matching report root and a __YYYYMMDD-HHmmss suffix (legacy -YYYYMMDD-HHmmss is also accepted)")
         legacy_analysis = False
         if analysis_shape:
             base, legacy_analysis = catalog.analysis_subject(base, entry)
+        if tree and base and category != "analysis" and len(parsed) == 1:
+            base = base.removeprefix(parsed[0]["id"] + "__")
         chosen = native_target_name or target or base
         chosen = chosen or (theme_slug if category == "analysis" else parsed[0]["id"] if items and len(parsed) == 1 else topic)
         if category == "analysis" and chosen in (theme_id, "-".join(entry["path"])):
             chosen = theme_slug
+        if tree and category == "analysis" and chosen == theme_slug:
+            chosen = entry["slug"]
         target = (theme_slug if category == "analysis" and chosen == theme_slug else
                   native_directory(chosen) if native_target_name else english_directory(chosen, "target"))
         if len(parsed) > 1 and not target.startswith("compare-"):
@@ -297,9 +323,13 @@ def create_task(workspace, topic, kind, depth="standard", workflow="auto", items
         if len(target) > 64 and not (category == "analysis" and target == theme_slug):
             raise ValueError("target including compare- must not exceed 64 characters")
         moment = supplied_time or catalog.now().isoformat()
-        expected = catalog.report_directory(workspace, category, theme_slug, target, moment,
+        if tree:
+            expected = catalog.tree_directory(workspace, category, entry, target, moment, parsed,
+                                              catalog.date_separator(output.name) if output else "__")
+        else:
+            expected = catalog.report_directory(workspace, category, theme_slug, target, moment,
                                             separator=catalog.date_separator(output.name) if output else "__",
-                                            legacy_analysis=legacy_analysis)
+                                            legacy_analysis=legacy_analysis, typed=typed)
         if output and output != expected:
             raise ValueError("--output does not match the normalized target and timestamp")
         output = expected
@@ -324,6 +354,18 @@ def create_task(workspace, topic, kind, depth="standard", workflow="auto", items
     if directory_layout == "dated-flat":
         outline.update(metadata, theme_id=theme_id, theme_slug=theme_slug,
                        theme_path=entry["path"], theme_name=entry["label"])
+    if directory_layout == "dated-flat" and (not existing_report or front.is_report(previous) and previous.get("schema_version") in (2, 3)):
+        views = perspectives if perspectives is not None else previous.get("perspectives", [] if category == "analysis" else [category])
+        if views and views[0] != category:
+            raise ValueError("The first perspective must match the primary task type")
+        related = previous.get("related_themes", []) if related_themes is None else related_themes
+        related = [catalog.theme_entry(workspace, name)["id"] for name in related]
+        outline.update(report_format=3 if tree else 2, report_revision=previous.get("revision", 1),
+                       perspectives=views, related_themes=related,
+                       categories=previous.get("categories", []) if categories is None else categories)
+        front.check_labels({**outline, "theme": theme_id, "kind": "analysis" if category == "analysis" else "research"})
+    elif perspectives or categories or related_themes:
+        raise ValueError("Migrate this legacy report before assigning perspectives or categories")
     if researcher is not None:
         outline["researcher"] = researcher_name(researcher)
     if native_target_name:
@@ -362,7 +404,7 @@ def describe_task(work_dir):
     result["verification_receipt_present"] = (path / "verified.json").is_file()
     if "classification" in outline:
         result["classification"] = outline["classification"]
-    for key in ("report_id", "created_at", "updated_at", "theme_id", "theme_slug", "researcher"):
+    for key in ("report_id", "created_at", "updated_at", "theme_id", "theme_slug", "researcher", "perspectives", "categories", "related_themes"):
         if key in outline:
             result[key] = outline[key]
     if outline.get("reference_articles"):
@@ -453,7 +495,7 @@ def derive_task(work_dir):
         source_path = path / "results" / f"{item['id']}.json"
         originals[item["id"]] = source_hashes[source_path]
         data = validate_results.load_document(source_path)
-        selected = validate_results.applicable_fields(field_map, item["id"], item.get("type", outline["object_type"]), item_map)
+        selected = validate_results.applicable_fields(field_map, item["id"], item.get("type", outline["object_type"]), item_map, outline.get("perspectives"))
         for field_id in sorted(selected):
             field = field_map[field_id]
             record = data["fields"][field_id]
@@ -535,15 +577,20 @@ def replace_report(path, outline, report, content, previous, context):
     from research_revision import write_atomic
     root = Path(outline["output_dir"])
     metadata = catalog.report_metadata_path(report)
-    encoded = report_metadata_bytes(context)
+    inline = outline.get("report_format") in (2, 3)
+    encoded = None if inline else report_metadata_bytes(context)
     with delivery_lock(root, Path(outline["workspace"])):
         no_links(report, root)
         no_links(metadata, root)
         if research_update.sha(report) != previous:
             raise ValueError("Report changed while composing the update; inspect concurrent edits before retrying")
         original = report.read_bytes()
+        if inline:
+            if metadata.exists():
+                raise ValueError("Remove the duplicate sidecar only after checking its contents")
+            content = front.render(context, content.lstrip("\ufeff"))
         changed = content.encode("utf-8") != original
-        metadata_changed = not metadata.exists() or metadata.read_bytes() != encoded
+        metadata_changed = not inline and (not metadata.exists() or metadata.read_bytes() != encoded)
         if not changed and not metadata_changed:
             return False
         temporary = None
@@ -581,7 +628,7 @@ def sync_report_note(work_dir):
     raw = report.read_bytes()
     original = raw.decode("utf-8-sig")
     context = report_context(path / "outline.json")
-    content = research_update.with_report_note(original, render_report_note(context))
+    content = original if outline.get("report_format") in (2, 3) else research_update.with_report_note(original, render_report_note(context))
     errors = research_update.check_update(outline, content)
     if errors:
         raise ValueError("; ".join(errors))
@@ -716,7 +763,10 @@ def main():
     create = commands.add_parser("create")
     create.add_argument("--workspace", required=True, type=Path)
     create.add_argument("--topic", required=True)
-    create.add_argument("--type", required=True, choices=sorted(validate_results.TYPES), dest="kind")
+    create.add_argument("--type", choices=sorted(validate_results.TYPES), dest="kind")
+    create.add_argument("--perspective", choices=front.VIEWS, action="append", dest="perspectives")
+    create.add_argument("--category", action="append", dest="categories")
+    create.add_argument("--related-theme", action="append", dest="related_themes")
     create.add_argument("--depth", choices=("brief", "standard", "detailed"), default="standard")
     create.add_argument("--workflow", choices=("auto", "light", "full"), default="auto")
     create.add_argument("--item", action="append", dest="items")
@@ -811,7 +861,10 @@ def main():
                 if not sep:
                     raise ValueError("--extra uses path=reason")
                 extras.append({"path": path, "reason": reason})
-            result = create_task(args.workspace, args.topic, args.kind, args.depth, args.workflow, args.items, args.fields, args.output, args.goal, extras, args.report, args.theme, args.references, args.target, args.native_target_name, researcher=args.researcher)
+            kind = args.kind or (args.perspectives or [None])[0]
+            if not kind:
+                parser.error("create requires --perspective or --type")
+            result = create_task(args.workspace, args.topic, kind, args.depth, args.workflow, args.items, args.fields, args.output, args.goal, extras, args.report, args.theme, args.references, args.target, args.native_target_name, researcher=args.researcher, perspectives=args.perspectives, categories=args.categories, related_themes=args.related_themes)
         elif args.command == "list":
             result = list_tasks(args.workspace, args.topic)
         elif args.command == "show":
@@ -844,7 +897,13 @@ def main():
             context = report_context(path / "outline.json")
             if "researcher" in context:
                 researcher_name(context["researcher"])
-            print(render_report_note(context))
+            if "perspectives" in context:
+                report = path.parent.parent / context["delivery"]["report"]
+                body = report.read_text(encoding="utf-8-sig") if report.exists() else "# " + open_task(path)[2]["topic"]
+                preview = front.render(context, body)
+                print(front.FRONT.match(preview)[0].rstrip())
+            else:
+                print(render_report_note(context))
             return 0
         elif args.command == "sync-report-note":
             result = sync_report_note(args.work_dir)

@@ -150,10 +150,15 @@ def _stamp_report(work_dir, at=None):
         raise ValueError("Report revision time cannot move backwards")
     entry = catalog.theme_entry(workspace, outline["theme_id"])
     kind = outline["classification"]["type"]
-    legacy_analysis = catalog.analysis_subject(catalog.split_name(old.name)[0], entry)[1] if kind == "analysis" else False
-    theme_slug = entry["directory"] if kind == "analysis" else old.parent.parent.name
-    new = catalog.report_directory(workspace, kind, theme_slug, outline["classification"]["target"], moment,
-                                   separator=catalog.date_separator(old.name), legacy_analysis=legacy_analysis)
+    if outline.get("report_format") == 3:
+        theme_slug = entry["directory"]
+        new = catalog.tree_directory(workspace, kind, entry, outline["classification"]["target"], moment,
+                                     outline["items"], catalog.date_separator(old.name))
+    else:
+        legacy_analysis = catalog.analysis_subject(catalog.split_name(old.name)[0], entry)[1] if kind == "analysis" else False
+        theme_slug = entry["directory"] if kind == "analysis" else outline["theme_slug"]
+        new = catalog.report_directory(workspace, kind, theme_slug, outline["classification"]["target"], moment,
+                                       separator=catalog.date_separator(old.name), legacy_analysis=legacy_analysis, typed=len(old.relative_to(workspace).parts) == 4)
     task.no_links(old, workspace)
     task.no_links(new, workspace)
     for child in old.rglob("*"):
@@ -187,6 +192,12 @@ def _stamp_report(work_dir, at=None):
             content = json.dumps(updated, ensure_ascii=False, indent=2) + "\n" if updated != raw else source
         else:
             content = markdown_links(source, file, destination, old, new)
+            # A dependent analysis keeps its evidence hash until separately reviewed.
+            from report_frontmatter import FRONT
+            header = FRONT.match(content)
+            if header and "repo:" + old_relative + "/" in header[1]:
+                prefix = header[0].replace("repo:" + old_relative + "/", "repo:" + new_relative + "/")
+                content = prefix + content[header.end():]
         if content != source or file in {report, path / "outline.json"}:
             originals[file] = original
             updates[file] = content.encode("utf-8")
@@ -198,6 +209,8 @@ def _stamp_report(work_dir, at=None):
         if raw.get("report_id") == outline["report_id"]:
             raw = project_strings(raw, old_relative, new_relative)
             raw.update(updated_at=moment, theme_slug=theme_slug, theme_name=entry["label"], theme_path=entry["path"])
+            if raw.get("report_format") in (2, 3) and file == path / "outline.json" and moment != outline["updated_at"]:
+                raw["report_revision"] = outline.get("report_revision", 1) + 1
             originals.setdefault(file, file.read_bytes())
             updates[file] = (json.dumps(raw, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     if any(file.read_bytes() != content for file, content in originals.items()):
@@ -217,11 +230,15 @@ def _stamp_report(work_dir, at=None):
         content = target.read_text(encoding="utf-8-sig")
         from research_context import report_metadata_bytes
         from research_update import with_report_note
-        content = with_report_note(content, task.render_report_note(context))
         metadata = catalog.report_metadata_path(target)
         task.no_links(metadata, workspace)
-        write_atomic(target, content.encode("utf-8"))
-        write_atomic(metadata, report_metadata_bytes(context))
+        if outline.get("report_format") in (2, 3):
+            from report_frontmatter import render
+            write_atomic(target, render(context, content).encode("utf-8"))
+        else:
+            content = with_report_note(content, task.render_report_note(context))
+            write_atomic(target, content.encode("utf-8"))
+            write_atomic(metadata, report_metadata_bytes(context))
     except Exception:
         for file, target in reversed(written):
             if target.read_bytes() != originals[file]:
@@ -231,5 +248,5 @@ def _stamp_report(work_dir, at=None):
         raise
     return {"stamped": True, "report_id": outline["report_id"], "created_at": outline["created_at"],
             "updated_at": moment, "work_dir": str(new_work), "output_dir": str(new),
-            "updated_references": [relative(new / file.relative_to(old) if file.is_relative_to(old) else file, workspace) for file in updates] + [relative(metadata, workspace)],
+            "updated_references": [relative(new / file.relative_to(old) if file.is_relative_to(old) else file, workspace) for file in updates] + ([relative(metadata, workspace)] if metadata.exists() else []),
             "note": "Verify this task again; dependent reports keep their old evidence hashes and require review. Rebuild the graph after tracking deliverables."}

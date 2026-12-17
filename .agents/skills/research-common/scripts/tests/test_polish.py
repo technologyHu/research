@@ -71,7 +71,7 @@ class PolishChecks(unittest.TestCase):
             ("https://example.org/original", "https://example.org/other", "links"),
             ("[原始资料]", "[其他资料]", "link_markers"),
             ("仅适用于当前版本", "适用于所有版本", "quotes"),
-            ("> 调研状态：", "> 状态：", "state_notes"),
+            ("status: complete", "status: partial", "frontmatter"),
         ]
         for old, new, category in cases:
             with self.subTest(category=category):

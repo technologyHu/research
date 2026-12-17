@@ -170,7 +170,7 @@ def report_base(kind, theme_slug, target, *, legacy_analysis=False):
     return theme + ("-" if legacy_analysis else "__") + target
 
 
-def report_directory(workspace, kind, theme_slug, target, timestamp, *, separator="__", legacy_analysis=False):
+def report_directory(workspace, kind, theme_slug, target, timestamp, *, separator="__", legacy_analysis=False, typed=False):
     if separator not in {"__", "-"}:
         raise ValueError("Report timestamp separator must be __ or legacy -")
     if kind == "analysis":
@@ -179,7 +179,23 @@ def report_directory(workspace, kind, theme_slug, target, timestamp, *, separato
                        legacy_analysis=legacy_analysis) + separator + stamp(timestamp)
     if kind == "analysis":
         return Path(workspace) / "analysis-reports" / leaf
-    return Path(workspace) / "research-reports" / theme_slug / kind / leaf
+    root = Path(workspace) / "research-reports" / theme_slug
+    return (root / kind if typed else root) / leaf
+
+
+def tree_directory(workspace, kind, entry, target, timestamp, items, separator="__"):
+    """Use registered path components only. v1/v2 names stay in report_directory."""
+    if separator not in {"__", "-"} or not target or any(c in target for c in "/\\:"):
+        raise ValueError("Invalid tree report name")
+    group = "analysis-reports" if kind == "analysis" else "research-reports"
+    base = target
+    if kind != "analysis" and len(items) == 1:
+        obj = items[0]["id"]
+        if not SLUG.fullmatch(obj):
+            raise ValueError("Invalid research object ID")
+        if obj != "item-1" and target.isascii() and target != obj and not target.startswith((obj + "__", obj + "-")):
+            base = obj + "__" + target
+    return Path(workspace).joinpath(group, *entry["path"], base + separator + stamp(timestamp))
 
 
 def report_metadata_path(report):
@@ -204,6 +220,13 @@ def report_summary(path):
     metadata = report_metadata_path(path)
     if metadata.is_symlink() or getattr(metadata, "is_junction", lambda: False)():
         raise ValueError("Report metadata must be a regular file")
+    from report_frontmatter import split, summary, validate, is_report
+    front, body = split(path.read_text(encoding="utf-8-sig"))
+    if is_report(front):
+        if metadata.exists():
+            raise ValueError("Report has both front matter and legacy metadata")
+        validate(front, body)
+        return summary(front)
     if metadata.exists():
         value = json.loads(metadata.read_text(encoding="utf-8-sig"))
         if not isinstance(value, dict):

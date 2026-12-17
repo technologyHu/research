@@ -23,7 +23,7 @@ def repo_report_parts(value):
             or not decoded or path.is_absolute() or str(path) != decoded
             or any(char in decoded for char in "\\:*?\0")
             or any(part.casefold() in {"..", ".tmp", ".git", ".agents", "docs", "scripts", "tests", "archive"} for part in path.parts)
-            or len(path.parts) < 3 or path.suffix.lower() != ".md" or path.name.casefold() == "plan.md"):
+            or len(path.parts) < 3 or path.suffix.lower() != ".md" or path.name.casefold() in {"plan.md", "readme.md"}):
         raise ValueError("repo: sources must identify a project-relative research report")
     return path
 
@@ -153,19 +153,34 @@ def checked_paths(outline):
     if outline.get("directory_layout") == "dated-flat":
         from datetime import datetime
         import re
-        from research_catalog import analysis_subject, date_separator, report_directory, split_name, theme_entry
+        from research_catalog import analysis_subject, date_separator, report_directory, split_name, theme_entry, tree_directory
         try:
             classification = outline["classification"]
+            if outline.get("report_format") in (2, 3):
+                import report_frontmatter as front
+                kind = classification["type"]
+                if kind != (outline.get("perspectives") or ["analysis"])[0]:
+                    raise ValueError("Report path metadata and perspectives disagree")
+                front.check_labels({**outline, "theme": outline["theme_id"],
+                                    "kind": "analysis" if kind == "analysis" else "research"})
+                for related in outline["related_themes"]:
+                    if theme_entry(workspace, related)["id"] != related:
+                        raise ValueError("Use canonical related theme IDs")
             entry = theme_entry(workspace, outline["theme_id"])
             if entry["id"] != outline["theme_id"] or entry["id"] != classification["theme"] or outline["theme_slug"] not in (entry["directory"], "-".join(entry["path"])):
                 raise ValueError("Report theme metadata does not match themes.yaml")
             created, updated = (datetime.fromisoformat(outline[key]) for key in ("created_at", "updated_at"))
             if created.tzinfo is None or updated.tzinfo is None or updated < created:
                 raise ValueError("Report timestamps must be timezone-aware and ordered")
-            legacy_analysis = analysis_subject(split_name(output.name)[0], entry)[1] if classification["type"] == "analysis" else False
-            expected = report_directory(workspace, classification["type"], outline["theme_slug"],
-                                        classification["target"], outline["updated_at"],
-                                        separator=date_separator(output.name), legacy_analysis=legacy_analysis)
+            if outline.get("report_format") == 3:
+                expected = tree_directory(workspace, classification["type"], entry, classification["target"],
+                                          outline["updated_at"], outline["items"], date_separator(output.name))
+            else:
+                legacy_analysis = analysis_subject(split_name(output.name)[0], entry)[1] if classification["type"] == "analysis" else False
+                expected = report_directory(workspace, classification["type"], outline["theme_slug"],
+                                            classification["target"], outline["updated_at"],
+                                            separator=date_separator(output.name), legacy_analysis=legacy_analysis,
+                                            typed=len(output.relative_to(workspace).parts) == 4)
             if output != expected or not isinstance(outline.get("report_id"), str) or not re.fullmatch(r"report-[a-f0-9]{32}", outline["report_id"]):
                 raise ValueError("Report path does not match its identity, registered theme and timestamp")
         except (KeyError, TypeError, ValueError) as error:

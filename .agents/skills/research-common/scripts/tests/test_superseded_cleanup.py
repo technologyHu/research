@@ -123,7 +123,7 @@ class SupersededCleanup(unittest.TestCase):
     def test_current_report_attachment_and_evidence_changes_are_rejected(self):
         old, current, report = self.pair()
         targets = [report, report.parent / "exports/schema.txt", current / "results/item-1.json",
-                   current / "verified.json", report.with_suffix(".meta.json")]
+                   current / "verified.json"]
         for target in targets:
             original = target.read_bytes()
             target.write_bytes(original + b"\nchanged\n")

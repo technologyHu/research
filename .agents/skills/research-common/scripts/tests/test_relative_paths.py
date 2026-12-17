@@ -25,7 +25,7 @@ class RelativePaths(unittest.TestCase):
         self.assertEqual(raw["path_mode"], MODE)
         self.assertEqual((path / raw["workspace"]).resolve(), self.workspace)
         self.assertEqual(raw["work_dir"], path.relative_to(self.workspace).as_posix())
-        self.assertTrue(raw["output_dir"].startswith("research-reports/general/paper/"))
+        self.assertTrue(raw["output_dir"].startswith("research-reports/general/"))
         for key in ("workspace", "work_dir", "output_dir"):
             self.assertFalse(Path(raw[key]).is_absolute())
         owner = json.loads((path / "owner.json").read_text(encoding="utf-8"))

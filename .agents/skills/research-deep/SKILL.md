@@ -5,6 +5,8 @@ description: 执行已明确范围的论文、开源项目、产品或评测对�
 
 # Research Deep：执行调研
 
+对同一对象按[任务选定的各个视角](../research-common/references/markdown-metadata.md)分别检查问题与证据，合并相同来源，记录每个视角实际完成的范围及缺口。
+
 本技能执行 `paper`、`open-source`、`product`、`benchmark` 的对象调研。只执行已说明的问题与接受条件；针对性补查将证据和缺口返回调用方，不开展主题综合或调用顶层入口。需要时按 [执行交接](../research-common/references/routing.md#执行交接与基础补查) 补齐范围。
 
 1. 先核对 [计划纳入条件](../research-common/references/theme-planning.md#计划纳入条件)，沿用调用方已核对的位置，或按 [创建前核对归档路径](../research-common/references/theme-planning.md#创建前核对归档路径) 确定位置，再查找对应计划。符合条件的正式对象调研没有计划时自动创建，含 brief 与已有报告补查。用户明确免除计划时沿用该要求。按 [任务管理](../research-common/references/task-management.md) list/show 定位任务，没有任务时依据已明确的目标、类型、版本和字段创建。多个匹配任务按当前范围核对。执行本次授权范围内的工作。

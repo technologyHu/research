@@ -18,12 +18,12 @@ class ReportLocalTasks(unittest.TestCase):
     def test_default_tree_has_no_reports_layer_and_owns_its_local_tmp(self):
         job = self.create(items=["paper-a=论文 A"], theme="agent-memory")
         output, work = Path(job["output_dir"]), Path(job["work_dir"])
-        self.assertEqual(output.relative_to(self.workspace).as_posix(), "research-reports/agent__memory/paper/paper-a__20261108-120000")
+        self.assertEqual(output.relative_to(self.workspace).as_posix(), "research-reports/agent/memory/paper-a__20261108-120000")
         self.assertEqual(work.parent, output / ".tmp")
         self.assertFalse((self.workspace / ".tmp").exists())
         self.assertFalse((self.workspace / "reports").exists())
         owner = json.loads((work / "owner.json").read_text(encoding="utf-8"))
-        self.assertEqual(owner["output_dir"], "research-reports/agent__memory/paper/paper-a__20261108-120000")
+        self.assertEqual(owner["output_dir"], "research-reports/agent/memory/paper-a__20261108-120000")
 
     def test_listing_discovers_separate_reports_and_multiple_runs_without_scanning_code(self):
         first = self.create(items=["a=论文 A"], theme="memory")
@@ -42,9 +42,9 @@ class ReportLocalTasks(unittest.TestCase):
         (path / "code/unrelated.py").write_text("temporary only", encoding="utf-8")
         self.assertTrue(reports.validate(report.parent)["valid"])
         verified = task.verify_task(path)
-        self.assertEqual(set(verified["files"]), {"report.md", "report.meta.json"})
+        self.assertEqual(set(verified["files"]), {"report.md"})
         delivered = {entry.relative_to(report.parent).as_posix() for entry in delivery_entries(report.parent) if entry.is_file()}
-        self.assertEqual(delivered, {"report.md", "report.meta.json"})
+        self.assertEqual(delivered, {"report.md"})
         self.assertTrue(task.cleanup_plan(path)["requires_confirmation"])
 
     def test_baseline_does_not_recursively_capture_current_or_sibling_tasks(self):
@@ -52,7 +52,7 @@ class ReportLocalTasks(unittest.TestCase):
         child = Path(task.derive_task(parent)["work_dir"])
         task.begin_update(child, ["## 分析"])
         manifest = json.loads((child / "baseline/files.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(manifest), {"report.md", "report.meta.json"})
+        self.assertEqual(set(manifest), {"report.md"})
         task.apply_update(child, {"## 分析": "## 分析\n\n[原始资料](https://example.org/original)支持新分析。"})
         self.assertTrue(task.verify_task(child)["verified"])
         self.assertTrue(parent.is_dir())

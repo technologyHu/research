@@ -34,7 +34,7 @@ class TaskWorkflow(unittest.TestCase):
         clock = patch.object(task.catalog, "now", return_value=datetime.fromisoformat("2026-11-08T12:00:00+08:00"))
         clock.start()
         self.addCleanup(clock.stop)
-        self.store = self.workspace / "research-reports/general/paper/example-research__20261108-120000/.tmp"
+        self.store = self.workspace / "research-reports/general/example-research__20261108-120000/.tmp"
 
     def create(self, **kwargs):
         if not kwargs.get("output") and not kwargs.get("target") and not kwargs.get("native_target_name"):
@@ -169,14 +169,14 @@ class TaskWorkflow(unittest.TestCase):
     def test_report_cannot_claim_complete_when_results_are_partial(self):
         path, outline, report = self.write_report(self.create(), partial=True)
         self.assertTrue(reports.validate(outline["output_dir"], outline_path=path / "outline.json")["valid"])
-        report.write_text(report.read_text(encoding="utf-8").replace("> 调研状态：部分完成", "> 调研状态：完整"), encoding="utf-8")
+        report.write_text(report.read_text(encoding="utf-8").replace("status: partial", "status: complete"), encoding="utf-8")
         checked = reports.validate(outline["output_dir"], outline_path=path / "outline.json")
         self.assertFalse(checked["valid"])
 
     def test_version_and_gap_summary_cannot_be_silently_removed(self):
         path, outline, report = self.write_report(self.create(), partial=True)
         text = report.read_text(encoding="utf-8")
-        report.write_text("\n".join(line for line in text.splitlines() if not line.startswith(("> 采用版本：", "> 主要待确认事项："))), encoding="utf-8")
+        report.write_text("\n".join(line for line in text.splitlines() if not line.startswith(("  version:", "core_gaps:"))), encoding="utf-8")
         self.assertFalse(reports.validate(outline["output_dir"], outline_path=path / "outline.json")["valid"])
 
     def test_metadata_does_not_count_as_a_visible_source_citation(self):

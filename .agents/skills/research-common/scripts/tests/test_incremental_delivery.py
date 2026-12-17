@@ -47,8 +47,8 @@ class IncrementalDeliveryChecks(unittest.TestCase):
         self.assertEqual(expected["non_core_gaps"][0]["reason"], "缺少部署测量数据")
         report = self.write_current_report(path, outline)
         self.assertTrue(task.verify_task(path)["verified"])
-        self.assertIn("> 其他待确认事项：部署后如何衡量效果", report.read_text(encoding="utf-8"))
-        report.write_text("\n".join(line for line in report.read_text(encoding="utf-8").splitlines() if not line.startswith("> 其他待确认事项：")), encoding="utf-8")
+        self.assertIn("部署后如何衡量效果", report.read_text(encoding="utf-8"))
+        report.write_text("\n".join(line for line in report.read_text(encoding="utf-8").splitlines() if not line.startswith("non_core_gaps:")), encoding="utf-8")
         self.assertFalse(reports.validate(report.parent, path / "outline.json")["valid"])
 
     def test_core_and_non_core_unknowns_remain_distinct(self):
@@ -69,7 +69,7 @@ class IncrementalDeliveryChecks(unittest.TestCase):
         self.assertEqual(expected["completion"], "complete")
         report = self.write_current_report(path, outline)
         self.assertTrue(task.verify_task(path)["verified"])
-        report.write_text(report.read_text(encoding="utf-8").replace("其他待确认事项：没有边缘环境测试数据", "其他待确认事项：无"), encoding="utf-8")
+        report.write_text(report.read_text(encoding="utf-8").replace("没有边缘环境测试数据", "无"), encoding="utf-8")
         self.assertFalse(reports.validate(report.parent, path / "outline.json")["valid"])
         outline["assessment"]["non_core_gaps"] = "not a list"
         task.write_json(path / "outline.json", outline)
@@ -84,7 +84,7 @@ class IncrementalDeliveryChecks(unittest.TestCase):
         child, _ = self.populate(job)
         task.apply_update(child, {"## 比较": "## 比较\n\n[新分析](https://example.org/original)"})
         self.assertTrue(task.verify_task(child)["verified"])
-        self.assertNotIn("缺少部署测量数据", report.read_text(encoding="utf-8"))
+        self.assertNotIn("缺少部署测量数据", report.read_text(encoding="utf-8").split("\n---\n", 1)[1])
         self.assertIn("缺少部署测量数据", task.catalog.report_summary(report)["update"]["baseline_gaps"])
 
     def test_show_returns_the_existing_fields_path_and_rejects_ambiguity(self):

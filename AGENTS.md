@@ -47,11 +47,12 @@
 
 | 成果类型 | 报告目录 | 当前计划 |
 | --- | --- | --- |
-| 调研报告 | `research-reports/<主题名>/<type>/<target>__YYYYMMDD-HHmmss/` | `research-reports/<主题名>/plan.md` |
-| 分析洞察 | `analysis-reports/<主题名>[__<专题>]__YYYYMMDD-HHmmss/` | `analysis-reports/<主题名>.plan.md` |
+| 调研报告 | `research-reports/<主题路径>/<对象 ID>[__<专题>]__YYYYMMDD-HHmmss/` | `research-reports/<主题路径>/plan.md` |
+| 分析洞察 | `analysis-reports/<主题路径>/<专题>__YYYYMMDD-HHmmss/` | `analysis-reports/<主题路径>/plan.md` |
 
-- 对象调研按实际类型归类，使用 `paper`、`open-source`、`product` 或 `benchmark`。综述论文归 `paper`，报告专题以 `survey-` 开头。分析洞察的内部类型为 `analysis`。
-- 两类成果都将各级主题合写为一个目录名，主报告文件默认为 `report.md`。调研报告、分析洞察及各自计划统一用 `__` 连接各级主题，每级主题名内的单词用 `-` 连接。分析洞察在成果根目录下只建一层报告目录，主题与专题之间也用 `__` 分隔。新分析计划文件名沿用该主题名。
+- 一个主主题决定目录，可关联多个已登记主题。按研究目标选择 `paper`、`open-source`、`product`、`benchmark` 中一个或多个调研视角。综述论文专题以 `survey-` 开头。工作分类由主题计划定义，允许多选。
+- 新计划和报告在 Markdown 开头使用 [YAML Front Matter](.agents/skills/research-common/references/markdown-metadata.md)。计划填预期视角，报告只填实际覆盖的视角。旧类型目录、同名 JSON 与内嵌摘要兼容读取，不在新报告旁再建元数据文件。
+- 两类成果共用同一棵主题树。父子主题各占一级目录，路径由注册表的 slug 推导。目录中只按主题分类，研究对象使用稳定的对象 ID。单对象报告名为 `<对象 ID>[__<专题>]__<时间>`，分析报告名为 `<专题>__<时间>`。父主题可仅做导航，按实际研究问题维护计划。
 - `target` 表示本篇报告的研究专题，可以独立于对象 ID。新专题的命名片段数量不限，片段之间用 `__` 分隔，片段内用 `-` 连接单词。主题 ID、各级 slug 和对象 ID 沿用原有规则。正式中文对象名称等例外按交付规范处理。
 - 报告目录的时间后缀使用创建或最近修订的北京时间。修订时保留报告 ID 和最初创建时间，用 `stamp-report` 更新目录及引用。旧报告、旧计划和旧名称原地维护。需要迁移时，按用户明确的范围执行并同步链接。
 - 正式目录只保存交付的报告、引用资料、图片和已登记的附加文件。单次任务的中间文件放在对应报告目录的 `.tmp/<run-id>/`。
@@ -77,7 +78,7 @@
 ## 图谱与 README
 
 - README 中 `research-graph:start` 与 `research-graph:end` 之间的内容由[生成脚本](scripts/research_graph.py)维护。更新数据时修改对应的计划、报告或其他输入。调整展示时修改生成脚本。修改后重新生成，人工说明写在标记区外。
-- 本地图谱索引 Git 已跟踪的文件和已暂存的新文件。远程图谱使用已推送的分支内容。[图谱维护指南](docs/research-graph-guide.md)
+- 主题 README 与 docs/indexes 下的对象和视角索引随图谱生成，手写内容放在 research-index 标记区外。本地图谱默认索引 Git 已跟踪的文件和已暂存的新文件，显式 --working-tree 可预览未跟踪成果。远程图谱使用已推送的分支内容。[图谱维护指南](docs/research-graph-guide.md)
 - 生成预览、截图或运行会生成图片的测试前，按[图片使用与生成](#图片使用与生成)确认图像能力。
 
 ## 技能维护

@@ -34,21 +34,19 @@ class DeliveryIdentity(unittest.TestCase):
         destination = cleaned / report.relative_to(self.workspace)
         destination.parent.mkdir(parents=True)
         shutil.copyfile(report, destination)
-        shutil.copyfile(task.catalog.report_metadata_path(report), task.catalog.report_metadata_path(destination))
         self.assertFalse((destination.parent / ".tmp").exists())
         return job, cleaned, destination
 
-    def test_cross_theme_collisions_are_rejected_in_both_creation_orders(self):
+    def test_nested_themes_have_independent_subjects_in_both_creation_orders(self):
         for reverse in (False, True):
             suffix = "reverse" if reverse else "forward"
             requests = [("agent-memory", "architecture__" + suffix), ("agent-memory-architecture", suffix)]
             if reverse:
                 requests.reverse()
             first = self.analysis(*requests[0])
-            before = self.snapshot()
-            with self.assertRaisesRegex(ValueError, "directory collision"):
-                self.analysis(*requests[1])
-            self.assertEqual(self.snapshot(), before)
+            second = self.analysis(*requests[1])
+            self.assertNotEqual(first["output_dir"], second["output_dir"])
+            self.assertNotEqual(first["report_id"], second["report_id"])
             self.assertEqual(task.open_task(first["work_dir"])[2]["report_id"], first["report_id"])
 
     def test_legacy_analysis_name_collision_cannot_alias_other_theme(self):
@@ -64,8 +62,8 @@ class DeliveryIdentity(unittest.TestCase):
     def test_delivered_report_blocks_cross_theme_claim_after_temporary_records_are_gone(self):
         _, cleaned, report = self.copy_delivered_report()
         before = self.snapshot(cleaned)
-        with self.assertRaisesRegex(ValueError, "directory collision"):
-            task.create_task(cleaned, "机制与取舍", "analysis", theme="agent-memory-architecture", target="tradeoffs")
+        with self.assertRaisesRegex(ValueError, "retain.*theme"):
+            task.create_task(cleaned, "机制与取舍", "analysis", theme="agent-memory-architecture", target="tradeoffs", output=report.parent)
         self.assertEqual(self.snapshot(cleaned), before)
         self.assertFalse((report.parent / ".tmp").exists())
 
@@ -108,14 +106,16 @@ class DeliveryIdentity(unittest.TestCase):
     def test_different_objects_cannot_implicitly_reuse_a_report_subject(self):
         first = task.create_task(self.workspace, "产品专题", "product", theme="coding-agent",
                                  items=["codex:product=Codex"], target="context-engineering")
+        second = task.create_task(self.workspace, "产品专题", "product", theme="coding-agent",
+                                  items=["coze:product=Coze"], target="context-engineering")
+        self.assertNotEqual(first["report_id"], second["report_id"])
+        self.assertTrue(Path(first["output_dir"]).name.startswith("codex__context-engineering__"))
+        self.assertTrue(Path(second["output_dir"]).name.startswith("coze__context-engineering__"))
         before = self.snapshot()
-        with self.assertRaisesRegex(ValueError, "different objects"):
-            task.create_task(self.workspace, "产品专题", "product", theme="coding-agent",
-                             items=["coze:product=Coze"], target="context-engineering")
+        with self.assertRaisesRegex(ValueError, "normalized target"):
+            task.create_task(self.workspace, "更新对象范围", "product", theme="coding-agent",
+                             items=["coze:product=Coze"], output=first["output_dir"], target="context-engineering")
         self.assertEqual(self.snapshot(), before)
-        explicit = task.create_task(self.workspace, "更新对象范围", "product", theme="coding-agent",
-                                    items=["coze:product=Coze"], output=first["output_dir"])
-        self.assertEqual(explicit["report_id"], first["report_id"])
 
     def test_changing_main_filename_cannot_bypass_a_delivered_claim(self):
         _, cleaned, report = self.copy_delivered_report()
@@ -162,7 +162,6 @@ class DeliveryIdentity(unittest.TestCase):
         work, _, report = self.write_report(first)
         details = report.with_name("details.md")
         details.write_bytes(report.read_bytes())
-        shutil.copyfile(task.catalog.report_metadata_path(report), task.catalog.report_metadata_path(details))
         revised = research_revision.stamp_report(work, "2026-11-09T13:14:15+08:00")
         supplemental = Path(revised["output_dir"]) / "details.md"
         self.assertEqual(task.catalog.report_summary(supplemental)["updated_at"], first["updated_at"])

@@ -11,6 +11,7 @@ import re
 import sys
 from urllib.parse import unquote, urlsplit
 
+import report_frontmatter as front
 from research_catalog import has_generated_report_opening, report_metadata_path
 from research_context import OPENING_VERSION, delivery_config, legacy_visible_note, render_report_note, report_context
 from research_update import check_update, note_span, split_preamble
@@ -270,6 +271,21 @@ def validate(root, outline_path=None, fields_path=None):
             errors.append(f"Cannot establish report consistency: {exc}")
     elif fields_path is not None:
         errors.append("--fields requires --outline")
+    inline = {}
+    for document in root.glob("*.md"):
+        if document.is_symlink() or not document.is_file():
+            continue
+        try:
+            data, body = front.split(document.read_text(encoding="utf-8-sig"))
+            if front.is_report(data):
+                front.validate(data, body)
+                if report_metadata_path(document).exists() or "<!-- research-summary" in without_code(body, keep_comments=True):
+                    raise ValueError("Duplicate report metadata")
+                inline[document] = (data, body)
+                if document.name == delivery["report"] and context is None:
+                    delivery = delivery_config({"delivery": data.get("delivery", delivery)})
+        except (ValueError, TypeError, KeyError, OSError) as exc:
+            errors.append(f"Invalid report metadata {document.name}: {exc}")
     extra_files = {root / entry["path"] for entry in delivery["extra_files"]}
     if not root.is_dir():
         return {"valid": False, "errors": ["Output directory does not exist"], "documents": 0, "images": 0}
@@ -291,7 +307,7 @@ def validate(root, outline_path=None, fields_path=None):
         relative = entry.relative_to(root)
         if entry.suffix.lower() == ".md" and (entry.parent == root or relative.parts[0] == "references"):
             try:
-                documents[entry] = entry.read_text(encoding="utf-8-sig")
+                documents[entry] = inline[entry][1] if entry in inline else entry.read_text(encoding="utf-8-sig")
             except (OSError, UnicodeError) as exc:
                 errors.append(f"Unreadable Markdown {relative}: {exc}")
         elif relative.parts[0] == "assets" and entry.suffix.lower() in IMAGES:
@@ -324,12 +340,12 @@ def validate(root, outline_path=None, fields_path=None):
             errors.append(f"Keep {document.name} metadata only in {companion.name}")
         if companion not in metadata and not embedded and has_generated_report_opening(content):
             errors.append(f"Missing valid report metadata: {companion.name}")
-    saved_metadata = metadata.get(metadata_path)
+    saved_metadata = front.summary(inline[report][0]) if report in inline else metadata.get(metadata_path)
     analysis_workspace, adopted_sources = None, set()
     if context is not None and outline.get("object_type") == "analysis":
         analysis_workspace = Path(outline["workspace"]).resolve()
         adopted_sources = {canonical_source(value) for value in context["source_urls"] if urlsplit(value).scheme == "repo"}
-    elif outline_path is None and fields_path is None and ((root.parent.name == "analysis" and len(root.parents) >= 3) or root.parent.name == "analysis-reports"):
+    elif outline_path is None and fields_path is None and ((saved_metadata or {}).get("kind") == "analysis" or (root.parent.name == "analysis" and len(root.parents) >= 3) or root.parent.name == "analysis-reports"):
         # A cleaned task still permits independent link checks from its saved
         # summary. This does not restore evidence or check research consistency.
         try:
@@ -338,7 +354,7 @@ def validate(root, outline_path=None, fields_path=None):
             sources = summary.get("source_urls")
             if (isinstance(items, list) and items and all(isinstance(item, dict) and item.get("type") == "analysis" for item in items)
                     and isinstance(sources, list) and all(isinstance(value, str) for value in sources)):
-                analysis_workspace = root.parent.parent if root.parent.name == "analysis-reports" else root.parents[3] if root.parents[2].name == "analysis-reports" and len(root.parents) >= 4 else root.parents[2]
+                analysis_workspace = next((p.parent for p in root.parents if p.name == "analysis-reports"), root.parents[2])
                 adopted_sources = {canonical_source(value) for value in sources if urlsplit(value).scheme == "repo"}
         except (ValueError, TypeError, AttributeError):
             pass
@@ -420,7 +436,12 @@ def validate(root, outline_path=None, fields_path=None):
     for path in image_files - report_images - extra_files:
         errors.append(f"Image is not embedded in a report: {path.relative_to(root)}")
     if context is not None and report in documents:
-        if saved_metadata is not None:
+        if outline.get("report_format") in (2, 3):
+            if report not in inline:
+                errors.append("Report needs generated YAML metadata; run sync-report-note")
+            elif inline[report][0] != front.project(context, report_text):
+                errors.append("Report metadata is stale or disagrees with the current research")
+        elif saved_metadata is not None:
             saved_context = dict(saved_metadata)
             opening_version = saved_context.pop("opening_version", 1)
             if type(opening_version) is not int or not 1 <= opening_version <= OPENING_VERSION:
