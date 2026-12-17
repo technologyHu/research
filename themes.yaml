@@ -36,6 +36,10 @@ themes:
     slug: harness
     name: Harness
     parent: null
+  - id: harness-architecture
+    slug: architecture
+    name: 架构设计
+    parent: harness
   - id: harness-codex
     slug: codex
     name: Codex
