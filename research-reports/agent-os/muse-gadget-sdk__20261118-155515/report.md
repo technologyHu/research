@@ -1,5 +1,4 @@
 ---
-schema_version: 3
 kind: research
 report_id: report-1788e77ed457420498119c01469c249e
 title: Muse Gadget SDK 调研
@@ -11,16 +10,11 @@ perspectives:
 categories:
 - 专用硬件与终端
 items:
-- completion: partial
-  id: muse-gadget-sdk
+- id: muse-gadget-sdk
   name: Muse Gadget SDK
-  type: open-source
-  version: 6a44074014daad1a623f54e62a169f514741836b
 status: partial
-revision: 1
 created_at: '2026-11-18T15:10:18+08:00'
 updated_at: '2026-11-18T15:55:15+08:00'
-researcher: technologyHu
 core_gaps:
 - item_id: muse-gadget-sdk
   question: 正式 Muse App 设备令牌申请的精确顺序与云端工具选择策略
@@ -191,6 +185,12 @@ delivery:
     reason: 保留用户指定参考场景图的原始可编辑版本
   report: report.md
 research_digest: 9f9653bfc8f8812ff66818197ba341ff6df8a8732434e51b99264a81750dee4b
+created_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
+updated_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
 ---
 # Muse Gadget SDK 调研
 
