@@ -1,11 +1,11 @@
 ---
 name: draw-diagram
-description: 技术绘图统一入口。处理架构、Agent/RAG、流程、方案对比、概念或路线图。先核对图像理解能力，适用的已有图直接复用，报告新绘优先目标 Markdown 阅读器支持的内联图，必要时生成图片。独立静态绘图默认 SVG 和 PNG。不用于绘图技能调研、普通数据分析或交互式网页开发。
+description: 技术绘图统一入口。处理架构、Agent/RAG、流程、方案对比、概念或路线图。先核对图像理解能力，适用的已有图直接复用，报告新绘优先目标 Markdown 阅读器支持的内联图，必要时生成图片。按所属报告和采用状态保存成图及临时文件。不用于绘图技能调研、普通数据分析或交互式网页开发。
 ---
 
 # 技术绘图入口
 
-先判断图的解释价值和交付形式。来源明确且适用的已有图按 [已有图复用](../research-common/references/writing-policy.md#已有图复用) 核对并标注。需要新绘且满足下述能力条件时，报告优先采用目标 Markdown 阅读器支持的内联图。图片的必要性按 [报告配图选型](../research-common/references/writing-policy.md#图表与代码) 判断。独立静态绘图默认 SVG＋PNG，用户指定技能、源文件或其他格式时以用户要求为准。
+先判断图的解释价值和使用位置。来源明确且适用的已有图按 [已有图复用](../research-common/references/writing-policy.md#已有图复用) 核对并标注。需要新绘且满足下述能力条件时，报告优先采用目标 Markdown 阅读器支持的内联图。图片的必要性按 [报告配图选型](../research-common/references/writing-policy.md#图表与代码) 判断。静态图只生成实际需要的格式，用户指定技能、源文件或其他格式时以用户要求为准。
 
 用于受管报告配图时，调用方负责必要性、事实依据和报告验收。本入口负责形式与后端选择、生成及绘图检查，按 [交付规则](../research-common/references/delivery-policy.md#自绘图的保存) 返回图件。当前调研任务和正式报告由调用方维护。
 
@@ -23,7 +23,7 @@ description: 技术绘图统一入口。处理架构、Agent/RAG、流程、方�
 2. **已有图**：有助于理解且来源、版本、清晰度适用时直接复用，插入正文并注明来源，不要求先重绘、转为代码图或统一风格。确需修改时沿用原后端、源文件与风格；只有用户要求切换，或原后端不能满足新需求时才换，并说明原因。
 3. **报告内联图**。按图的用途与目标环境的渲染支持选定格式。完成语法、渲染及可读性检查后写入 Markdown。确需图片时进入下一项。
 4. **静态图表达目的**：解释系统运行、连接关系和事件过程用 Fireworks；比较方案、解释概念和组织规划信息用 diagram-design。目的优先于题材关键词，例如“比较三种微服务架构”用 diagram-design。
-5. **静态图型默认**：目的仍不明确时，按下表选择；独立静态“画流程图”默认 Fireworks，不为常规选型停下来询问。
+5. **静态图型默认**：目的仍不明确时，按下表选择；静态“画流程图”默认 Fireworks，不为常规选型停下来询问。
 
 | 图的主要内容 | 使用技能 |
 | --- | --- |
@@ -52,18 +52,18 @@ description: 技术绘图统一入口。处理架构、Agent/RAG、流程、方�
 
 ### Fireworks 分支
 
-按 [Fireworks 指令](../fireworks-tech-graph/SKILL.md)选择匹配的图型与样式，生成 SVG，完成适用检查；需要 PNG 时再导出。独立静态绘图沿用 SVG＋PNG 默认，报告则只保留实际需要的格式。默认不调用其交互 HTML 或动画输出。
+按 [Fireworks 指令](../fireworks-tech-graph/SKILL.md)选择匹配的图型与样式，生成 SVG，完成适用检查；需要 PNG 时再导出。报告只保留实际引用的格式，其他生成源留在任务临时目录。默认不调用其交互 HTML 或动画输出。
 
 ### diagram-design 分支
 
-按 [diagram-design 指令](../diagram-design/SKILL.md)完成设计与检查。它可以在内部生成静态 HTML，随后按 [静态导出流程](../diagram-design/references/export.md)输出任务所需的 SVG／PNG；独立静态绘图默认两者都有，不把内部 HTML 当作报告可嵌入图片交付。
+按 [diagram-design 指令](../diagram-design/SKILL.md)完成设计与检查。它可以在内部生成静态 HTML，随后按 [静态导出流程](../diagram-design/references/export.md)输出任务所需的 SVG／PNG；不默认凑齐两种格式，内部 HTML 作为生成源保存在任务临时目录。
 
 默认采用该技能的系统字体选项；用户指定品牌字体时，按其要求与实际离线条件处理，不以默认值覆盖明确偏好。图中必须保留的标题、图例与说明放在 SVG 内，避免只写在 HTML 外层而在导出时丢失。默认不添加交互控件或动画。
 
 ## 文件保存
 
 - 内联代码图直接保存在 Markdown 中，不应用下列静态图文件命名和源文件要求；检查预览仍放在当前任务临时目录。
-- 用户指定目录、文件名及项目已有产物规则优先。没有约定时，放在当前工作目录的 `diagrams/<主题>/` 下。
+- 按 [自绘图的保存](../research-common/references/delivery-policy.md#自绘图的保存) 确定位置：报告实际引用的成图放在对应 `assets/`，临时图、生成源和检查记录按所属报告是否明确，分别放在报告或项目根的 `.tmp/<run-id>/scratch/diagrams/`。不设置独立绘图交付目录。
 - 同图文件使用同一主文件名，并用后端名标识来源，例如 `rag-architecture.fireworks.svg`、`.png`、`.json`，或 `rag-comparison.diagram-design.svg`、`.png`、`.html`。用户已指定其他名称时保留，在 SVG 注释中记录所用后端和源文件相对路径即可。
 - 保留实际生成源：Fireworks 的 JSON（直接绘制 SVG 时以 SVG 为源），或 diagram-design 的内部 HTML。项目要求工作资料另存时遵循该规则；源文件和检查记录不作为默认交付物，也不自动删除。
 - 修改图时更新对应源与 SVG、PNG；新图重名时加可读后缀，避免覆盖其他图。不新增清单或配置文件。

@@ -117,7 +117,7 @@
 
 **需要提供** · 图要回答的问题、可核对的资料、使用位置和格式要求。
 
-**交付结果** · 有助理解的已有图及来源、Markdown 代码图或所需的静态图。报告中简单的新图优先使用 Markdown 代码图。独立静态图默认交付 SVG 和 PNG。新绘须满足图像能力条件。[图像能力条件](../.agents/skills/draw-diagram/SKILL.md#图像能力条件) · [draw-diagram 技能文档](../.agents/skills/draw-diagram/SKILL.md)
+**交付结果** · 有助理解的已有图及来源、Markdown 代码图或所需的静态图。报告中简单的新图优先使用 Markdown 代码图。成图被报告引用后放入该报告的 `assets/`；临时绘图资料按所属报告是否明确，放在报告或项目根的 `.tmp/<run-id>/`，不设置独立绘图交付目录。新绘须满足图像能力条件。[保存规则](../.agents/skills/research-common/references/delivery-policy.md#自绘图的保存) · [图像能力条件](../.agents/skills/draw-diagram/SKILL.md#图像能力条件) · [draw-diagram 技能文档](../.agents/skills/draw-diagram/SKILL.md)
 
 ```text
 使用 draw-diagram，依据 Claude Tag 报告中已核实的持续集成案例，说明告警、Claude 初步排查和人工复核之间的关系。
