@@ -8,7 +8,8 @@ target: muse-gadget-sdk
 related_themes: []
 perspectives:
 - open-source
-categories: []
+categories:
+- 专用硬件与终端
 items:
 - completion: partial
   id: muse-gadget-sdk
