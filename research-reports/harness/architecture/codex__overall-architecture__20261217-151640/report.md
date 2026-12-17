@@ -8,7 +8,10 @@ target: overall-architecture
 related_themes: []
 perspectives:
 - product
-categories: []
+categories:
+- 系统分层与接入
+- 事件与轮次调度
+- 工具与执行环境
 items:
 - id: codex
   name: Codex
@@ -45,7 +48,7 @@ update:
   files_sha256: 1e5c4e9940f1c3fecd15efe464036bccdf6ab4a1db8dcf755be60a34e6432a96
 run_id: 20261217t070805z-5afb4c30
 workflow: light
-research_digest: 5e9737d09c36d5cffb889c8d2945c8236c94eee52f956b348f37cfc019534ddf
+research_digest: 7cb75628cf38d4ef48c482202f34e2f2bbe90d3aea67a7c5e0fe9873b5995be0
 delivery:
   report: report.md
   extra_files:
