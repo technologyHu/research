@@ -194,7 +194,19 @@ def capture(work_dir, report, sections, added=None, allow_files=None, baseline_d
         return match[1] if match else None
 
     summary = report_summary(report)
-    item_versions = "、".join(f"{item['name']}（{item['version'] or '版本待确认'}）" for item in summary.get("items", []))
+    version_items = summary.get("items", [])
+    published_run = summary.get("run_id")
+    if not baseline_version and not any("version" in item for item in version_items) and isinstance(published_run, str) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", published_run):
+        source = report.parent / ".tmp" / published_run / "outline.json"
+        if source.is_file():
+            from research_context import report_context
+            try:
+                previous = report_context(source)
+                if previous.get("report_id") == summary.get("report_id") and previous.get("research_digest") == summary.get("research_digest"):
+                    version_items = previous["items"]
+            except (OSError, ValueError, KeyError, TypeError):
+                pass
+    item_versions = "、".join(f"{item['name']}（{item.get('version') or '版本待确认'}）" for item in version_items if "version" in item)
     version = baseline_version or item_versions or labelled("本次采用版本") or labelled("采用版本") or labelled("调研版本") or "原报告未标注"
     previous_update = summary.get("update", {})
     inherited = previous_update.get("baseline_version") or labelled("未复核部分原版本")
@@ -202,7 +214,7 @@ def capture(work_dir, report, sections, added=None, allow_files=None, baseline_d
         version += "；更早未复核记录：" + inherited
     reviewed = (baseline_date or labelled("调研日期") or labelled("资料日期")
                 or previous_update.get("baseline_date") or labelled("未复核部分原日期")
-                or (summary.get("updated_at", "")[:10] if summary.get("schema_version") in (2, 3) else None)
+                or summary.get("updated_at", "")[:10]
                 or "原报告未单独标注；原文日期说明保留")
     gaps = labelled("本次核心缺口") or labelled("核心缺口") or "原报告未单独标注"
     if summary:

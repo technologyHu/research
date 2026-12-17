@@ -52,7 +52,7 @@
 | 分析洞察 | `analysis-reports/<主题路径>/<专题>__YYYYMMDD-HHmmss/` | `analysis-reports/<主题路径>/plan.md` |
 
 - 一个主主题决定目录，可关联多个已登记主题。按研究目标选择 `paper`、`open-source`、`product`、`benchmark` 中一个或多个调研视角。综述论文专题以 `survey-` 开头。工作分类由主题计划定义，允许多选。
-- 新计划和报告在 Markdown 开头使用 [YAML Front Matter](.agents/skills/research-common/references/markdown-metadata.md)。计划填预期视角，报告只填实际覆盖的视角。旧类型目录、同名 JSON 与内嵌摘要兼容读取，不在新报告旁再建元数据文件。
+- 新计划和报告在 Markdown 开头使用 [YAML Front Matter](.agents/skills/research-common/references/markdown-metadata.md)。计划文档头记录主题、标题、状态、创建／更新日期及创建者／上一次更新者（GitHub 账户、邮箱），不使用 schema_version、revision 或 archived_at，计划不归档。报告也不使用 schema_version、revision 或 researcher，创建者与上一次更新者使用相同的 GitHub 账户／邮箱结构。计划填预期视角，报告只填实际覆盖的视角。旧类型目录、同名 JSON 与内嵌摘要兼容读取，不在新报告旁再建元数据文件。
 - 两类成果共用同一棵主题树。父子主题各占一级目录，路径由注册表的 slug 推导。目录中只按主题分类，研究对象使用稳定的对象 ID。单对象报告名为 `<对象 ID>[__<专题>]__<时间>`，分析报告名为 `<专题>__<时间>`。拆分已有叶子主题时，按研究范围迁移计划、任务、报告与引用，保留身份和历史。迁移和清理须在授权范围内。
 - `target` 表示本篇报告的研究专题，可以独立于对象 ID。新专题的命名片段数量不限，片段之间用 `__` 分隔，片段内用 `-` 连接单词。主题 ID、各级 slug 和对象 ID 沿用原有规则。正式中文对象名称等例外按交付规范处理。
 - 报告目录的时间后缀使用创建或最近修订的北京时间。修订时保留报告 ID 和最初创建时间，用 `stamp-report` 更新目录及引用。旧报告、旧计划和旧名称原地维护。需要迁移时，按用户明确的范围执行并同步链接。

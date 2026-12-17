@@ -1,13 +1,16 @@
 ---
-schema_version: 3
 kind: research-plan
 theme: "<theme-id>"
 title: "<主题名称>调研计划"
 status: draft
-revision: 1
 created_at: "YYYY-MM-DD"
 updated_at: "YYYY-MM-DD"
-archived_at: null
+created_by:
+  github: null
+  email: null
+updated_by:
+  github: null
+  email: null
 ---
 
 # <主题名称>调研计划

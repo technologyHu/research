@@ -209,8 +209,8 @@ def _stamp_report(work_dir, at=None):
         if raw.get("report_id") == outline["report_id"]:
             raw = project_strings(raw, old_relative, new_relative)
             raw.update(updated_at=moment, theme_slug=theme_slug, theme_name=entry["label"], theme_path=entry["path"])
-            if raw.get("report_format") in (2, 3) and file == path / "outline.json" and moment != outline["updated_at"]:
-                raw["report_revision"] = outline.get("report_revision", 1) + 1
+            if file == path / "outline.json":
+                raw.pop("report_revision", None)
             originals.setdefault(file, file.read_bytes())
             updates[file] = (json.dumps(raw, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     if any(file.read_bytes() != content for file, content in originals.items()):

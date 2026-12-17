@@ -26,7 +26,7 @@ from urllib.parse import unquote, urlsplit, quote
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".agents/skills/research-common/scripts"))
 import report_frontmatter as front
 from research_plan import TASK_SECTIONS, parse_markdown, work_ids, plan_categories, check_categories
-from research_catalog import require_research_leaf, tree_directory, date_separator, LOCAL_REVIEW_LABELS, analysis_subject, has_generated_report_opening, read_registry, normalize_theme, report_metadata_path, split_name, theme_lookup
+from research_catalog import require_research_leaf, tree_directory, report_directory, date_separator, LOCAL_REVIEW_LABELS, analysis_subject, has_generated_report_opening, read_registry, normalize_theme, report_metadata_path, split_name, theme_lookup
 
 TYPES = {"paper": "论文", "open-source": "开源项目", "product": "产品",
          "benchmark": "评测", "analysis": "分析洞察"}
@@ -231,14 +231,20 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
         meta = parsed["meta"]
         if front.is_report(meta):
             kind = "analysis" if meta["kind"] == "analysis" else meta["perspectives"][0]
-            if meta.get("schema_version") == 3:
+            if meta.get("schema_version") == 3 or front.is_current(meta):
                 entry = registered(meta["theme"])
                 if not entry or any(t not in registry for t in meta.get("related_themes", [])):
                     raise ValueError(f"Unknown report theme: {rel}")
                 if path.name == meta.get("delivery", {}).get("report", "report.md"):
                     expected = tree_directory(root, kind, entry, meta["target"], meta["updated_at"], meta["items"],
                                               date_separator(path.parent.name))
-                    if expected != path.parent:
+                    legacy = None
+                    if front.is_current(meta) and expected != path.parent:
+                        legacy_analysis = analysis_subject(split_name(path.parent.name)[0], entry)[1] if kind == "analysis" else False
+                        legacy = report_directory(root, kind, entry["directory"] if kind == "analysis" else parts[1],
+                                                  meta["target"], meta["updated_at"], separator=date_separator(path.parent.name),
+                                                  legacy_analysis=legacy_analysis, typed=len(parts) == 5)
+                    if expected != path.parent and legacy != path.parent:
                         raise ValueError(f"Report path disagrees with theme, object or revision: {rel}")
             report_candidates[path] = (kind, theme_key(parts[0], meta["theme"]))
         elif path.name == "report.md" and path not in report_candidates:
@@ -292,7 +298,7 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
                 continue
             rel = path.relative_to(root).as_posix()
             source_text[rel] = text
-            if parsed["meta"].get("schema_version") == 3:
+            if parsed["meta"].get("schema_version") == 3 or front.is_current(parsed["meta"]):
                 tree_report_paths.add(rel)
             if len(summaries) > 1:
                 raise ValueError(f"Duplicate research-summary in {rel}")
@@ -347,9 +353,13 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
                           createdAt=text_value(metadata.get("created_at")),
                           reportKey=report_key or "", themeId=short_theme,
                           themePath=theme_data["path"] if theme_data else [short_theme])
-            researcher = metadata.get("researcher")
-            if isinstance(researcher, str) and researcher.strip() not in {"", "未记录"}:
-                report["researcher"] = " ".join(researcher.split())
+            for field, name in (("created_by", "createdBy"), ("updated_by", "updatedBy")):
+                if field in metadata:
+                    report[name] = metadata[field]
+            if "created_by" not in metadata:
+                researcher = metadata.get("researcher")
+                if isinstance(researcher, str) and researcher.strip() not in {"", "未记录"}:
+                    report["researcher"] = " ".join(researcher.split())
             reports[rel] = (report, parsed)
 
             directory = path.parent.relative_to(root).as_posix()
@@ -389,7 +399,13 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
         theme = text_value(meta.get("theme") or meta.get("theme_id") or default_theme)
         group = path.relative_to(root).parts[0]
         theme_data = registered(theme)
-        if meta.get("schema_version") == 3:
+        legacy_flat_plan = bool(theme_data and len(theme_data["path"]) > 1 and any(
+            path == root / group / name / "plan.md"
+            for name in (theme_data["directory"], "-".join(theme_data["path"]))))
+        current_plan = meta.get("schema_version") == 3 or (
+            "schema_version" not in meta and meta.get("kind") in {"research-plan", "analysis-plan"}
+            and not legacy_flat_plan)
+        if current_plan:
             plan_kind = "analysis-plan" if group == "analysis-reports" else "research-plan"
             if not theme_data or meta.get("kind") != plan_kind or path != root.joinpath(group, *theme_data["path"], "plan.md"):
                 raise ValueError(f"Plan path or kind disagrees with registered theme: {path}")
@@ -409,10 +425,11 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
         theme_node = node(id="theme:" + theme, kind="theme", type="theme", theme=theme,
                           label=label, displayLabel=display_label,
                           status=canonical_status(text_value(meta.get("status"))), path=rel,
-                          revision=meta.get("revision"), updatedAt=text_value(meta.get("updated_at")))
+                          createdBy=meta.get("created_by"), updatedBy=meta.get("updated_by"),
+                          createdAt=text_value(meta.get("created_at")), updatedAt=text_value(meta.get("updated_at")))
         plans[theme] = (theme_node, parsed)
         assignments = {}
-        if group == "research-reports" and meta.get("schema_version") == 3:
+        if group == "research-reports" and current_plan:
             vocabulary, assignments = plan_categories(parsed, rel)
             category_definitions[theme] = vocabulary
         for table in parsed["tables"]:
@@ -459,7 +476,7 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
             label = GROUP_LABELS[group] + " · " + (theme_data["label"] if theme_data else short_theme) if group in GROUP_LABELS else theme
             theme_node = node(id="theme:" + theme, kind="theme", type="theme", theme=theme,
                               label=label, displayLabel=theme_data["label"] if theme_data else short_theme or theme,
-                              status="unknown", path=rel, revision=None,
+                              status="unknown", path=rel,
                               updatedAt="", inferredFromDirectory=True)
             plans[theme] = (theme_node, {"tables": [], "links": []})
         theme_node = plans[theme][0]
@@ -515,8 +532,9 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
         report_metadata[report["id"]] = {k: report[k] for k in ("id", "label", "path", "url", "status", "statusLabel", "type", "updatedAt", "createdAt", "themeId", "themePath")}
         for field in ("perspectives", "categories", "relatedThemes", "objectIds", "sourceReports", "objectNames"):
             report_metadata[report["id"]][field] = report[field]
-        if "researcher" in report:
-            report_metadata[report["id"]]["researcher"] = report["researcher"]
+        for field in ("createdBy", "updatedBy", "researcher"):
+            if field in report:
+                report_metadata[report["id"]][field] = report[field]
     for key, (task, _) in tasks.items():
         work = {**task, "id": f"work:{task['theme']}:{task['taskId']}", "kind": "object",
                 "reportIds": [], "pendingReportIds": [], "sourceKind": "plan"}
@@ -658,6 +676,10 @@ def table_text(value):
     return escape(str(value), quote=False).replace("|", "&#124;").replace("\n", "<br>")
 
 
+def contributor(report):
+    return report.get("createdBy", {}).get("github") or report.get("researcher")
+
+
 def contributor_ranks(counts: Counter[str]):
     ordered = sorted(counts.items(), key=lambda entry: (-entry[1], entry[0]))
     previous_count = None
@@ -707,9 +729,9 @@ def update_readme(root: Path, graph: dict, site_url: str):
 
     contributor_counts = {"research": Counter(), "analysis": Counter()}
     for report in graph["reports"]:
-        if "researcher" in report:
+        if contributor(report):
             category = "analysis" if report["type"] == "analysis" else "research"
-            contributor_counts[category][report["researcher"]] += 1
+            contributor_counts[category][contributor(report)] += 1
 
     for category, label in (("research", GROUP_LABELS["research-reports"]),
                             ("analysis", GROUP_LABELS["analysis-reports"])):
@@ -720,7 +742,7 @@ def update_readme(root: Path, graph: dict, site_url: str):
             for report_id in topic["reportIds"]:
                 report = report_index[report_id]
                 link = markdown_link(report["label"], report["path"])
-                researcher = table_text(report.get("researcher", "—"))
+                researcher = table_text(contributor(report) or "—")
                 rows.append(f"| {title} | {link} | {researcher} |")
         if rows:
             lines += [f"| 主题 | {label} | 贡献者 |", "| --- | --- | --- |", *rows]

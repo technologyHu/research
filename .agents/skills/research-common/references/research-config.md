@@ -1,6 +1,6 @@
 # 调研配置与结构化结果约定
 
-执行配置和结构化结果继续使用版本 2。新报告与计划使用版本 3，任务配置通过 report_format 区分交付布局。
+执行配置和结构化结果继续使用版本 2，其中 schema_version 和 revision 仅描述执行记录。报告与计划不写版本号，字段按[元数据规范](markdown-metadata.md#文档头)填写；任务配置仍通过内部 report_format 区分交付布局（3 为主题树布局，2 为旧布局），不将其输出为报告 schema_version。执行记录的 items 可以保留类型、版本和完成度；生成报告时每项仅投影 id 与 name。
 
 ## 工作目录与定位
 
@@ -28,7 +28,8 @@ created_at: "2026-11-08T12:00:00+08:00"
 updated_at: "2026-11-08T12:00:00+08:00"
 classification: {type: paper, theme: agent-memory-architecture, target: example-paper}
 report_format: 3
-report_revision: 1
+created_by: {github: technologyHu, email: huenrui@zju.edu.cn}
+updated_by: {github: technologyHu, email: huenrui@zju.edu.cn}
 perspectives: [paper]
 categories: []
 related_themes: []
@@ -86,13 +87,12 @@ fields:
 ```yaml
 theme_plan:
   path: research-reports/agent/memory/architecture/plan.md
-  revision: 1
   task_ids: [T001]
   question_fields:
     Q001: [method, limitations]
 ```
 
-path 相对于项目根，指向当前真实计划。revision 为开始执行时实际读取的修订。task_ids 必须已在计划中定义。question_fields 只映射用户已确认且与本次相关的主题核心问题，full 映射到实际字段，light 用 `Q001: [brief]` 表示整份笔记。无此关联时可写 `question_fields: {}` 或省略。本轮问题仍写入任务范围与字段。记录由代理核对后填写，create 只负责建立执行任务。字段 ID 在 fields 中存在，计划 ID、对象 ID 与 run_id 分别使用。
+path 相对于项目根，指向当前真实计划。计划不维护 revision；旧执行记录中的该字段仅保留为历史信息，新关联不再填写。task_ids 必须已在计划中定义。question_fields 只映射用户已确认且与本次相关的主题核心问题，full 映射到实际字段，light 用 `Q001: [brief]` 表示整份笔记。无此关联时可写 `question_fields: {}` 或省略。本轮问题仍写入任务范围与字段。记录由代理核对后填写，create 只负责建立执行任务。字段 ID 在 fields 中存在，计划 ID、对象 ID 与 run_id 分别使用。
 
 结构化关联只提供定位信息；本次目标、版本、验收与依赖原文仍保存到 scope/。报告 verify 不读取主题 Markdown 或证明计划验收，代理在开始、恢复、成稿和正式回写前按 [范围对照](theme-planning.md#本次执行范围快照与回写前对照) 核实。计划修订或排序变化本身不使未受影响的证据过期。成果与缺口回填当前计划，临时目录清理后保留持久摘要。
 

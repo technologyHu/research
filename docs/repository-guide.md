@@ -141,7 +141,7 @@
 
 ### 核对报告与计划
 
-- **报告开头**写清调研状态、采用版本、调研人、调研或最近修订的北京时间，以及仍待确认的具体事项。署名用用户指定的名称，或当前 Git 远程平台上已确认的用户账号。没有可确认的署名时请用户提供。详见[调研人署名](../.agents/skills/research-common/references/task-management.md#调研人署名)。
+- **报告开头**写清调研状态、采用版本、调研人、调研或最近修订的北京时间，以及仍待确认的具体事项。文档头使用 created_by 和 updated_by，各记录用户指定或已确认的 GitHub 账户和邮箱；创建者保留不变，后续更新修改者。报告不写 schema_version、revision 或 researcher。未知身份信息留空，不猜测历史创建者。详见[调研人署名](../.agents/skills/research-common/references/task-management.md#调研人署名)。
 - **报告目录**保留带 [YAML 文档头](../.agents/skills/research-common/references/markdown-metadata.md) 的正文、实际引用的资料与图片，以及已登记的附加交付。历史修订和证据记录保存在元数据中，源码副本、实验输出和原始结果放在任务临时目录。正文和计划中的本地链接使用相对路径。详见[交付规范](../.agents/skills/research-common/references/delivery-policy.md)。
 - **计划回写**核对相关问题与任务行，填写实际成果链接、验收结果、调研人和北京时间，写清下一步要查什么。计划任务状态取决于该任务的目标与验收。以 Claude Tag 为例，计划任务 `T001` 已完成其验收目标，报告显示「局部复查完成」，服务端实现仍有待查事项。[Team Agent 计划](../research-reports/super-agent/team-agent/plan.md) · [Claude Tag 报告](../research-reports/super-agent/team-agent/claude-tag__20261109-154839/report.md)
 

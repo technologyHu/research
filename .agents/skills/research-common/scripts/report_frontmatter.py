@@ -1,4 +1,4 @@
-"""Report v2/v3: keep the editable document and its public metadata in one file."""
+"""Report metadata and legacy readers; keep the document and attribution together."""
 from datetime import datetime
 import re
 
@@ -35,6 +35,33 @@ def is_report(meta):
     return meta.get("kind") in ("research", "analysis") or "report_id" in meta
 
 
+def is_current(meta):
+    return is_report(meta) and "schema_version" not in meta
+
+
+def person(value, name):
+    if not isinstance(value, dict) or set(value) != {"github", "email"}:
+        raise ValueError(f"{name} must contain github and email")
+    for key, content in value.items():
+        if content is not None and (not isinstance(content, str) or not content.strip() or content != content.strip()):
+            raise ValueError(f"Invalid {name}.{key}")
+    if value["github"] is not None and not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?", value["github"]):
+        raise ValueError(f"Invalid {name}.github")
+    if value["email"] is not None and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", value["email"]):
+        raise ValueError(f"Invalid {name}.email")
+    return dict(value)
+
+
+def people(context):
+    login = context.get("researcher")
+    if not isinstance(login, str) or not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?", login):
+        login = None
+    fallback = {"github": login, "email": None}
+    created = person(context.get("created_by", context.get("updated_by", fallback)), "created_by")
+    updated = person(context.get("updated_by", created), "updated_by")
+    return {"created_by": created, "updated_by": updated}
+
+
 def check_list(values, name):
     if not isinstance(values, list) or any(
         not isinstance(v, str) or not v.strip() or v.strip() != v for v in values
@@ -60,8 +87,14 @@ def title_of(body):
 
 
 def validate(meta, body):
-    if meta.get("schema_version") not in (2, 3) or meta.get("kind") not in ("research", "analysis"):
+    current = is_current(meta)
+    if (not current and meta.get("schema_version") not in (2, 3)) or meta.get("kind") not in ("research", "analysis"):
         raise ValueError("Unknown report schema or kind")
+    if current:
+        if {"revision", "researcher"} & meta.keys():
+            raise ValueError("Current report metadata cannot contain revision or researcher")
+        for key in ("created_by", "updated_by"):
+            person(meta.get(key), key)
     check_labels(meta)
     if not re.fullmatch("report-[0-9a-f]{32}", str(meta.get("report_id", ""))):
         raise ValueError("Invalid report_id")
@@ -70,7 +103,7 @@ def validate(meta, body):
     for key in ("theme", "target"):
         if not isinstance(meta.get(key), str) or not meta[key].strip():
             raise ValueError("Missing " + key)
-    if type(meta.get("revision")) is not int or meta["revision"] < 1:
+    if not current and (type(meta.get("revision")) is not int or meta["revision"] < 1):
         raise ValueError("Invalid report revision")
     if meta.get("status") not in ("complete", "partial", "blocked"):
         raise ValueError("Invalid report status")
@@ -82,7 +115,9 @@ def validate(meta, body):
         not isinstance(item, dict) or not item.get("id") or not item.get("name") for item in items
     ):
         raise ValueError("Invalid report items")
-    if meta["schema_version"] == 3:
+    if current and any(set(item) != {"id", "name"} for item in items):
+        raise ValueError("Current report items must contain only id and name")
+    if current or meta["schema_version"] == 3:
         if any(not isinstance(i["id"], str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", i["id"])
                or not isinstance(i["name"], str) or not i["name"].strip() for i in items):
             raise ValueError("Invalid object ID or name")
@@ -94,16 +129,15 @@ def project(context, body):
     """Publish evidence identity, not the possibly very long list of external URLs."""
     cls = context["classification"]
     view = cls["type"]
-    data = dict(schema_version=context.get("report_format", 2), kind="analysis" if view == "analysis" else "research",
+    data = dict(kind="analysis" if view == "analysis" else "research",
                 report_id=context["report_id"], title=title_of(body),
                 theme=cls["theme"], target=cls["target"],
                 related_themes=context.get("related_themes", []),
                 perspectives=context.get("perspectives", [] if view == "analysis" else [view]),
                 categories=context.get("categories", []),
-                items=context["items"], status=context["completion"],
-                revision=context.get("report_revision", 1),
-                created_at=context["created_at"], updated_at=context["updated_at"])
-    for key in ("researcher", "source_reports", "core_gaps", "non_core_gaps", "article_gaps",
+                items=[{"id": item["id"], "name": item["name"]} for item in context["items"]], status=context["completion"],
+                created_at=context["created_at"], updated_at=context["updated_at"], **people(context))
+    for key in ("source_reports", "core_gaps", "non_core_gaps", "article_gaps",
                 "conflicts", "update", "run_id", "workflow", "derived_from", "research_digest"):
         if context.get(key):
             data[key] = context[key]
@@ -130,7 +164,7 @@ def render(context, text):
     meta, body = split(text)
     if meta and not is_report(meta):
         raise ValueError("Unmanaged front matter: merge it explicitly before syncing")
-    if meta and meta.get("schema_version") != context.get("report_format", 2):
+    if meta and not is_current(meta) and meta.get("schema_version") not in (2, 3):
         raise ValueError("Cannot overwrite an unknown metadata version")
     if meta.get("report_id", context["report_id"]) != context["report_id"]:
         raise ValueError("Report identity changed")
@@ -138,9 +172,14 @@ def render(context, text):
     body = prefix + rest
     if not meta and rest:
         body = prefix.rstrip("\r\n") + ("\r\n" if "\r\n" in text else "\n") * 2 + rest
+    context = {**{key: meta[key] for key in ("created_by", "updated_by") if key in meta}, **context}
+    if "created_by" in meta:
+        if context.get("created_by") != meta["created_by"]:
+            raise ValueError("Report creator changed")
+        context["created_by"] = meta["created_by"]
     data = project(context, body)
     managed = {"delivery", "source_urls", "core_gaps", "non_core_gaps", "article_gaps",
-               "conflicts", "update", "derived_from", "source_reports", "researcher"}
+               "conflicts", "update", "derived_from", "source_reports", "researcher", "schema_version", "revision"}
     unexpected = set(meta) - set(data) - managed
     if unexpected:
         raise ValueError(f"Cannot discard unknown metadata keys: {unexpected}")

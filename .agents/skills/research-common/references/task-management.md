@@ -143,9 +143,9 @@ python <skills_root>/research-common/scripts/research_task.py verify --work-dir 
 
 ## 调研人署名
 
-用 `--researcher` 记录用户指定的署名。没有指定时，可沿用已确认的用户署名，或按当前分支关联的 Git 远程平台确认账户名。当前分支没有跟踪远程时，可用明确的 `origin` 或唯一的远程。多个远程且无法判断时请用户指定。远程是 GitHub 就使用该主机上已验证的 GitHub 登录名，远程是 GitCode 就使用已验证的 GitCode 登录名。例如，GitHub 可以用 `gh api --hostname github.com user --jq .login` 查询当前登录账户。仓库路径中的所有者和 `git user.name` 不能证明平台账号归属。Codex、Claude Code 等应用名不得用作署名。
+使用 `--github` 和 `--email` 记录本次修改者，例如 `--github technologyHu --email huenrui@zju.edu.cn`。新报告的 created_by 与 updated_by 相同；续查沿用已保存的 created_by，只更新 updated_by。邮箱未显式提供时读取当前 Git user.email。任务内部保存两份身份映射，sync-report-note 写入报告文档头；report-note 显示本次更新者。派生任务也可使用 `derive --github <账户> --email <邮箱>` 指定本次修改者。旧 --researcher 参数只作兼容输入，不再生成同名报告字段。
 
-没有可确认的同平台账户名或既有署名时，引导用户填写希望显示的名字。等待回复期间可继续调研，暂未记录时显示「未记录」。报告和计划使用同一署名。
+GitHub 账户使用用户明确指定或此前已确认的登录名；需要查询时可用 `gh api --hostname github.com user --jq .login`。仓库路径中的所有者和 git user.name 不能证明 GitHub 账号归属。Codex、Claude Code 等应用名不得用作账户名。未知的 github 或 email 子字段用 null，不以本次修改者倒填未知的历史创建者。用户已明确指定的账户和邮箱可直接沿用，无需重复确认。计划与报告采用相同的身份结构，历史执行记录和历史署名仍可兼容读取。
 
 ## 用户明确要求的附加交付
 

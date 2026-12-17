@@ -14,6 +14,7 @@ from research_update import update_summary
 from research_paths import checked_paths, encode_outline, check_repo_source
 import research_articles as articles
 import research_dependencies as dependencies
+import report_frontmatter as front
 
 LABELS = {"complete": "完整", "partial": "部分完成", "blocked": "阻塞"}
 OPENING_VERSION = 3
@@ -247,6 +248,13 @@ def report_context_with_inputs(outline_path, fields_path=None):
         if not isinstance(researcher, str) or not researcher.strip():
             raise ValueError("researcher must be a nonempty name")
         context["researcher"] = researcher.strip()
+    previous = {}
+    report = Path(outline["output_dir"]) / delivery["report"]
+    if report.is_file():
+        previous, _ = front.split(report.read_text(encoding="utf-8-sig"))
+    attribution = {key: outline.get(key, previous.get(key)) for key in ("created_by", "updated_by")
+                   if key in outline or key in previous}
+    context.update(front.people({**context, **attribution}))
     if update is not None:
         context["update"] = update
     if other_gaps:
@@ -268,7 +276,7 @@ def report_context_with_inputs(outline_path, fields_path=None):
         context["derived_from"] = {"run_id": origin["run_id"], "sources": inherited}
     if outline.get("report_format") in (2, 3):
         context["report_format"] = outline["report_format"]
-        for key in ("perspectives", "categories", "related_themes", "report_revision"):
+        for key in ("perspectives", "categories", "related_themes"):
             context[key] = outline[key]
         if outline["object_type"] == "analysis":
             from research_catalog import report_summary
@@ -349,7 +357,8 @@ def compact_note_v1(context):
 def visible_note(context, version=OPENING_VERSION):
     labels = LOCAL_REVIEW_LABELS if version >= 3 and "update" in context else LABELS
     lines = [f"> 调研状态：{labels[context['completion']]}", version_note(context)]
-    lines.append(f"> 调研人：{safe_text(context.get('researcher', '未记录'))}")
+    actor = context.get("updated_by", {}).get("github") or context.get("researcher") or "未记录"
+    lines.append(f"> 调研人：{safe_text(actor)}")
     created = context.get("created_at")
     updated = context.get("updated_at") or created
     if updated:

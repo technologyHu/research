@@ -56,8 +56,10 @@ kind: analysis
 
 两者的状态词表分别沿用计划、报告规范。
 
-- 报告由 `report-note` 预览、`sync-report-note` 写入。标题取正文一级标题。修订用 `stamp-report`，保留 `report_id` 和 `created_at`，同步修订号、北京时间与引用。格式迁移不重设调研时间。
-- `schema_version: 3`、`kind`、`title`、`theme`、`status`、`revision`、`created_at`、`updated_at` 为共用字段。报告还记录 `report_id`、`target`、`related_themes`、`items`、`categories`、实际 `perspectives` 及有依据的 `researcher`。工作分类和关联主题均可为空。
+- 报告由 `report-note` 预览、`sync-report-note` 写入。标题取正文一级标题。修订用 `stamp-report`，保留 `report_id` 和 `created_at`，同步北京时间与引用，保留 created_by 并更新 updated_by。格式迁移不重设调研时间。
+- 计划文档头记录 `kind`、`title`、`theme`、`status`、`created_at`、`updated_at`、`created_by` 和 `updated_by`；不使用 `schema_version`、`revision` 或 `archived_at`，不设置归档状态。`created_by` 与 `updated_by` 各含 `github`（GitHub 登录名，不含 `@`）和 `email`（邮箱）。创建时两者相同，后续保留创建者，仅更新上一次更新者及更新日期。GitHub 账户沿用用户明确指定或已确认的账户，必要时按[调研人署名](task-management.md#调研人署名)核对；邮箱使用用户指定或当前 Git 配置中的地址。历史创建者依已有记录或 Git 作者信息核实，未知子字段用 `null`，不将本次更新者倒填为历史创建者。
+- 报告文档头记录 `kind`、`title`、`theme`、`status`、`created_at`、`updated_at`、`created_by`、`updated_by`，另记录 `report_id`、`target`、`related_themes`、`items`、`categories` 和实际 `perspectives`。不使用 `schema_version`、`revision` 或 `researcher`。创建者与上一次更新者均按上述 `github`／`email` 结构填写；创建时相同，后续保留创建者，只更新本次修改者。未知身份子字段记 `null`，不猜测邮箱。工作分类和关联主题均可为空。报告时间使用带时区的 ISO 8601 格式，按北京时间记录；状态为 `complete`、`partial` 或 `blocked`。
+- 报告的 `items` 仅记录对象身份，每项只保留 `id` 和 `name`，列表不能为空，ID 在同篇报告中唯一。同一对象跨报告沿用稳定 ID；同一对象采用多个视角仍只登记一项。`type`、`version` 和 `completion` 保留在任务配置、证据结果或本次执行上下文中，不写入报告 `items`；正文继续交代影响结论的采用版本与对象级缺口。
 - 分析报告的 `perspectives` 为空。采用仓库报告时，工具从已核实的本地来源提取可用的稳定 ID 到 `source_reports`，同时保留本地引用路径，正文用相对链接。普通外部网址在正文引用。
 - 保留必要的任务标识、局部修订范围、未决问题、冲突、来源沿用记录和额外交付说明。文档头的 `research_digest` 用于检测证据变化，完整执行记录与校验回执放在任务目录。正文说明对结论有实质影响的版本或缺口。
-- 旧类型目录、同名 JSON 及旧内嵌摘要可继续读取。已有报告用原路径恢复，避免把两套元数据同时写入同一交付。迁移须保留原 ID、正文、附件、来源、时间和可恢复的任务记录，核对引用及校验结果。
+- 旧版带 schema_version／revision／researcher 的文档头、旧类型目录、同名 JSON 及旧内嵌摘要可继续读取；同步生成的报告一律写入新文档头，不重新引入旧字段。已有报告用原路径恢复，避免把两套元数据同时写入同一交付。迁移须保留原 ID、正文、附件、来源、时间和可恢复的任务记录，核对引用及校验结果。

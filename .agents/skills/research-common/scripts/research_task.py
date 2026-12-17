@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import uuid
@@ -197,7 +198,7 @@ def claimed_metadata(output, workspace, outline, implicit):
         if (classification != expected or saved.get("theme_id") != expected["theme"]
                 or delivery_config(saved)["report"] != outline["delivery"]["report"]):
             raise ValueError("Report directory collision: existing delivery has a different type, theme, target or report filename; choose a distinct target or restore the correct report with --output")
-        if implicit and sorted((item["id"], item["type"]) for item in saved.get("items", [])) != sorted(
+        if implicit and sorted((item["id"], item.get("type", classification["type"])) for item in saved.get("items", [])) != sorted(
                 (item["id"], item["type"]) for item in outline["items"]):
             raise ValueError("Report directory collision: existing delivery has different objects; use a distinct target or explicitly update the existing report with --output")
         current = {key: saved.get(key) for key in ("report_id", "created_at", "updated_at")}
@@ -214,10 +215,14 @@ def claimed_metadata(output, workspace, outline, implicit):
         # Supplementary report summaries can retain an older revision timestamp.
         if metadata is None or updated > datetime.fromisoformat(metadata["updated_at"]):
             metadata = current
+    if metadata is not None:
+        creator = next((saved["created_by"] for saved in claims if "created_by" in saved), None)
+        if creator is not None:
+            metadata["created_by"] = front.person(creator, "created_by")
     return metadata
 
 
-def create_task(workspace, topic, kind, depth="standard", workflow="auto", items=None, fields=None, output=None, goal=None, extras=None, report="report.md", theme=None, references=None, target=None, native_target_name=None, *, researcher=None, perspectives=None, categories=None, related_themes=None, plan_task=None):
+def create_task(workspace, topic, kind, depth="standard", workflow="auto", items=None, fields=None, output=None, goal=None, extras=None, report="report.md", theme=None, references=None, target=None, native_target_name=None, *, github=None, email=None, researcher=None, perspectives=None, categories=None, related_themes=None, plan_task=None):
     workspace = Path(workspace).resolve()
     if not workspace.is_dir() or not topic.strip() or kind not in validate_results.TYPES or depth not in {"brief", "standard", "detailed"}:
         raise ValueError("An existing workspace, topic, type and valid depth are required")
@@ -281,7 +286,7 @@ def create_task(workspace, topic, kind, depth="standard", workflow="auto", items
     if dated_existing and previous.get("theme_id") != theme_id:
         raise ValueError("Existing report must retain its registered theme identity")
     canonical_tree = not output or tuple(entry.get("path", ())) == parts[1:-1]
-    tree = previous.get("schema_version") == 3 if existing_report else canonical_tree
+    tree = (previous.get("schema_version") == 3 or front.is_current(previous) and canonical_tree) if existing_report else canonical_tree
     if tree and existing_report and not items:
         parsed = [parse_item(i["id"] + "=" + i["name"], category) for i in previous["items"]]
     if tree and existing_report and {i["id"] for i in parsed} != {i["id"] for i in previous["items"]}:
@@ -359,7 +364,7 @@ def create_task(workspace, topic, kind, depth="standard", workflow="auto", items
                        theme_path=entry["path"], theme_name=entry["label"])
     if plan_task and (not tree or category == "analysis"):
         raise ValueError("--plan-task requires a research task in the theme tree")
-    if directory_layout == "dated-flat" and (not existing_report or front.is_report(previous) and previous.get("schema_version") in (2, 3)):
+    if directory_layout == "dated-flat" and (not existing_report or front.is_report(previous)):
         views = perspectives if perspectives is not None else previous.get("perspectives", [] if category == "analysis" else [category])
         if views and views[0] != category:
             raise ValueError("The first perspective must match the primary task type")
@@ -369,7 +374,7 @@ def create_task(workspace, topic, kind, depth="standard", workflow="auto", items
             categories = task_categories(workspace, entry, parsed, previous, categories, plan_task)
             if plan_task:
                 outline["plan_task"] = plan_task
-        outline.update(report_format=3 if tree else 2, report_revision=previous.get("revision", 1),
+        outline.update(report_format=3 if tree else 2,
                        perspectives=views, related_themes=related,
                        categories=previous.get("categories", []) if categories is None else categories)
         front.check_labels({**outline, "theme": theme_id, "kind": "analysis" if category == "analysis" else "research"})
@@ -377,6 +382,21 @@ def create_task(workspace, topic, kind, depth="standard", workflow="auto", items
         raise ValueError("Migrate this legacy report before assigning perspectives or categories")
     if researcher is not None:
         outline["researcher"] = researcher_name(researcher)
+    previous_people = front.people(previous)
+    actor = dict(previous_people["updated_by"])
+    if github is not None:
+        actor["github"] = researcher_name(github)
+    elif researcher is not None:
+        actor["github"] = front.people({"researcher": researcher})["updated_by"]["github"]
+    if email is not None:
+        actor["email"] = email.strip()
+    else:
+        configured = subprocess.run(["git", "-C", str(workspace), "config", "--get", "user.email"],
+                                    capture_output=True, text=True)
+        if configured.returncode == 0 and configured.stdout.strip():
+            actor["email"] = configured.stdout.strip()
+    actor = front.person(actor, "updated_by")
+    outline.update(created_by=previous_people["created_by"] if existing_report else dict(actor), updated_by=actor)
     if native_target_name:
         outline["directory_naming"] = {"native_target_name": native_target_name, "exception": "official Chinese name"}
     delivery_config(outline)
@@ -413,7 +433,7 @@ def describe_task(work_dir):
     result["verification_receipt_present"] = (path / "verified.json").is_file()
     if "classification" in outline:
         result["classification"] = outline["classification"]
-    for key in ("report_id", "created_at", "updated_at", "theme_id", "theme_slug", "researcher", "perspectives", "categories", "related_themes"):
+    for key in ("report_id", "created_at", "updated_at", "theme_id", "theme_slug", "created_by", "updated_by", "researcher", "perspectives", "categories", "related_themes"):
         if key in outline:
             result[key] = outline[key]
     if outline.get("reference_articles"):
@@ -474,7 +494,7 @@ def add_articles(work_dir, urls, required=True):
     return describe_task(path)
 
 
-def derive_task(work_dir):
+def derive_task(work_dir, *, github=None, email=None):
     """Continue a checked full task in a new run without implying fresh source access."""
     path, _, outline = open_task(work_dir)
     if outline["workflow"] != "full":
@@ -524,10 +544,13 @@ def derive_task(work_dir):
     job = create_task(outline["workspace"], outline["topic"], outline["object_type"], outline["depth"], "full",
                       [f"{item['id']}:{item.get('type', outline['object_type'])}={item['name']}" for item in outline["items"]],
                       [f"{field['id']}={field['description']}" for field in fields["fields"]],
-                      outline["output_dir"], outline.get("goal"), delivery_config(outline)["extra_files"], delivery_config(outline)["report"])
+                      outline["output_dir"], outline.get("goal"), delivery_config(outline)["extra_files"], delivery_config(outline)["report"],
+                      github=github, email=email)
     child = Path(job["work_dir"])
     inherited = {key: value for key, value in outline.items() if key not in {"update", "derived_from"}}
     inherited.update(path_mode=MODE, task_layout=LOCAL_LAYOUT, run_id=job["run_id"], work_dir=str(child), revision=1)
+    inherited.update(created_by=job["created_by"], updated_by=job["updated_by"])
+    inherited.pop("report_revision", None)
     inherited["derived_from"] = {"run_id": outline["run_id"], "work_dir": str(path), "outline_sha256": source_hashes[path / "outline.json"],
                                  "fields_sha256": source_hashes[fields_path], "result_sha256": originals,
                                  "canonicalized_fingerprints": migrated, "sources": list(sources.values())}
@@ -782,7 +805,9 @@ def main():
     create.add_argument("--item", action="append", dest="items")
     create.add_argument("--field", action="append", dest="fields")
     create.add_argument("--goal")
-    create.add_argument("--researcher", help="User's verified GitHub/GitCode username or preferred signature")
+    create.add_argument("--github", help="User's confirmed GitHub login, without @")
+    create.add_argument("--email", help="User's email; defaults to the current Git user.email")
+    create.add_argument("--researcher", help="Legacy signature argument; use --github and --email for report attribution")
     create.add_argument("--theme", help="Classification theme such as agent-memory; defaults to general")
     create.add_argument("--target", help="Report subject/scope, independent of item ID: join any number of slug segments with __ (64 characters total); legacy - and -- names remain supported; single-object research defaults to the explicit item ID; comparisons add compare- when needed")
     create.add_argument("--native-target-name", help="Official Chinese product/project name, retained as an explicit directory naming exception")
@@ -798,6 +823,9 @@ def main():
         cmd.add_argument("--work-dir", required=True, type=Path)
         if name == "promote":
             cmd.add_argument("--field", action="append", dest="fields")
+        if name == "derive":
+            cmd.add_argument("--github", help="GitHub login of this update's author")
+            cmd.add_argument("--email", help="Email of this update's author")
         if name == "cleanup-plan":
             cmd.add_argument("--superseded-by", type=Path, help="Verified newer task for the same report; checks historical evidence and current delivery without rewriting either")
         if name == "begin-update":
@@ -874,7 +902,7 @@ def main():
             kind = args.kind or (args.perspectives or [None])[0]
             if not kind:
                 parser.error("create requires --perspective or --type")
-            result = create_task(args.workspace, args.topic, kind, args.depth, args.workflow, args.items, args.fields, args.output, args.goal, extras, args.report, args.theme, args.references, args.target, args.native_target_name, researcher=args.researcher, perspectives=args.perspectives, categories=args.categories, related_themes=args.related_themes, plan_task=args.plan_task)
+            result = create_task(args.workspace, args.topic, kind, args.depth, args.workflow, args.items, args.fields, args.output, args.goal, extras, args.report, args.theme, args.references, args.target, args.native_target_name, github=args.github, email=args.email, researcher=args.researcher, perspectives=args.perspectives, categories=args.categories, related_themes=args.related_themes, plan_task=args.plan_task)
         elif args.command == "list":
             result = list_tasks(args.workspace, args.topic)
         elif args.command == "show":
@@ -882,7 +910,7 @@ def main():
         elif args.command == "promote":
             result = promote_task(args.work_dir, args.fields)
         elif args.command == "derive":
-            result = derive_task(args.work_dir)
+            result = derive_task(args.work_dir, github=args.github, email=args.email)
         elif args.command == "begin-update":
             result = begin_update(args.work_dir, args.sections, args.added, args.allow_files, args.baseline_date, args.baseline_version)
         elif args.command == "apply-update":

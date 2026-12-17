@@ -280,7 +280,7 @@ def validate(root, outline_path=None, fields_path=None):
             data, body = front.split(document.read_text(encoding="utf-8-sig"))
             if front.is_report(data):
                 front.validate(data, body)
-                if data["schema_version"] == 3 and data["kind"] == "research":
+                if (front.is_current(data) or data.get("schema_version") == 3) and data["kind"] == "research":
                     group = next((p for p in root.parents if p.name == "research-reports"), None)
                     if group and (group.parent / "themes.yaml").is_file():
                         entry = theme_entry(group.parent, data["theme"])
@@ -360,7 +360,8 @@ def validate(root, outline_path=None, fields_path=None):
             summary = saved_metadata if saved_metadata is not None else json.loads(legacy_metadata[0]) if len(legacy_metadata) == 1 else {}
             items = summary.get("items")
             sources = summary.get("source_urls")
-            if (isinstance(items, list) and items and all(isinstance(item, dict) and item.get("type") == "analysis" for item in items)
+            if (isinstance(items, list) and items and all(isinstance(item, dict) and
+                    (item.get("type") == "analysis" or summary.get("kind") == "analysis") for item in items)
                     and isinstance(sources, list) and all(isinstance(value, str) for value in sources)):
                 analysis_workspace = next((p.parent for p in root.parents if p.name == "analysis-reports"), root.parents[2])
                 adopted_sources = {canonical_source(value) for value in sources if urlsplit(value).scheme == "repo"}
