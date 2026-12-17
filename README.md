@@ -9,20 +9,26 @@
 
 <!-- research-graph:start -->
 
+[按研究对象浏览](docs/indexes/objects.md) · [按调研视角浏览](docs/indexes/perspectives.md)
+
+主题导航　[Agent OS](research-reports/agent-os/README.md) · [Harness](research-reports/harness/README.md) · [Super Agent](research-reports/super-agent/README.md)
+
 ## 调研报告总览
 
 | 主题 | 调研报告 | 贡献者 |
 | --- | --- | --- |
-| Agent OS | [HachimoDock 调研：从桌面 Agent 状态跟随到宠物语音控制](research-reports/agent-os/open-source/hachimodock__20261119-203934/report.md) | technologyHu |
-| Agent OS | [Muse Gadget SDK 调研](research-reports/agent-os/open-source/muse-gadget-sdk__20261118-155515/report.md) | technologyHu |
-| Super Agent / Personal Agent | [Meta Muse 产品调研｜个人目标、周期购物与授权履约](research-reports/super-agent__personal-agent/product/meta-muse__20261111-230907/report.md) | technologyHu |
-| Super Agent / Team Agent | [Claude Tag 产品调研：共享任务、组织身份与长期协作](research-reports/super-agent__team-agent/product/claude-tag__20261109-154839/report.md) | technologyHu |
+| Agent OS | [HachimoDock 调研：从桌面 Agent 状态跟随到宠物语音控制](research-reports/agent-os/hachimodock__20261119-203934/report.md) | technologyHu |
+| Agent OS | [Muse Gadget SDK 调研](research-reports/agent-os/muse-gadget-sdk__20261118-155515/report.md) | technologyHu |
+| Harness / 架构设计 | [Codex 整体架构：客户端、Agent 核心与执行环境](research-reports/harness/architecture/codex__overall-architecture__20261217-151640/report.md) | technologyHu |
+| Harness / 架构设计 | [Codex 的事件驱动机制](research-reports/harness/architecture/codex__event-driven-architecture__20261118-172802/report.md) | — |
+| Super Agent / Personal Agent | [Meta Muse 产品调研｜个人目标、周期购物与授权履约](research-reports/super-agent/personal-agent/meta-muse__20261111-230907/report.md) | technologyHu |
+| Super Agent / Team Agent | [Claude Tag 产品调研：共享任务、组织身份与长期协作](research-reports/super-agent/team-agent/claude-tag__20261109-154839/report.md) | technologyHu |
 
 ### 调研报告排名
 
 | 排名 | 贡献者 | 报告数 |
 | --- | --- | --- |
-| 1 | technologyHu | 4 |
+| 1 | technologyHu | 5 |
 
 ## 分析洞察报告总览
 
@@ -43,7 +49,7 @@
 
 ## 调研图谱
 
-按主题查看已有报告的调研对象、任务依赖和关联报告。
+按主题、调研视角和工作分类筛选已有报告，查看任务依赖和关联资料。
 
 [![调研图谱动态预览](docs/research-graph/preview.gif)](https://technologyhu.github.io/research/)
 

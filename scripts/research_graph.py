@@ -8,6 +8,7 @@ concrete research work, never candidate names extracted from report prose.
 from __future__ import annotations
 
 import argparse
+import os
 from collections import Counter
 from datetime import date, datetime
 from fnmatch import fnmatchcase
@@ -27,7 +28,8 @@ import yaml
 
 # The same catalog is used by the portable task tools and the repository graph.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".agents/skills/research-common/scripts"))
-from research_catalog import LOCAL_REVIEW_LABELS, analysis_subject, has_generated_report_opening, read_registry, normalize_theme, report_metadata_path, split_name, theme_lookup
+import report_frontmatter as front
+from research_catalog import tree_directory, date_separator, LOCAL_REVIEW_LABELS, analysis_subject, has_generated_report_opening, read_registry, normalize_theme, report_metadata_path, split_name, theme_lookup
 
 TYPES = {"paper": "论文", "open-source": "开源项目", "product": "产品",
          "benchmark": "评测", "analysis": "分析洞察"}
@@ -289,7 +291,13 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
         text = path.read_text(encoding="utf-8-sig")
         parsed = parse_markdown(text)
         metadata = report_metadata_path(path)
-        if accepted(metadata):
+        if front.is_report(parsed["meta"]):
+            data, body = front.split(text)
+            front.validate(data, body)
+            if accepted(metadata):
+                raise ValueError(f"Duplicate metadata in {path}")
+            parsed["summaries"].append(json.dumps(front.summary(data)))
+        elif accepted(metadata):
             content = metadata.read_text(encoding="utf-8-sig")
             source_text[metadata.relative_to(root).as_posix()] = content
             parsed["summaries"].append(content)
@@ -304,6 +312,36 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
             for path in root.glob(f"{group}/*/{category}/*/*.md"):
                 theme = path.relative_to(root).parts[1]
                 report_candidates[path] = (category, theme_key(group, theme))
+    # Read nested deliveries from the supplied manifest, never descend into task stores.
+    tree_plans = set()
+    for rel in sorted(input_paths):
+        parts = Path(rel).parts
+        if len(parts) < 3 or parts[0] not in REPORT_GROUPS or not rel.endswith(".md"):
+            continue
+        path = root / rel
+        if not accepted(path) or not path.is_file() or any(p in {".tmp", "references", "assets"} for p in parts[1:-1]):
+            continue
+        if path.name == "plan.md" and split_name(path.parent.name)[1] is None:
+            tree_plans.add(path)
+            continue
+        if len(parts) < 4 or split_name(path.parent.name)[1] is None:
+            continue
+        _, parsed = read_report(path)
+        meta = parsed["meta"]
+        if front.is_report(meta):
+            kind = "analysis" if meta["kind"] == "analysis" else meta["perspectives"][0]
+            if meta.get("schema_version") == 3:
+                entry = registered(meta["theme"])
+                if not entry or any(t not in registry for t in meta.get("related_themes", [])):
+                    raise ValueError(f"Unknown report theme: {rel}")
+                if path.name == meta.get("delivery", {}).get("report", "report.md"):
+                    expected = tree_directory(root, kind, entry, meta["target"], meta["updated_at"], meta["items"],
+                                              date_separator(path.parent.name))
+                    if expected != path.parent:
+                        raise ValueError(f"Report path disagrees with theme, object or revision: {rel}")
+            report_candidates[path] = (kind, theme_key(parts[0], meta["theme"]))
+        elif path.name == "report.md" and path not in report_candidates:
+            raise ValueError(f"Missing research front matter: {path}")
     for path in (root / "analysis-reports").glob("*/*.md"):
         if not accepted(path):
             continue
@@ -342,6 +380,7 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
         for path in (root / category).glob("*/*/*.md"):
             report_candidates.setdefault(path, (category, theme_key(category, path.relative_to(root).parts[1])))
     report_directories = {}
+    tree_report_paths = set()
     for report_type in TYPES:
         for path, theme in sorted((path, theme) for path, (kind, theme) in report_candidates.items() if kind == report_type):
             if not accepted(path):
@@ -352,6 +391,8 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
                 continue
             rel = path.relative_to(root).as_posix()
             source_text[rel] = text
+            if parsed["meta"].get("schema_version") == 3:
+                tree_report_paths.add(rel)
             if len(summaries) > 1:
                 raise ValueError(f"Duplicate research-summary in {rel}")
             summary = {}
@@ -394,6 +435,12 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
                 status = f"review_{status}"
             report = node(id=stable_id, kind="report", type=report_type,
                           label=parsed["title"] or path.stem, displayLabel=display_label, path=rel, theme=theme,
+                          perspectives=summary.get("perspectives") or [report_type],
+                          categories=summary.get("categories", []),
+                          relatedThemes=summary.get("related_themes", []),
+                          objectIds=sorted(object_ids),
+                          objectNames={i["id"]: i.get("name") or i["id"] for i in summary.get("items", []) if i.get("id")},
+                          sourceReports=summary.get("source_reports", []),
                           status=status, runId=summary.get("run_id", ""),
                           updatedAt=text_value(metadata.get("updated_at")) or directory_time or "",
                           createdAt=text_value(metadata.get("created_at")),
@@ -425,6 +472,7 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
 
     plans, tasks = {}, {}
     plan_candidates = {path for path in root.glob("*/plan.md") if path.parent.name not in SUPPORT_ROOTS}
+    plan_candidates.update(tree_plans)
     plan_candidates.update((root / "plans").glob("*/plan.md"))
     for group in REPORT_GROUPS:
         plan_candidates.update(path for path in (root / group).glob("*/plan.md")
@@ -436,9 +484,13 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
         _, parsed = read(path)
         meta = parsed["meta"]
         default_theme = path.name.removesuffix(".plan.md") if path.name.endswith(".plan.md") else path.parent.name
-        theme = text_value(meta.get("theme_id") or default_theme)
+        theme = text_value(meta.get("theme") or meta.get("theme_id") or default_theme)
         group = path.relative_to(root).parts[0]
         theme_data = registered(theme)
+        if meta.get("schema_version") == 3:
+            plan_kind = "analysis-plan" if group == "analysis-reports" else "research-plan"
+            if not theme_data or meta.get("kind") != plan_kind or path != root.joinpath(group, *theme_data["path"], "plan.md"):
+                raise ValueError(f"Plan path or kind disagrees with registered theme: {path}")
         display_label = theme_data["label"] if theme_data else theme
         theme = theme_key(group, theme)
         if theme in plans:
@@ -466,14 +518,16 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
                 identity = f"task:{theme}:{task_id}"
                 if identity in tasks:
                     raise ValueError(f"Duplicate task ID in {rel}: {task_id}")
-                target = table_value(table["headers"], row, "类型", "对象")
-                task_type = re.split(r"[／/：:]", target)[0].strip()
+                target = table_value(table["headers"], row, "研究对象", "类型／对象", "类型/对象") or table_value(table["headers"], row, "类型", "对象")
+                planned = table_value(table["headers"], row, "计划调研视角")
+                task_type = re.split(r"[、,，]", planned)[0].strip() if planned else re.split(r"[／/：:]", target)[0].strip()
                 object_id = next((value.strip() for header, value in zip(table["headers"], row)
                                   if re.sub(r"\s+", "", header).casefold() == "对象id"), "")
                 task = node(id=identity, kind="task", type=task_type if task_type in TYPES else "unknown",
                             label=table_value(table["headers"], row, "本次目标", "目标") or target,
                             displayLabel=object_id or task_id, target=target,
-                            taskId=task_id, theme=theme, path=rel,
+                            taskId=task_id, theme=theme, path=rel, objectId=object_id,
+                            plannedViews=planned, plannedCategory=table_value(table["headers"], row, "工作分类"),
                             status=canonical_status(table_value(table["headers"], row, "状态")),
                             priority=table_value(table["headers"], row, "优先级"),
                             runId=table_value(table["headers"], row, "run_id"),
@@ -544,6 +598,8 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
     report_work = {}
     for rel, (report, _) in reports.items():
         report_metadata[report["id"]] = {k: report[k] for k in ("id", "label", "path", "url", "status", "statusLabel", "type", "updatedAt", "createdAt", "themeId", "themePath")}
+        for field in ("perspectives", "categories", "relatedThemes", "objectIds", "sourceReports", "objectNames"):
+            report_metadata[report["id"]][field] = report[field]
         if "researcher" in report:
             report_metadata[report["id"]]["researcher"] = report["researcher"]
     for key, (task, _) in tasks.items():
@@ -589,8 +645,22 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
         report_metadata[report["id"]].update(associationStatus="directory", workIds=[work_id])
     work_nodes = {key: work for key, work in work_nodes.items() if work["reportIds"]}
     visible_themes = {work["theme"] for work in work_nodes.values()}
+    label_counts = Counter((w["theme"], w["displayLabel"]) for w in work_nodes.values())
     for work in work_nodes.values():
         work["reportIds"].sort(key=lambda key: (report_metadata[key].get("updatedAt", ""), key), reverse=True)
+        linked = [report_metadata[key] for key in work["reportIds"]]
+        if label_counts[work["theme"], work["displayLabel"]] > 1:
+            if work["sourceKind"] == "plan":
+                work["displayLabel"] = linked[0]["label"]
+            elif work["path"] in tree_report_paths:
+                work["displayLabel"] = work["label"]
+        for field in ("perspectives", "categories", "relatedThemes", "objectIds"):
+            work[field] = list(dict.fromkeys(value for entry in linked for value in entry[field]))
+        if work["type"] not in work["perspectives"]:
+            work["type"] = work["perspectives"][0]
+            work["color"] = COLORS[work["type"]]
+        group = work["theme"].split("/")[0]
+        work["themes"] = [work["theme"]] + [theme_key(group, t) for t in work["relatedThemes"]]
         theme_id = "theme:" + work["theme"]
         output_edges[(theme_id, work["id"], "includes")] = {
             "source": theme_id, "target": work["id"], "relation": "includes", "evidence": work["path"]}
@@ -600,6 +670,9 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
             if a in work_nodes and b in work_nodes:
                 output_edges[(a, b, "depends")] = {**e, "source": a, "target": b}
     output = sorted([n for n in nodes.values() if n["kind"] == "theme" and n["theme"] in visible_themes] + list(work_nodes.values()), key=lambda n: n["id"])
+    for e in edges.values():
+        if e["relation"] == "cites" and e["source"] in report_metadata:
+            report_metadata[e["source"]].setdefault("cites", []).append(e["target"])
     overview = []
     for theme, (theme_node, parsed) in sorted(plans.items()):
         report_ids = {r for work in work_nodes.values() if work["theme"] == theme for r in work["reportIds"]}
@@ -616,12 +689,15 @@ def build_graph(root: Path, repository: str, branch: str, *, input_paths: set[st
     fingerprint = digest(json.dumps({"sources": source_text, "policy": config}, ensure_ascii=False, sort_keys=True))
     return {"schemaVersion": 2, "repository": repository, "branch": branch,
             "fingerprint": fingerprint, "types": TYPES, "colors": COLORS,
-            "stats": {"themes": counts["theme"], "types": len({n["type"] for n in work_nodes.values() if n["type"] in TYPES}),
+            "stats": {"themes": counts["theme"], "types": len({v for n in work_nodes.values() for v in n["perspectives"] if v in TYPES}),
                       "objects": counts["object"], "reports": len(reports)},
             "updatedAt": max((n.get("updatedAt", "") for n in output), default=""),
             "nodes": output, "edges": sorted(output_edges.values(), key=lambda e: (e["source"], e["target"], e["relation"])),
             "reports": sorted(report_metadata.values(), key=lambda r: r["id"]),
             "themeOverview": overview,
+            "themeTree": {k: {f: entry[f] for f in ("label", "path", "parent")} for k, entry in registry.items()},
+            "planEntries": [{f: t[f] for f in ("taskId", "theme", "path", "target", "objectId", "plannedViews", "plannedCategory", "statusLabel")}
+                            for t, _ in tasks.values()],
             "warnings": sorted(set(warnings))}
 
 
@@ -684,11 +760,20 @@ def update_readme(root: Path, graph: dict, site_url: str):
         "# openJiuwen Harness 项目组内部调研报告\n\n收录项目组的调研报告、分析洞察和相关主题计划。\n"
     )
     lines = [START, ""]
+    if graph.get("themeTree"):
+        lines += ["[按研究对象浏览](docs/indexes/objects.md) · [按调研视角浏览](docs/indexes/perspectives.md)", ""]
+        roots = {entry["path"][0]: entry["label"] for entry in graph["themeTree"].values() if not entry["parent"]}
+        active = {r["themePath"][0] for r in graph["reports"] if r["type"] != "analysis" and r["themeId"] in graph["themeTree"]}
+        active.update(graph["themeTree"][p["theme"].split("/")[-1]]["path"][0] for p in graph["themeOverview"]
+                      if p["planPath"] and p["theme"].startswith("research-reports/") and p["theme"].split("/")[-1] in graph["themeTree"])
+        if active:
+            lines += ["主题导航　" + " · ".join(markdown_link(roots[key], "research-reports/" + key + "/README.md")
+                                             for key in sorted(active)), ""]
     report_index = {r["id"]: r for r in graph["reports"]}
     work_types = {}
     for work in graph["nodes"]:
         if work["kind"] == "object":
-            work_types.setdefault(work["theme"], set()).add(work["type"])
+            work_types.setdefault(work["theme"], set()).update(work.get("perspectives", [work["type"]]))
 
     overviews = {"research": [], "analysis": []}
     for topic in graph["themeOverview"]:
@@ -754,7 +839,7 @@ def update_readme(root: Path, graph: dict, site_url: str):
         lines.append("暂无主题计划。")
 
     lines += ["", "## 调研图谱", "",
-              "按主题查看已有报告的调研对象、任务依赖和关联报告。", "",
+              "按主题、调研视角和工作分类筛选已有报告，查看任务依赖和关联资料。", "",
               f"[![调研图谱动态预览](docs/research-graph/preview.gif)]({site_url})", "",
               f"[在线图谱]({site_url}) · [本地图谱](docs/research-graph/index.html) · "
               "[图谱维护指南](docs/research-graph-guide.md)",
@@ -779,9 +864,12 @@ def write_if_changed(path: Path, content: str):
 
 def generate_artifacts(root: Path, graph: dict, site_url: str, *, preview: bool = True):
     from research_graph_delivery import publish_bundle
+    from research_graph_indexes import render_indexes
+    indexes = render_indexes(root, graph)
 
     paths = ["docs/research-graph/graph.json", "docs/research-graph/graph-data.js",
              "docs/research-graph/.nojekyll", "README.md"]
+    paths.extend(indexes)
     if preview:
         paths += ["docs/research-graph/preview.gif", "docs/research-graph/preview.png"]
 
@@ -791,6 +879,8 @@ def generate_artifacts(root: Path, graph: dict, site_url: str, *, preview: bool 
         # README marker validation happens on the candidate, before touching any
         # public files or paying the cost of rendering the animated preview.
         update_readme(stage_root, graph, site_url)
+        for rel, content in indexes.items():
+            write_if_changed(stage_root / rel, content)
         serialized = json.dumps(graph, ensure_ascii=False, indent=2) + "\n"
         write_if_changed(output / "graph.json", serialized)
         # Data script works over file:// without network calls or CORS handling.
@@ -825,12 +915,22 @@ def main():
     parser.add_argument("--branch", help="Defaults to the current checked out Git branch")
     parser.add_argument("--site-url", default="https://technologyhu.github.io/research/")
     parser.add_argument("--no-preview", action="store_true", help="Skip GIF generation (development only)")
+    parser.add_argument("--working-tree", action="store_true", help="Include local plans and reports not yet tracked by Git")
     args = parser.parse_args()
     root = args.root.resolve()
     branch = args.branch or subprocess.check_output(["git", "branch", "--show-current"], cwd=root, text=True).strip()
     if not branch or not re.fullmatch(r"[\w.-]+/[\w.-]+", args.repository):
         parser.error("A named branch and owner/repository are required")
-    graph = build_graph(root, args.repository, branch)
+    inputs = None
+    if args.working_tree:
+        inputs = tracked_inputs(root)
+        for group in REPORT_GROUPS:
+            for folder, dirs, names in os.walk(root / group, followlinks=False):
+                dirs[:] = [d for d in dirs if d not in {".tmp", "assets", "references"}
+                           and not (Path(folder) / d).is_symlink() and not getattr(Path(folder) / d, "is_junction", lambda: False)()]
+                inputs.update((Path(folder) / n).relative_to(root).as_posix() for n in names
+                              if n.endswith((".md", ".meta.json")) and n != "README.md")
+    graph = build_graph(root, args.repository, branch, input_paths=inputs)
     generate_artifacts(root, graph, args.site_url, preview=not args.no_preview)
     print(json.dumps({"branch": branch, **graph["stats"], "warnings": graph["warnings"]}, ensure_ascii=False))
 

@@ -1,7 +1,8 @@
 /* No CDN, framework, telemetry or API calls. Generated data also works over file://. */
 "use strict";
 (() => {
-  const data = window.RESEARCH_GRAPH;
+  const original = window.RESEARCH_GRAPH;
+  let data = original, mode = "theme";
   const $ = id => document.getElementById(id);
   if (!data || data.schemaVersion !== 2) {
     $("empty").hidden = false;
@@ -9,16 +10,16 @@
     return;
   }
   const canvas = $("graph"), ctx = canvas.getContext("2d"), container = $("map");
-  const byId = new Map(data.nodes.map(n => [n.id, n]));
+  let byId = new Map(data.nodes.map(n => [n.id, n]));
   const kindNames = {theme: "主题", object: "调研工作"};
   const reportLabels = {reported: "已有报告", planned: "仅有计划"};
   const reportState = n => n.kind === "object" ? (n.reportIds?.length ? "reported" : "planned") : null;
-  const filters = [$("theme-filter"), $("type-filter")];
+  const filters = ["theme", "type", "category", "status", "author", "kind", "month"].map(key => $(key + "-filter"));
   const reportAccent = getComputedStyle(canvas).getPropertyValue("--report-accent").trim();
   const displayLabel = node => node.displayLabel || node.taskId || node.label;
-  const relationNames = {includes: "关联", depends: "依赖"};
+  const relationNames = {includes: "关联", depends: "依赖", covers: "研究对象", cites: "引用"};
   const reportById = new Map(data.reports.map(r => [r.id, r]));
-  const neighbors = new Map(data.nodes.map(n => [n.id, new Set()]));
+  let neighbors = new Map(data.nodes.map(n => [n.id, new Set()]));
   for (const e of data.edges) {
     if (neighbors.has(e.source) && neighbors.has(e.target)) {
       neighbors.get(e.source).add(e.target);
@@ -32,7 +33,7 @@
   let paused = reducedMotion.matches;
   let phase = 0;
   const offsets = new Map();
-  const phases = new Map(data.nodes.map(n => [n.id, hash(n.id) * Math.PI * 2]));
+  let phases = new Map(data.nodes.map(n => [n.id, hash(n.id) * Math.PI * 2]));
   const themeOrder = new Map(data.themeOverview.map((entry, index) => [entry.theme, index]));
   const themeRank = n => themeOrder.get(n.theme) ?? Number.MAX_SAFE_INTEGER;
   const themes = data.nodes.filter(n => n.kind === "theme").sort((a, b) => themeRank(a) - themeRank(b));
@@ -70,14 +71,31 @@
   $("branch").textContent = data.branch;
   $("repository-link").href = `https://github.com/${data.repository}/tree/${encodeURIComponent(data.branch)}`;
   $("guide-link").href = `https://github.com/${data.repository}/blob/${encodeURIComponent(data.branch)}/docs/research-graph-guide.md`;
-  for (const [key, label] of [["themes", "调研主题"], ["types", "调研类型"], ["objects", "已有报告对象"]]) {
+  for (const [key, label] of [["themes", "调研主题"], ["types", "调研视角"], ["reports", "已有报告"]]) {
     const stat = element("div", "stat");
     stat.append(element("strong", "", String(data.stats[key])), element("span", "", label));
     $("stats").append(stat);
   }
   $("provenance").textContent = `最近记录日期 ${data.updatedAt || "未标注"} · 数据 ${data.fingerprint.slice(0, 8)}`;
   for (const n of themes) option($("theme-filter"), n.theme, n.label);
-  const visibleTypes = new Set(data.nodes.filter(n => n.kind === "object").map(n => n.type));
+  const visibleTypes = new Set(data.nodes.filter(n => n.kind === "object").flatMap(n => n.perspectives || [n.type]));
+  const knownThemes = new Set(themes.map(n => n.theme));
+  for (const key of new Set(data.nodes.flatMap(n => n.themes || []))) {
+    if (!knownThemes.has(key)) option($("theme-filter"), key, key.split("/").pop());
+  }
+  const categoryKey = (report, name) => JSON.stringify([report.themeId, name]);
+  const monthOf = report => (report.updatedAt || "").slice(0, 7);
+  const choices = {category: new Map(), status: new Map(), author: new Map(), month: new Map()};
+  for (const r of data.reports) {
+    for (const c of r.categories || []) choices.category.set(categoryKey(r, c), r.themeId + " · " + c);
+    choices.status.set(r.status, r.statusLabel);
+    if (r.researcher) choices.author.set(r.researcher, r.researcher);
+    if (monthOf(r)) choices.month.set(monthOf(r), monthOf(r));
+  }
+  for (const [name, values] of Object.entries(choices)) {
+    for (const [key, label] of [...values].sort()) option($(name + "-filter"), key, label);
+    $(name + "-filter").hidden = !values.size;
+  }
   for (const [type, label] of Object.entries(data.types)) {
     if (!visibleTypes.has(type)) continue;
     option($("type-filter"), type, label);
@@ -86,15 +104,110 @@
     item.prepend(dot); $("type-legend").append(item);
   }
 
+  function themeKeys(r) {
+    const group = r.type === "analysis" ? "analysis-reports/" : "research-reports/";
+    const keys = new Set();
+    for (let id of [r.themeId, ...(r.relatedThemes || [])]) {
+      while (id && !keys.has(group + id)) {
+        keys.add(group + id);
+        id = original.themeTree?.[id]?.parent;
+      }
+    }
+    return [...keys];
+  }
+  const filterOptions = new Set([...$("theme-filter").options].map(o => o.value));
+  for (const r of original.reports) for (const key of themeKeys(r)) {
+    if (!filterOptions.has(key)) {
+      option($("theme-filter"), key, original.themeTree?.[key.split("/").pop()]?.label || key);
+      filterOptions.add(key);
+    }
+  }
+
+  function reportView(groupObjects) {
+    const hubs = new Map(), rows = [], edges = [];
+    for (const r of original.reports) {
+      const row = {...r, theme: themeKeys(r)[0], themes: themeKeys(r), kind: "object",
+        color: data.colors[r.type], reportIds: [r.id], displayLabel: r.label, sourceKind: "report"};
+      rows.push(row);
+      if (groupObjects) {
+        for (const id of r.type === "analysis" ? [] : r.objectIds || []) {
+          const key = "item:" + id;
+          if (!hubs.has(key)) hubs.set(key, {id: key, kind: "theme", type: "theme", theme: key,
+            label: r.objectNames?.[id] || id, displayLabel: r.objectNames?.[id] || id,
+            color: data.colors.theme, hub: true, objectIds: [id]});
+          edges.push({source: key, target: r.id, relation: "covers", evidence: r.path});
+        }
+      } else {
+        const sources = new Set([...(r.cites || []), ...(r.sourceReports || []).map(id => "report:" + id)]);
+        for (const target of sources) if (reportById.has(target) && r.id !== target)
+          edges.push({source: r.id, target, relation: "cites", evidence: r.path});
+      }
+    }
+    const centers = [...hubs.values()];
+    const ring = (items, radius) => items.forEach((n, i) => {
+      const angle = 2 * Math.PI * i / items.length - Math.PI / 2;
+      n.x = .5 + Math.cos(angle) * radius;
+      n.y = .5 + Math.sin(angle) * radius;
+    });
+    if (groupObjects) {
+      rows.sort((a, b) => (a.objectIds?.[0] || "").localeCompare(b.objectIds?.[0] || ""));
+      centers.sort((a, b) => a.id.localeCompare(b.id));
+      ring(centers, centers.length > 1 ? .21 : 0);
+    }
+    ring(rows, .39);
+    return {...original, nodes: [...centers, ...rows], edges};
+  }
+
+  function changeView(view) {
+    mode = view;
+    data = view === "theme" ? original : reportView(view === "object");
+    byId = new Map(data.nodes.map(n => [n.id, n]));
+    neighbors = new Map(data.nodes.map(n => [n.id, new Set()]));
+    for (const e of data.edges) {
+      neighbors.get(e.source).add(e.target);
+      neighbors.get(e.target).add(e.source);
+    }
+    phases = new Map(data.nodes.map(n => [n.id, hash(n.id) * Math.PI * 2]));
+    offsets.clear(); camera = {x: 0, y: 0, zoom: 1};
+    selected = hovered = null;
+    kindNames.theme = view === "object" ? "研究对象" : "主题";
+    kindNames.object = view === "theme" ? "调研工作" : "报告";
+    $("center-label").textContent = kindNames.theme;
+    $("center-label").parentElement.hidden = view === "citation";
+    $("view-note").textContent = view === "theme" ? "按主题查看调研工作" :
+      view === "object" ? "圆点为对象，菱形为报告" :
+      data.edges.length ? "箭头指向被引用的报告" : "现有报告之间暂无引用";
+    for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed", String(b.dataset.view === mode));
+    showDetail(null); applyFilters();
+  }
+  for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => changeView(b.dataset.view));
+
   function applyFilters() {
     const query = $("search").value.trim().toLocaleLowerCase();
-    const [theme, type] = filters.map(filter => filter.value);
+    const [theme, type, category, status, author, kind, month] = filters.map(filter => filter.value);
     const candidates = data.nodes.filter(n => {
-      if (theme !== "all" && !(n.themes || [n.theme]).includes(theme)) return false;
-      if (type !== "all" && n.type !== type) return false;
-      return !query || `${displayLabel(n)} ${n.label} ${n.target || ""} ${n.path} ${n.taskId || ""}`.toLocaleLowerCase().includes(query);
+      if (n.hub) return false;
+      if (n.kind === "theme" && theme !== "all" && n.theme !== theme) return false;
+      if (n.kind === "theme" && filters.slice(1).some(f => f.value !== "all")) return false;
+      if (n.kind === "object" && !(n.reportIds || []).some(id => {
+        const r = reportById.get(id);
+        return r && (theme === "all" || theme === n.theme || themeKeys(r).includes(theme))
+          && (type === "all" || (r.perspectives || [r.type]).includes(type))
+          && (category === "all" || (r.categories || []).some(c => categoryKey(r, c) === category))
+          && (status === "all" || status === r.status)
+          && (author === "all" || author === r.researcher)
+          && (kind === "all" || kind === (r.type === "analysis" ? "analysis" : "research"))
+          && (month === "all" || month === monthOf(r));
+      })) return false;
+      return !query || `${displayLabel(n)} ${n.label} ${n.target || ""} ${n.path} ${(n.objectIds || []).join(" ")} ${(n.categories || []).join(" ")} ${n.taskId || ""}`.toLocaleLowerCase().includes(query);
     });
     const matched = candidates;
+    if (mode === "object") {
+      const selectedIds = new Set(candidates.map(n => n.id));
+      for (const hub of data.nodes.filter(n => n.hub)) {
+        if ([...neighbors.get(hub.id)].some(id => selectedIds.has(id))) matched.push(hub);
+      }
+    }
     const ids = new Set(matched.map(n => n.id));
     // Keep theme centers as context, but do not let contextual nodes mask zero results.
     for (const n of matched) for (const t of n.themes || [n.theme]) if (byId.has("theme:" + t)) ids.add("theme:" + t);
@@ -144,7 +257,7 @@
     detail.replaceChildren();
     $("detail-eyebrow").textContent = n ? kindNames[n.kind] + " / DETAIL" : "探索入口";
     if (!n) {
-      detail.append(element("h2", "", data.nodes.length ? "探索调研工作" : "暂无调研工作"), element("p", "", data.nodes.length ? "点击节点查看具体调研工作及其主题、类型。也可以从下方列表选择。" : "当前没有纳入总览的调研内容。后续新增正式调研时，这里会自动更新。"));
+      detail.append(element("h2", "", data.nodes.length ? "探索调研工作" : "暂无调研工作"), element("p", "", data.nodes.length ? "点击节点查看具体调研工作及其主题、视角。也可以从下方列表选择。" : "当前没有纳入总览的调研内容。后续新增正式调研时，这里会自动更新。"));
       const badges = element("div", "detail-badges");
       for (const [key, name] of Object.entries(data.types)) {
         const badge = element("span", "badge", name);
@@ -157,12 +270,14 @@
     }
     detail.append(element("h2", "", n.label));
     const badges = element("div", "detail-badges");
-    for (const label of [data.types[n.type] || kindNames[n.kind]].filter(Boolean)) badges.append(element("span", "badge", label));
+    const labels = (n.perspectives || [n.type]).map(t => data.types[t] || kindNames[n.kind]);
+    for (const label of labels.concat(n.categories || []).filter(Boolean)) badges.append(element("span", "badge", label));
     const state = reportState(n);
     if (state) badges.append(element("span", `badge report-state ${state}`, reportLabels[state]));
     if (n.target) detail.append(element("p", "", n.target));
+    if (n.hub) detail.append(element("p", "path", n.objectIds[0]));
     const openLabel = n.inferredFromDirectory ? "打开相关资料 ↗" : n.kind === "theme" || n.sourceKind === "plan" ? "打开主题计划 ↗" : "打开调研报告 ↗";
-    detail.append(badges, element("div", "path", n.path), link(openLabel, n.url, "open-link"));
+    if (!n.hub) detail.append(badges, element("div", "path", n.path), link(openLabel, n.url, "open-link"));
     if (n.inferredFromDirectory) detail.append(element("p", "edge-note", "由报告目录归类；尚未发现主题计划。"));
     const connections = data.edges.filter(e => e.source === n.id || e.target === n.id);
     const list = element("ul", "detail-links");
@@ -174,6 +289,8 @@
       seen.add(target.id);
       const row = element("li");
       let relation = relationNames[edge.relation];
+      if (edge.relation === "cites") relation = edge.source === n.id ? "引用了" : "被引用";
+      if (edge.relation === "covers") relation = n.hub ? "报告" : "研究对象";
       if (edge.relation === "depends") relation = edge.target === n.id ? "前置调研工作" : "后续调研工作";
       const action = element("button", "text-button", displayLabel(target));
       action.style.marginLeft = "0";
@@ -183,7 +300,7 @@
       list.append(row);
     }
     detail.append(list);
-    if (n.kind === "object") for (const id of n.reportIds) {
+    if (mode === "theme" && n.kind === "object") for (const id of n.reportIds) {
       const report = reportById.get(id);
       if (report) detail.append(link(reportLinkLabel(report), report.url, "detail-links"));
     }

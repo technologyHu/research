@@ -69,11 +69,11 @@ def render_preview(graph, output: Path):
     draw.rounded_rectangle((1, 1, WIDTH - 2, HEIGHT - 2), radius=22, outline=(33, 48, 70), width=2)
     draw.text((38, 25), "RESEARCH  /  CONSTELLATION", font=fonts[12], fill=(101, 216, 201))
     draw.text((36, 51), "调研知识星图", font=fonts[30], fill=TEXT)
-    draw.text((38, 103), "主题、类型与具体调研工作", font=fonts[14], fill=MUTED)
+    draw.text((38, 103), "主题、视角与具体调研工作", font=fonts[14], fill=MUTED)
     branch = "BRANCH  " + graph["branch"]
     draw.text((WIDTH - 39 - fonts[13].getlength(branch), 36), branch, font=fonts[13], fill=MUTED)
     stats = graph["stats"]
-    stats_text = f"{stats['themes']} 主题     {stats['types']} 类型     {stats['objects']} 个已有报告对象"
+    stats_text = f"{stats['themes']} 主题     {stats['types']} 视角     {stats['objects']} 个已有报告对象"
     draw.text((WIDTH - 39 - fonts[16].getlength(stats_text), 85), stats_text, font=fonts[16], fill=TEXT)
     draw.line((38, 145, WIDTH - 38, 145), fill=(33, 48, 70))
     rng = random.Random(73)
@@ -81,7 +81,7 @@ def render_preview(graph, output: Path):
         x, y = rng.randint(40, 832), rng.randint(166, 548)
         draw.ellipse((x, y, x + 1, y + 1), fill=(31, 43, 64))
     draw.line((868, 168, 868, 552), fill=(33, 48, 70))
-    draw.text((894, 174), "类型图例", font=fonts[18], fill=TEXT)
+    draw.text((894, 174), "首要视角", font=fonts[18], fill=TEXT)
     visible_types = {node["type"] for node in graph["nodes"] if node["kind"] == "object"}
     legend_types = [(key, label) for key, label in graph["types"].items() if key in visible_types]
     for i, (type_id, label) in enumerate(legend_types):

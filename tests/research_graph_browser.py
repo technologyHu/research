@@ -48,12 +48,25 @@ def exercise(page, url, expected):
         page.locator("#clear-filters").click()
         require(not errors, "empty state must have no JavaScript errors")
         return
+    page.locator('[data-view="object"]').click()
+    ids = {obj for r in expected["reports"] if r["type"] != "analysis" for obj in r.get("objectIds", [])}
+    require(page.locator(".result").count() == len(expected["reports"]) + len(ids), "objects share one hub per ID")
+    if ids:
+        hub = sorted(ids)[0]
+        page.locator(f'button[data-node-id="item:{hub}"]').click()
+        count = sum(hub in r["objectIds"] and r["type"] != "analysis" for r in expected["reports"])
+        require(page.locator("#detail .detail-links li").count() == count, "object hub must link all its reports")
+    page.locator('[data-view="citation"]').click()
+    require(page.locator(".result").count() == len(expected["reports"]), "one citation node per report")
+    page.locator('[data-view="theme"]').click()
+    require(page.locator(".result").count() == node_count, "theme view restores the original work nodes")
     page.locator("#search").fill("no-such-research-7654321")
     require(page.locator("#empty").is_visible(), "empty search should be explicit")
     require(page.locator(".result").count() == 0, "empty search should not fabricate results")
     page.locator("#clear-filters").click()
-    page.locator("#type-filter").select_option("product")
-    product_count = sum(n["type"] == "product" for n in expected["nodes"])
+    chosen_type = next(r["type"] for r in expected["reports"])
+    page.locator("#type-filter").select_option(chosen_type)
+    product_count = sum(chosen_type in n.get("perspectives", []) for n in expected["nodes"])
     require(page.locator(".result").count() == product_count, "type filter must match exact type")
     page.locator("#clear-filters").click()
     work = next((n for n in expected["nodes"] if n["kind"] == "object"), expected["nodes"][0])

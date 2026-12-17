@@ -6,6 +6,7 @@ on:
     paths:
       - 'themes.yaml'
       - '.agents/skills/research-common/scripts/research_catalog.py'
+      - '.agents/skills/research-common/scripts/report_frontmatter.py'
       - 'research-reports/**'
       - 'analysis-reports/**'
       - '*/plan.md'
@@ -105,6 +106,16 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- README.md docs/research-graph/graph.json docs/research-graph/graph-data.js docs/research-graph/preview.gif docs/research-graph/preview.png docs/research-graph/.nojekyll
+          git add -- docs/indexes/objects.md docs/indexes/perspectives.md
+          for root in research-reports analysis-reports; do
+            if [ -d "$root" ]; then
+              while IFS= read -r -d '' file; do
+                if grep -q '^<!-- research-index:start -->' "$file"; then
+                  git --literal-pathspecs add -- "$file"
+                fi
+              done < <(find "$root" -name .tmp -prune -o -name README.md -type f -print0)
+            fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m '更新调研图谱与成果目录'
             git push origin HEAD:openjiuwen-harness

@@ -27,3 +27,10 @@ main{max-width:1680px;margin:0 auto;padding:0 4%}.intro{display:flex;justify-con
 .badge.report-state.reported { border-color: #3b8f7b; background: #193b36; }
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.graph-views{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:13px 18px 0}
+.graph-views button{padding:7px 12px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:12px;cursor:pointer}
+.graph-views button[aria-pressed=true]{border-color:#33736d;background:#143437;color:#78edd4}
+.graph-views button:hover{background:#1a3040;color:white}
+#view-note{margin-left:auto;font-size:11px;color:var(--muted)}
+@media(max-width:760px){#view-note{width:100%;margin:4px 0}.graph-views{padding:12px 12px 0}}

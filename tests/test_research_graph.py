@@ -59,6 +59,83 @@ updated_at: 2026-11-06
             {"id": "agent-memory", "slug": "memory", "name": "记忆", "parent": "agent", "aliases": ["memory"]},
             {"id": "agent-memory-architecture", "slug": "architecture", "name": "架构", "parent": "agent-memory"}]}))
 
+    def test_flat_report_has_one_identity_across_views_and_categories(self):
+        self.registry()
+        self.write("research-reports/agent__memory/plan.md",
+                   "---\nkind: research-plan\ntheme: agent-memory\n---\n# 记忆调研计划\n")
+        self.write("research-reports/agent__memory/demo__20261108-120000/report.md", """---
+schema_version: 2
+kind: research
+report_id: report-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+title: 记忆研究
+theme: agent-memory
+target: demo
+perspectives: [paper, open-source]
+categories: [机制, 对比]
+related_themes: [agent-memory-architecture]
+items: [{id: demo, name: Demo}]
+status: complete
+revision: 1
+created_at: '2026-11-08T12:00:00+08:00'
+updated_at: '2026-11-08T12:00:00+08:00'
+---
+# 记忆研究
+""")
+        graph = self.build()
+        self.assertEqual(graph["stats"], dict(themes=1, types=2, objects=1, reports=1))
+        work, = [n for n in graph["nodes"] if n["kind"] == "object"]
+        self.assertEqual(work["perspectives"], ["paper", "open-source"])
+        self.assertEqual(work["categories"], ["机制", "对比"])
+        self.assertIn("research-reports/agent-memory-architecture", work["themes"])
+        self.assertEqual(graph["reports"][0]["objectIds"], ["demo"])
+
+    def test_tree_index_joins_objects_without_copying_reports(self):
+        self.registry()
+        plan = "research-reports/agent/memory/architecture/plan.md"
+        self.write(plan, "---\nschema_version: 3\nkind: research-plan\ntheme: agent-memory-architecture\n---\n# 架构\n")
+        for char, topic, target in [("a", "memory", "design"), ("b", "memory/architecture", "runtime")]:
+            theme = "agent-" + topic.replace("/", "-")
+            related = "[agent-memory-architecture]" if char == "a" else "[]"
+            path = f"research-reports/agent/{topic}/demo__{target}__20261108-120000/report.md"
+            self.write(path, f"""---
+schema_version: 3
+kind: research
+report_id: report-{char * 32}
+title: {target}
+theme: {theme}
+target: {target}
+perspectives: [paper, open-source]
+related_themes: {related}
+items: [{{id: demo, name: Demo}}]
+status: complete
+revision: 1
+created_at: '2026-11-08T12:00:00+08:00'
+updated_at: '2026-11-08T12:00:00+08:00'
+---
+# {target}
+""")
+        manual = self.write("research-reports/agent/README.md", "# 保留内容\n")
+        for _ in range(2):
+            graph = self.build()
+            self.assertEqual(graph["stats"]["reports"], 2)
+            generate_artifacts(self.root, graph, "https://example.org", preview=False)
+        objects = (self.root / "docs/indexes/objects.md").read_text(encoding="utf8")
+        self.assertEqual(objects.count("### Demo"), 1)
+        self.assertEqual(objects.count("/report.md"), 2)
+        self.assertEqual(manual.read_text(encoding="utf8").count("# 保留内容"), 1)
+        self.assertEqual(manual.read_text(encoding="utf8").count("/report.md"), 2)
+        nested = (self.root / plan).with_name("README.md").read_text(encoding="utf8")
+        self.assertIn("../demo__design__", nested)
+        self.assertIn("其他主题的关联成果", nested)
+        self.assertIn("demo__runtime__", nested)
+
+    def test_new_plan_requires_matching_registered_path(self):
+        self.registry()
+        self.write("research-reports/agent/plan.md",
+                   "---\nschema_version: 3\nkind: research-plan\ntheme: agent-memory\n---\n# 记忆\n")
+        with self.assertRaisesRegex(ValueError, "Plan path"):
+            self.build()
+
     def dated_report(self, path, key="a", theme="agent-memory", updated="2026-11-08T12:00:00+08:00"):
         summary = {"report_id": "report-" + key * 32, "theme_id": theme,
                    "created_at": "2026-11-08T10:00:00+08:00", "updated_at": updated,
@@ -80,6 +157,19 @@ updated_at: 2026-11-06
         self.assertIn("Agent / 记忆", text)
         self.assertLess(text.index(newer), text.index(older))
         self.assertNotIn("2026-11-09 12:00:00", text)
+
+    def test_tree_reports_without_plan_distinguish_same_object_by_title(self):
+        self.registry()
+        for key, target in (("a", "design"), ("b", "runtime")):
+            path = f"research-reports/agent/memory/architecture/demo__{target}__20261108-120000/report.md"
+            meta = {"schema_version": 3, "kind": "research", "report_id": "report-" + key * 32,
+                    "title": target, "theme": "agent-memory-architecture", "target": target, "perspectives": ["product"],
+                    "items": [{"id": "demo", "name": "Demo"}], "status": "complete", "revision": 1,
+                    "created_at": "2026-11-08T12:00:00+08:00", "updated_at": "2026-11-08T12:00:00+08:00"}
+            self.write(path, f"---\n{json.dumps(meta)}\n---\n# {target}\n")
+        works = [node for node in self.build()["nodes"] if node["kind"] == "object"]
+        self.assertEqual({node["displayLabel"] for node in works}, {"design", "runtime"})
+        self.assertTrue(all(node["objectIds"] == ["demo"] for node in works))
 
     def test_same_product_in_distinct_report_subjects_keeps_separate_work_ids(self):
         self.write("themes.yaml", json.dumps({"schema_version": 1, "themes": [

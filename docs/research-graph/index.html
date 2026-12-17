@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="openJiuwen Harness 调研主题、类型与具体调研工作的交互图谱。">
+  <meta name="description" content="openJiuwen Harness 调研主题、视角与具体调研工作的交互图谱。">
   <title>调研星图 · openJiuwen Harness</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%2357deca'/%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23b0a0ff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
@@ -18,16 +18,27 @@
   </header>
   <main>
     <section class="intro">
-      <div><div class="eyebrow">A CONSTELLATION OF RESEARCH</div><h1>调研工作，一览可见<span>。</span></h1><p>展示已有调研报告的对象及其主题，以颜色区分类型。</p></div>
+      <div><div class="eyebrow">A CONSTELLATION OF RESEARCH</div><h1>调研工作，一览可见<span>。</span></h1><p>展示已有调研报告的对象及其主题，以颜色区分首个调研视角。</p></div>
       <div id="stats" class="stats" aria-label="调研统计"></div>
     </section>
     <div class="workspace">
       <section class="map-panel" aria-label="交互调研图谱">
+        <div class="graph-views" role="group" aria-label="浏览方式">
+          <button data-view="theme" aria-pressed="true">主题视图</button>
+          <button data-view="object" aria-pressed="false">对象视图</button>
+          <button data-view="citation" aria-pressed="false">引用视图</button>
+          <span id="view-note">按主题查看调研工作</span>
+        </div>
         <div class="toolbar">
           <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索主题或具体调研工作…" aria-label="搜索节点" autocomplete="off"><kbd>/</kbd></label>
           <div class="filter-row">
             <select id="theme-filter" aria-label="按主题筛选"><option value="all">全部主题</option></select>
-            <select id="type-filter" aria-label="按对象类型筛选"><option value="all">全部类型</option></select>
+            <select id="type-filter" aria-label="按调研视角筛选"><option value="all">全部视角</option></select>
+            <select id="category-filter" aria-label="按工作分类筛选"><option value="all">全部分类</option></select>
+            <select id="status-filter" aria-label="按报告状态筛选"><option value="all">全部状态</option></select>
+            <select id="author-filter" aria-label="按调研人筛选"><option value="all">全部调研人</option></select>
+            <select id="kind-filter" aria-label="按文档性质筛选"><option value="all">全部文档</option><option value="research">调研报告</option><option value="analysis">分析洞察</option></select>
+            <select id="month-filter" aria-label="按修订月份筛选"><option value="all">全部月份</option></select>
           </div>
         </div>
         <div class="map" id="map">
@@ -44,7 +55,7 @@
           <div class="map-help">拖动节点或画布 · 滚轮缩放 · 点击查看详情</div>
         </div>
         <div class="legend">
-          <span><i class="theme-symbol"></i>主题</span>
+          <span><i class="theme-symbol"></i><span id="center-label">主题</span></span>
           <div id="type-legend" class="type-legend"></div>
           <button id="clear-filters" class="text-button">清除筛选</button>
         </div>
@@ -56,7 +67,7 @@
         <div id="results" class="results" aria-label="可访问的节点列表"></div>
       </aside>
     </div>
-    <footer><span id="provenance"></span><span>主题、类型与具体调研工作，按实际关联自由布局。<a href="https://github.com/technologyHu/research/blob/openjiuwen-harness/docs/research-graph-guide.md" id="guide-link" target="_blank" rel="noopener noreferrer">了解数据口径 ↗</a></span></footer>
+    <footer><span id="provenance"></span><span>主题、视角与具体调研工作，按实际关联自由布局。<a href="https://github.com/technologyHu/research/blob/openjiuwen-harness/docs/research-graph-guide.md" id="guide-link" target="_blank" rel="noopener noreferrer">了解数据口径 ↗</a></span></footer>
   </main>
   <noscript><p class="noscript">交互图谱需要启用 JavaScript。你也可以在仓库 README 中查看主题与报告目录。</p></noscript>
 </body>

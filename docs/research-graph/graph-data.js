@@ -3,7 +3,7 @@ window.RESEARCH_GRAPH = {
   "schemaVersion": 2,
   "repository": "technologyHu/research",
   "branch": "openjiuwen-harness",
-  "fingerprint": "8bedec70e60541c0",
+  "fingerprint": "7746e2d771f448e2",
   "types": {
     "paper": "论文",
     "open-source": "开源项目",
@@ -21,12 +21,12 @@ window.RESEARCH_GRAPH = {
     "unknown": "#9aaac6"
   },
   "stats": {
-    "themes": 3,
+    "themes": 4,
     "types": 2,
-    "objects": 4,
-    "reports": 4
+    "objects": 6,
+    "reports": 6
   },
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-17T15:16:40+08:00",
   "nodes": [
     {
       "id": "theme:research-reports/agent-os",
@@ -46,6 +46,24 @@ window.RESEARCH_GRAPH = {
       "y": 0.21
     },
     {
+      "id": "theme:research-reports/harness-architecture",
+      "kind": "theme",
+      "type": "theme",
+      "theme": "research-reports/harness-architecture",
+      "label": "调研报告 · Harness / 架构设计",
+      "displayLabel": "Harness / 架构设计",
+      "status": "unknown",
+      "path": "research-reports/harness/architecture/codex__event-driven-architecture__20261118-172802/report.md",
+      "revision": null,
+      "updatedAt": "",
+      "inferredFromDirectory": true,
+      "color": "#b0a0ff",
+      "statusLabel": "未标注",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/architecture/codex__event-driven-architecture__20261118-172802/report.md",
+      "x": 0.79,
+      "y": 0.5
+    },
+    {
       "id": "theme:research-reports/personal-agent",
       "kind": "theme",
       "type": "theme",
@@ -59,8 +77,8 @@ window.RESEARCH_GRAPH = {
       "color": "#b0a0ff",
       "statusLabel": "进行中",
       "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/super-agent__personal-agent/plan.md",
-      "x": 0.751147,
-      "y": 0.645
+      "x": 0.5,
+      "y": 0.79
     },
     {
       "id": "theme:research-reports/team-agent",
@@ -76,8 +94,97 @@ window.RESEARCH_GRAPH = {
       "color": "#b0a0ff",
       "statusLabel": "进行中",
       "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/super-agent__team-agent/plan.md",
-      "x": 0.248853,
-      "y": 0.645
+      "x": 0.21,
+      "y": 0.5
+    },
+    {
+      "id": "work:report-a09a845301ca4e51b17a9226a2cc2c57",
+      "kind": "object",
+      "type": "product",
+      "label": "Codex 的事件驱动机制",
+      "displayLabel": "Codex 的事件驱动机制",
+      "path": "research-reports/harness/architecture/codex__event-driven-architecture__20261118-172802/report.md",
+      "theme": "research-reports/harness-architecture",
+      "perspectives": [
+        "product"
+      ],
+      "categories": [],
+      "relatedThemes": [],
+      "objectIds": [
+        "codex"
+      ],
+      "objectNames": {
+        "codex": "Codex"
+      },
+      "sourceReports": [],
+      "status": "review_complete",
+      "runId": "20261118t091454z-f57de6fc",
+      "updatedAt": "2026-11-18T17:28:02+08:00",
+      "createdAt": "2026-11-18T11:29:17+08:00",
+      "reportKey": "report-a09a845301ca4e51b17a9226a2cc2c57",
+      "themeId": "harness-architecture",
+      "themePath": [
+        "harness",
+        "architecture"
+      ],
+      "color": "#75acff",
+      "statusLabel": "局部复查完成",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/architecture/codex__event-driven-architecture__20261118-172802/report.md",
+      "reportIds": [
+        "report:report-a09a845301ca4e51b17a9226a2cc2c57"
+      ],
+      "pendingReportIds": [],
+      "sourceKind": "report",
+      "themes": [
+        "research-reports/harness-architecture"
+      ],
+      "x": 0.656364,
+      "y": 0.411926
+    },
+    {
+      "id": "work:report-b46e17ec52294942a10546ef7600a9a0",
+      "kind": "object",
+      "type": "product",
+      "label": "Codex 整体架构：客户端、Agent 核心与执行环境",
+      "displayLabel": "Codex 整体架构：客户端、Agent 核心与执行环境",
+      "path": "research-reports/harness/architecture/codex__overall-architecture__20261217-151640/report.md",
+      "theme": "research-reports/harness-architecture",
+      "perspectives": [
+        "product"
+      ],
+      "categories": [],
+      "relatedThemes": [],
+      "objectIds": [
+        "codex"
+      ],
+      "objectNames": {
+        "codex": "Codex"
+      },
+      "sourceReports": [],
+      "status": "review_complete",
+      "runId": "20261217t070805z-5afb4c30",
+      "updatedAt": "2026-12-17T15:16:40+08:00",
+      "createdAt": "2026-11-19T09:44:24+08:00",
+      "reportKey": "report-b46e17ec52294942a10546ef7600a9a0",
+      "themeId": "harness-architecture",
+      "themePath": [
+        "harness",
+        "architecture"
+      ],
+      "color": "#75acff",
+      "statusLabel": "局部复查完成",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/architecture/codex__overall-architecture__20261217-151640/report.md",
+      "researcher": "technologyHu",
+      "reportIds": [
+        "report:report-b46e17ec52294942a10546ef7600a9a0"
+      ],
+      "pendingReportIds": [],
+      "sourceKind": "report",
+      "themes": [
+        "research-reports/harness-architecture"
+      ],
+      "x": 0.65926,
+      "y": 0.592318
     },
     {
       "id": "work:research-reports/agent-os:T001",
@@ -89,6 +196,9 @@ window.RESEARCH_GRAPH = {
       "taskId": "T001",
       "theme": "research-reports/agent-os",
       "path": "research-reports/agent-os/plan.md",
+      "objectId": "muse-gadget-sdk",
+      "plannedViews": "",
+      "plannedCategory": "",
       "status": "done",
       "priority": "",
       "runId": "20261118t074654z-19edf162",
@@ -101,8 +211,19 @@ window.RESEARCH_GRAPH = {
       ],
       "pendingReportIds": [],
       "sourceKind": "plan",
-      "x": 0.308486,
-      "y": 0.190028
+      "perspectives": [
+        "open-source"
+      ],
+      "categories": [],
+      "relatedThemes": [],
+      "objectIds": [
+        "muse-gadget-sdk"
+      ],
+      "themes": [
+        "research-reports/agent-os"
+      ],
+      "x": 0.325143,
+      "y": 0.187517
     },
     {
       "id": "work:research-reports/agent-os:T002",
@@ -114,6 +235,9 @@ window.RESEARCH_GRAPH = {
       "taskId": "T002",
       "theme": "research-reports/agent-os",
       "path": "research-reports/agent-os/plan.md",
+      "objectId": "hachimodock",
+      "plannedViews": "",
+      "plannedCategory": "",
       "status": "done",
       "priority": "",
       "runId": "20261119t122848z-0be04ea6",
@@ -126,8 +250,19 @@ window.RESEARCH_GRAPH = {
       ],
       "pendingReportIds": [],
       "sourceKind": "plan",
-      "x": 0.341676,
-      "y": 0.283986
+      "perspectives": [
+        "open-source"
+      ],
+      "categories": [],
+      "relatedThemes": [],
+      "objectIds": [
+        "hachimodock"
+      ],
+      "themes": [
+        "research-reports/agent-os"
+      ],
+      "x": 0.358529,
+      "y": 0.281323
     },
     {
       "id": "work:research-reports/personal-agent:T001",
@@ -139,6 +274,9 @@ window.RESEARCH_GRAPH = {
       "taskId": "T001",
       "theme": "research-reports/personal-agent",
       "path": "research-reports/super-agent__personal-agent/plan.md",
+      "objectId": "meta-muse",
+      "plannedViews": "",
+      "plannedCategory": "",
       "status": "partial",
       "priority": "P1",
       "runId": "20261111t145715z-78702444",
@@ -151,8 +289,19 @@ window.RESEARCH_GRAPH = {
       ],
       "pendingReportIds": [],
       "sourceKind": "plan",
-      "x": 0.754668,
-      "y": 0.468032
+      "perspectives": [
+        "product"
+      ],
+      "categories": [],
+      "relatedThemes": [],
+      "objectIds": [
+        "meta-muse"
+      ],
+      "themes": [
+        "research-reports/personal-agent"
+      ],
+      "x": 0.503447,
+      "y": 0.620962
     },
     {
       "id": "work:research-reports/team-agent:T001",
@@ -164,6 +313,9 @@ window.RESEARCH_GRAPH = {
       "taskId": "T001",
       "theme": "research-reports/team-agent",
       "path": "research-reports/super-agent__team-agent/plan.md",
+      "objectId": "claude-tag",
+      "plannedViews": "",
+      "plannedCategory": "",
       "status": "done",
       "priority": "P1",
       "runId": "20261109t074836z-3b876ccb",
@@ -176,8 +328,19 @@ window.RESEARCH_GRAPH = {
       ],
       "pendingReportIds": [],
       "sourceKind": "plan",
-      "x": 0.263826,
-      "y": 0.821369
+      "perspectives": [
+        "product"
+      ],
+      "categories": [],
+      "relatedThemes": [],
+      "objectIds": [
+        "claude-tag"
+      ],
+      "themes": [
+        "research-reports/team-agent"
+      ],
+      "x": 0.224581,
+      "y": 0.667749
     }
   ],
   "edges": [
@@ -192,6 +355,18 @@ window.RESEARCH_GRAPH = {
       "target": "work:research-reports/agent-os:T002",
       "relation": "includes",
       "evidence": "research-reports/agent-os/plan.md"
+    },
+    {
+      "source": "theme:research-reports/harness-architecture",
+      "target": "work:report-a09a845301ca4e51b17a9226a2cc2c57",
+      "relation": "includes",
+      "evidence": "research-reports/harness/architecture/codex__event-driven-architecture__20261118-172802/report.md"
+    },
+    {
+      "source": "theme:research-reports/harness-architecture",
+      "target": "work:report-b46e17ec52294942a10546ef7600a9a0",
+      "relation": "includes",
+      "evidence": "research-reports/harness/architecture/codex__overall-architecture__20261217-151640/report.md"
     },
     {
       "source": "theme:research-reports/personal-agent",
@@ -210,8 +385,8 @@ window.RESEARCH_GRAPH = {
     {
       "id": "report:report-1788e77ed457420498119c01469c249e",
       "label": "Muse Gadget SDK 调研",
-      "path": "research-reports/agent-os/open-source/muse-gadget-sdk__20261118-155515/report.md",
-      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/agent-os/open-source/muse-gadget-sdk__20261118-155515/report.md",
+      "path": "research-reports/agent-os/muse-gadget-sdk__20261118-155515/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/agent-os/muse-gadget-sdk__20261118-155515/report.md",
       "status": "review_partial",
       "statusLabel": "局部复查部分完成",
       "type": "open-source",
@@ -221,6 +396,18 @@ window.RESEARCH_GRAPH = {
       "themePath": [
         "agent-os"
       ],
+      "perspectives": [
+        "open-source"
+      ],
+      "categories": [],
+      "relatedThemes": [],
+      "objectIds": [
+        "muse-gadget-sdk"
+      ],
+      "sourceReports": [],
+      "objectNames": {
+        "muse-gadget-sdk": "Muse Gadget SDK"
+      },
       "researcher": "technologyHu",
       "associationStatus": "explicit",
       "workIds": [
@@ -230,8 +417,8 @@ window.RESEARCH_GRAPH = {
     {
       "id": "report:report-53d86c7aa1c24703bd9664d84451e62e",
       "label": "Meta Muse 产品调研｜个人目标、周期购物与授权履约",
-      "path": "research-reports/super-agent__personal-agent/product/meta-muse__20261111-230907/report.md",
-      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/super-agent__personal-agent/product/meta-muse__20261111-230907/report.md",
+      "path": "research-reports/super-agent/personal-agent/meta-muse__20261111-230907/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/super-agent/personal-agent/meta-muse__20261111-230907/report.md",
       "status": "partial",
       "statusLabel": "部分完成",
       "type": "product",
@@ -242,6 +429,18 @@ window.RESEARCH_GRAPH = {
         "super-agent",
         "personal-agent"
       ],
+      "perspectives": [
+        "product"
+      ],
+      "categories": [],
+      "relatedThemes": [],
+      "objectIds": [
+        "meta-muse"
+      ],
+      "sourceReports": [],
+      "objectNames": {
+        "meta-muse": "Meta Muse"
+      },
       "researcher": "technologyHu",
       "associationStatus": "explicit",
       "workIds": [
@@ -249,10 +448,75 @@ window.RESEARCH_GRAPH = {
       ]
     },
     {
+      "id": "report:report-a09a845301ca4e51b17a9226a2cc2c57",
+      "label": "Codex 的事件驱动机制",
+      "path": "research-reports/harness/architecture/codex__event-driven-architecture__20261118-172802/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/architecture/codex__event-driven-architecture__20261118-172802/report.md",
+      "status": "review_complete",
+      "statusLabel": "局部复查完成",
+      "type": "product",
+      "updatedAt": "2026-11-18T17:28:02+08:00",
+      "createdAt": "2026-11-18T11:29:17+08:00",
+      "themeId": "harness-architecture",
+      "themePath": [
+        "harness",
+        "architecture"
+      ],
+      "perspectives": [
+        "product"
+      ],
+      "categories": [],
+      "relatedThemes": [],
+      "objectIds": [
+        "codex"
+      ],
+      "sourceReports": [],
+      "objectNames": {
+        "codex": "Codex"
+      },
+      "associationStatus": "directory",
+      "workIds": [
+        "work:report-a09a845301ca4e51b17a9226a2cc2c57"
+      ]
+    },
+    {
+      "id": "report:report-b46e17ec52294942a10546ef7600a9a0",
+      "label": "Codex 整体架构：客户端、Agent 核心与执行环境",
+      "path": "research-reports/harness/architecture/codex__overall-architecture__20261217-151640/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/architecture/codex__overall-architecture__20261217-151640/report.md",
+      "status": "review_complete",
+      "statusLabel": "局部复查完成",
+      "type": "product",
+      "updatedAt": "2026-12-17T15:16:40+08:00",
+      "createdAt": "2026-11-19T09:44:24+08:00",
+      "themeId": "harness-architecture",
+      "themePath": [
+        "harness",
+        "architecture"
+      ],
+      "perspectives": [
+        "product"
+      ],
+      "categories": [],
+      "relatedThemes": [],
+      "objectIds": [
+        "codex"
+      ],
+      "sourceReports": [],
+      "objectNames": {
+        "codex": "Codex"
+      },
+      "researcher": "technologyHu",
+      "associationStatus": "directory",
+      "workIds": [
+        "work:report-b46e17ec52294942a10546ef7600a9a0"
+      ]
+    },
+    {
       "id": "report:report-c9579138f6094b519dc5247fd63e155f",
       "label": "HachimoDock 调研：从桌面 Agent 状态跟随到宠物语音控制",
-      "path": "research-reports/agent-os/open-source/hachimodock__20261119-203934/report.md",
-      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/agent-os/open-source/hachimodock__20261119-203934/report.md",
+      "path": "research-reports/agent-os/hachimodock__20261119-203934/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/agent-os/hachimodock__20261119-203934/report.md",
       "status": "review_complete",
       "statusLabel": "局部复查完成",
       "type": "open-source",
@@ -262,6 +526,18 @@ window.RESEARCH_GRAPH = {
       "themePath": [
         "agent-os"
       ],
+      "perspectives": [
+        "open-source"
+      ],
+      "categories": [],
+      "relatedThemes": [],
+      "objectIds": [
+        "hachimodock"
+      ],
+      "sourceReports": [],
+      "objectNames": {
+        "hachimodock": "HachimoDock"
+      },
       "researcher": "technologyHu",
       "associationStatus": "explicit",
       "workIds": [
@@ -271,8 +547,8 @@ window.RESEARCH_GRAPH = {
     {
       "id": "report:report-fd2531e6d5e24ef4817433ef6534fcf1",
       "label": "Claude Tag 产品调研：共享任务、组织身份与长期协作",
-      "path": "research-reports/super-agent__team-agent/product/claude-tag__20261109-154839/report.md",
-      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/super-agent__team-agent/product/claude-tag__20261109-154839/report.md",
+      "path": "research-reports/super-agent/team-agent/claude-tag__20261109-154839/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/super-agent/team-agent/claude-tag__20261109-154839/report.md",
       "status": "review_complete",
       "statusLabel": "局部复查完成",
       "type": "product",
@@ -283,6 +559,18 @@ window.RESEARCH_GRAPH = {
         "super-agent",
         "team-agent"
       ],
+      "perspectives": [
+        "product"
+      ],
+      "categories": [],
+      "relatedThemes": [],
+      "objectIds": [
+        "claude-tag"
+      ],
+      "sourceReports": [],
+      "objectNames": {
+        "claude-tag": "Claude Tag"
+      },
       "researcher": "technologyHu",
       "associationStatus": "explicit",
       "workIds": [
@@ -427,6 +715,18 @@ window.RESEARCH_GRAPH = {
         "Mola Cloud 为需要反复使用同一台计算机的 Agent 托管 Linux 桌面。用户可选择 Omarchy 或 Ubuntu，保留文件、已安装软件和登录状态，并通过实时界面观察或接手操作。平台把计算资源和持久磁盘分开管理。机器停止后保留磁盘，再次启动时可以继续使用已有环境。接口供 Agent 控制，凭证服务处理保存的登录信息。磁盘恢复是否也恢复特定应用会话，需要按应用检查。：本地 Mola Core 已能说明独立桌面交接。需要评估云端磁盘、凭证和长期会话时，再查托管环境。",
         "Perplexity Personal Computer 把 Mac 上的文件、应用和 Comet 浏览器上下文连接到 Computer。用户可授权访问本地资料，结合网页整理简报，再将结果写回工作环境。公开说明给出了本地连接和可选访问范围；底层调度、缓存和各处理步骤的位置仍缺直接材料。：已有跨应用文件实测。沿一次讲义转换追踪本机读取、传输和写回，再检查断开 Mac 连接后任务能否继续。"
       ]
+    },
+    {
+      "theme": "research-reports/harness-architecture",
+      "title": "调研报告 · Harness / 架构设计",
+      "status": "unknown",
+      "statusLabel": "未标注",
+      "planPath": null,
+      "reportIds": [
+        "report:report-b46e17ec52294942a10546ef7600a9a0",
+        "report:report-a09a845301ca4e51b17a9226a2cc2c57"
+      ],
+      "nextSteps": []
     },
     {
       "theme": "research-reports/super-agent-benchmark",
@@ -584,6 +884,2627 @@ window.RESEARCH_GRAPH = {
         "核对 AI Teammates 与 AI Studio 的触发分工，以及哪些来源可成为共享记忆。",
         "核对可用套餐、触发范围和私有数据授权对共享输出的影响。"
       ]
+    }
+  ],
+  "themeTree": {
+    "general": {
+      "label": "通用",
+      "path": [
+        "general"
+      ],
+      "parent": null
+    },
+    "agent": {
+      "label": "Agent",
+      "path": [
+        "agent"
+      ],
+      "parent": null
+    },
+    "agent-memory": {
+      "label": "Agent / 记忆",
+      "path": [
+        "agent",
+        "memory"
+      ],
+      "parent": "agent"
+    },
+    "agent-memory-architecture": {
+      "label": "Agent / 记忆 / 架构",
+      "path": [
+        "agent",
+        "memory",
+        "architecture"
+      ],
+      "parent": "agent-memory"
+    },
+    "agent-memory-evaluation": {
+      "label": "Agent / 记忆 / 评测",
+      "path": [
+        "agent",
+        "memory",
+        "evaluation"
+      ],
+      "parent": "agent-memory"
+    },
+    "agent-orchestration": {
+      "label": "Agent / 编排",
+      "path": [
+        "agent",
+        "orchestration"
+      ],
+      "parent": "agent"
+    },
+    "agent-evaluation": {
+      "label": "Agent / 评测",
+      "path": [
+        "agent",
+        "evaluation"
+      ],
+      "parent": "agent"
+    },
+    "coding-agent": {
+      "label": "编程 Agent",
+      "path": [
+        "coding-agent"
+      ],
+      "parent": null
+    },
+    "harness": {
+      "label": "Harness",
+      "path": [
+        "harness"
+      ],
+      "parent": null
+    },
+    "harness-architecture": {
+      "label": "Harness / 架构设计",
+      "path": [
+        "harness",
+        "architecture"
+      ],
+      "parent": "harness"
+    },
+    "harness-codex": {
+      "label": "Harness / Codex",
+      "path": [
+        "harness",
+        "codex"
+      ],
+      "parent": "harness"
+    },
+    "harness-deepseek-harness": {
+      "label": "Harness / DeepSeek Harness",
+      "path": [
+        "harness",
+        "deepseek-harness"
+      ],
+      "parent": "harness"
+    },
+    "harness-claude-code": {
+      "label": "Harness / Claude Code",
+      "path": [
+        "harness",
+        "claude-code"
+      ],
+      "parent": "harness"
+    },
+    "rsi": {
+      "label": "RSI",
+      "path": [
+        "rsi"
+      ],
+      "parent": null
+    },
+    "super-agent": {
+      "label": "Super Agent",
+      "path": [
+        "super-agent"
+      ],
+      "parent": null
+    },
+    "super-agent-benchmark": {
+      "label": "Super Agent / Benchmark",
+      "path": [
+        "super-agent",
+        "benchmark"
+      ],
+      "parent": "super-agent"
+    },
+    "personal-agent": {
+      "label": "Super Agent / Personal Agent",
+      "path": [
+        "super-agent",
+        "personal-agent"
+      ],
+      "parent": "super-agent"
+    },
+    "team-agent": {
+      "label": "Super Agent / Team Agent",
+      "path": [
+        "super-agent",
+        "team-agent"
+      ],
+      "parent": "super-agent"
+    },
+    "agent-os": {
+      "label": "Agent OS",
+      "path": [
+        "agent-os"
+      ],
+      "parent": null
+    }
+  },
+  "planEntries": [
+    {
+      "taskId": "T001",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Muse Gadget SDK",
+      "objectId": "muse-gadget-sdk",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "已完成"
+    },
+    {
+      "taskId": "T002",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／HachimoDock",
+      "objectId": "hachimodock",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "已完成"
+    },
+    {
+      "taskId": "T006",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／AOHP · Android Open Harness Project论文 · 仓库",
+      "objectId": "aohp",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T013",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Personal AgentOS论文",
+      "objectId": "personal-agentos",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T028",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／LLM as OS, Agents as Apps论文",
+      "objectId": "llm-as-os-agents-as-apps",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T099",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Prompt-to-OS论文",
+      "objectId": "prompt-to-os",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T005",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Herald OS仓库",
+      "objectId": "herald-os",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T014",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／AgenticLinux仓库 · 设计",
+      "objectId": "agenticlinux",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T015",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／AOS · realadeel（Yocto 发行版）仓库",
+      "objectId": "aos-realadeel",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T016",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／TensorAgent OS仓库",
+      "objectId": "tensoragent-os",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T103",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／AINIX仓库",
+      "objectId": "ainix",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T104",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Agent OS · Dillon DeVoe仓库",
+      "objectId": "agent-os-dillon-devoe",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T105",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／AIOS · rwrife仓库",
+      "objectId": "aios-rwrife",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T106",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／AgentOS OS Prototype · Jongtae仓库",
+      "objectId": "agentos-os-prototype-jongtae",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T003",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Omarchy官网 · 手册 · 仓库",
+      "objectId": "omarchy",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T058",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／claudeos · heytcass仓库",
+      "objectId": "claudeos",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T059",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／KinetixOS仓库",
+      "objectId": "kinetixos",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T060",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Fab OS仓库",
+      "objectId": "fab-os",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T107",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Synthesis OS仓库",
+      "objectId": "synthesis-os",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T061",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Instant OS仓库",
+      "objectId": "instant-os",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T108",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／OpenIntentOS仓库",
+      "objectId": "openintentos",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T026",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "product／灵玑 OS（LinkeeOS）研发方 · 社区 · 织语 · 发布与案例",
+      "objectId": "linkeeos",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T062",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Agent-Native Applications 与 ANR论文 · 仓库",
+      "objectId": "agent-native-applications-anr",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T063",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "benchmark／DeskIF-Bench 与 ANIS论文",
+      "objectId": "deskif-bench-anis",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T066",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Mobile-MCP研讨会论文 · 仓库 · ASPLOS 2026 AgenticOS 研讨会",
+      "objectId": "mobile-mcp",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T064",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Skills are the new Apps · Skill OS研讨会论文 · ASPLOS 2026 AgenticOS 研讨会",
+      "objectId": "skills-are-the-new-apps",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T065",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／From Human Interfaces to Agent Interfaces论文",
+      "objectId": "from-human-interfaces-to-agent-interfaces",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T017",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／BuckyOS仓库",
+      "objectId": "buckyos",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T029",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／OpenDAN Personal AI OS仓库",
+      "objectId": "opendan-personal-ai-os",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T030",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／AgentVerse OS仓库",
+      "objectId": "agentverse-os",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T114",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Personal AgentOS · Jongtae（后继项目 Still）早期原型迁移说明 · Still",
+      "objectId": "personal-agentos-jongtae",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T092",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "product／rabbit r1 与 rabbitOS产品 · 界面说明",
+      "objectId": "rabbit-r1-rabbitos",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T093",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Open Interpreter 01仓库",
+      "objectId": "open-interpreter-01",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T018",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Agent Operating Systems · Sharma 与 Shah论文",
+      "objectId": "agent-operating-systems-sharma-shah",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T079",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／The Abstractions Are Slipping研讨会论文 · SOSP 2026 AgenticOS 研讨会",
+      "objectId": "the-abstractions-are-slipping",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T080",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／An AgentOS Needs a Formal Representation of Agents研讨会论文 · SOSP 2026 AgenticOS 研讨会",
+      "objectId": "an-agentos-needs-a-formal-representation-of-agents",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T048",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Architecting AgentOS论文",
+      "objectId": "architecting-agentos",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T067",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Towards an Agent Operating System论文",
+      "objectId": "towards-an-agent-operating-system",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T068",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Ring-0 by Default · Agents as Operating Systems论文",
+      "objectId": "ring-0-by-default",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T069",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／It is Time to Virtualize Foundation Models研讨会论文 · ASPLOS 2026 AgenticOS 研讨会",
+      "objectId": "it-is-time-to-virtualize-foundation-models",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T021",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Chitti仓库",
+      "objectId": "chitti",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T007",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Fable OS仓库",
+      "objectId": "fable-os",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T022",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／agentOS · Jordan Hubbard仓库",
+      "objectId": "agentos-jordan-hubbard",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T027",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Agate研讨会论文 · SOSP 2026 AgenticOS 研讨会",
+      "objectId": "agate",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T019",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／FerrumOS仓库 · 技术报告",
+      "objectId": "ferrumos",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T020",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Yuva仓库",
+      "objectId": "yuva",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T023",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Oxide OS仓库",
+      "objectId": "oxide-os",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T109",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／AgentOS · tomstuhl项目",
+      "objectId": "agentos-tomstuhl",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T008",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Quine论文 · 仓库",
+      "objectId": "quine",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T010",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／AIOS · agiresearch论文 · 仓库",
+      "objectId": "aios-agiresearch",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T009",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Agent libOS论文 · 研讨会论文 · 仓库 · SOSP 2026 AgenticOS 研讨会",
+      "objectId": "agent-libos",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T049",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／ANOLISA仓库",
+      "objectId": "anolisa",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T110",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／AgentOS · jimmc414仓库",
+      "objectId": "agentos-jimmc414",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T032",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Cua仓库",
+      "objectId": "cua",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T033",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "product／E2B产品 · 仓库",
+      "objectId": "e2b",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T034",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "product／Daytona产品 · 仓库",
+      "objectId": "daytona",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T035",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／OpenSandbox仓库",
+      "objectId": "opensandbox",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T081",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "product／Docker Sandboxes隔离架构",
+      "objectId": "docker-sandboxes",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T031",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Kubernetes Agent Sandbox仓库",
+      "objectId": "kubernetes-agent-sandbox",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T036",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Microsandbox仓库",
+      "objectId": "microsandbox",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T037",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／AgentOS · Rivet仓库",
+      "objectId": "agentos-rivet",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T082",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "product／Fly.io Sprites产品",
+      "objectId": "fly-io-sprites",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T094",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／AIO Sandbox仓库",
+      "objectId": "aio-sandbox",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T115",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "product／exe.dev产品",
+      "objectId": "exe-dev",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T038",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／AgentFS · Turso仓库",
+      "objectId": "agentfs-turso",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T039",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／OpenViking仓库",
+      "objectId": "openviking",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T070",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／When Agent Context Goes Stale研讨会论文 · SOSP 2026 AgenticOS 研讨会",
+      "objectId": "when-agent-context-goes-stale",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T050",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Everything is Context · AFS论文 · 仓库",
+      "objectId": "everything-is-context",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T100",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Filesystem-Based Memory for LLM Agents论文",
+      "objectId": "filesystem-based-memory-for-llm-agents",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T111",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／AgentFS · Neutree仓库",
+      "objectId": "agentfs-neutree",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T040",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／MemGPT论文",
+      "objectId": "memgpt",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T042",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／MemoryOS · BAI-LAB论文 · 仓库",
+      "objectId": "memoryos",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T041",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／MemOS · MemTensor论文 · 仓库",
+      "objectId": "memos-memtensor",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T043",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Letta 与 Letta Code沿革 · 仓库",
+      "objectId": "letta-letta-code",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T071",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Kernel-Managed Shared Memory for System-Wide Personalization论文",
+      "objectId": "kernel-managed-shared-memory-for-system-wide-personalization",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T095",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／MemOS · Memory-Augmented Generation（早期论文）论文",
+      "objectId": "memos-memory-augmented-generation",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T011",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／AgentCgroup论文 · 仓库",
+      "objectId": "agentcgroup",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T096",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Autellix论文",
+      "objectId": "autellix",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T101",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／SpecBox论文",
+      "objectId": "specbox",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T116",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Patient Bytes研讨会论文 · SOSP 2026 AgenticOS 研讨会",
+      "objectId": "patient-bytes",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T117",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／pMVX研讨会论文 · ASPLOS 2026 AgenticOS 研讨会",
+      "objectId": "pmvx",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T118",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Towards Agentic Performance Management研讨会论文 · ASPLOS 2026 AgenticOS 研讨会",
+      "objectId": "towards-agentic-performance-management",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T044",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "product／Modal Sandboxes持久化文档",
+      "objectId": "modal-sandboxes",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T045",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／DeltaBox论文 · 项目",
+      "objectId": "deltabox",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T051",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Fork, Explore, Commit论文",
+      "objectId": "fork-explore-commit",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T072",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／TimeTravelContainer论文 · 仓库",
+      "objectId": "timetravelcontainer",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T083",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Externalization Barriers研讨会论文 · SOSP 2026 AgenticOS 研讨会",
+      "objectId": "externalization-barriers",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T052",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／DeltaBox Lite仓库",
+      "objectId": "deltabox-lite",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T084",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／The Irreversibility Budget研讨会论文 · SOSP 2026 AgenticOS 研讨会",
+      "objectId": "the-irreversibility-budget",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T012",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／OpenShell仓库",
+      "objectId": "openshell",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T054",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Stop Means Stop论文",
+      "objectId": "stop-means-stop",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T046",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Anthropic Sandbox Runtime仓库",
+      "objectId": "anthropic-sandbox-runtime",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T073",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／When the Agent Becomes the Kernel论文",
+      "objectId": "when-the-agent-becomes-the-kernel",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T075",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／LLM Agent Capabilities Should Follow Task Intent and Context Source研讨会论文 · SOSP 2026 AgenticOS 研讨会",
+      "objectId": "llm-agent-capabilities-should-follow-task-intent-and-context-source",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T053",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Toward Securing AI Agents Like Operating Systems论文",
+      "objectId": "toward-securing-ai-agents-like-operating-systems",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T074",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／AgentKernel论文",
+      "objectId": "agentkernel",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T085",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Isolation in the Age of Agents研讨会论文 · SOSP 2026 AgenticOS 研讨会",
+      "objectId": "isolation-in-the-age-of-agents",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T086",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Securing Agentic AI with OS-Level Intent-Driven Capabilities研讨会论文 · SOSP 2026 AgenticOS 研讨会",
+      "objectId": "securing-agentic-ai-with-os-level-intent-driven-capabilities",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T097",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Microsoft Agent OS 模块模块",
+      "objectId": "microsoft-agent-os",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T120",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／The Agent in the Middle · Android AppFunctions论文与机构记录",
+      "objectId": "the-agent-in-the-middle",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T112",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Grimlock研讨会论文 · ASPLOS 2026 AgenticOS 研讨会",
+      "objectId": "grimlock",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T119",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Execute-Only Agents研讨会论文 · ASPLOS 2026 AgenticOS 研讨会",
+      "objectId": "execute-only-agents",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T087",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Rethinking OS Interfaces for LLM Agents研讨会论文 · ASPLOS 2026 AgenticOS 研讨会",
+      "objectId": "rethinking-os-interfaces-for-llm-agents",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T088",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／AgentPProf（研讨会议程写作 AgentProf）研讨会论文 · SOSP 2026 AgenticOS 研讨会",
+      "objectId": "agentpprof-agentprof",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T121",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Formal Methods as the Harness for AIOS研讨会论文 · SOSP 2026 AgenticOS 研讨会",
+      "objectId": "formal-methods-as-the-harness-for-aios",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T122",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Preserving GPU Profiling Accuracy under Concurrent GPU-Coding Agent Workloads研讨会论文 · SOSP 2026 AgenticOS 研讨会",
+      "objectId": "preserving-gpu-profiling-accuracy-under-concurrent-gpu-coding-agent-workloads",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T098",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／PhyAgentOS论文 · 仓库",
+      "objectId": "phyagentos",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T102",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／TypeGo论文",
+      "objectId": "typego",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "暂缓"
+    },
+    {
+      "taskId": "T004",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Veda仓库",
+      "objectId": "veda",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T055",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／SpaceO仓库",
+      "objectId": "spaceo",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T024",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Mola Core仓库 · 文档",
+      "objectId": "mola-core",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T025",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Agent Desktop仓库",
+      "objectId": "agent-desktop",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T056",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "product／Warmwind OS设计说明 · 架构说明",
+      "objectId": "warmwind-os",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T076",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Sandbar仓库",
+      "objectId": "sandbar",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T113",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Agent Desktop · macOS 账户方案仓库",
+      "objectId": "agent-desktop-macos",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T077",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "open-source／Mola Agent仓库",
+      "objectId": "mola-agent",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T089",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "product／Claude Cowork 的本地工作区与虚拟机架构说明",
+      "objectId": "claude-cowork-workspace",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T047",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Cocoa论文 · CHI论文 · 作者全文",
+      "objectId": "cocoa",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T057",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／CLEO · When to Hand Off, When to Work Together论文 · 演示",
+      "objectId": "cleo",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T123",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "product／ChatGPT agent 的虚拟浏览器接管产品说明",
+      "objectId": "chatgpt-agent-virtual-browser",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T078",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "paper／Aegis OS · 工作区事务与授权论文 · 仓库",
+      "objectId": "aegis-os-heurion",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T090",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "product／Simular Sai · Screens多机操作 · 接管说明",
+      "objectId": "simular-sai-screens",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T091",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "product／Mola Cloud产品 · 文档",
+      "objectId": "mola-cloud",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T124",
+      "theme": "research-reports/agent-os",
+      "path": "research-reports/agent-os/plan.md",
+      "target": "product／Perplexity Personal Computer 的本地与云端协作产品说明",
+      "objectId": "perplexity-personal-computer",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T003",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／π-Bench ⭐",
+      "objectId": "pi-bench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T006",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／ProEvent ⭐",
+      "objectId": "proevent",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T007",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／JarvisBench ⭐",
+      "objectId": "jarvisbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T009",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／OptionWorld ⭐",
+      "objectId": "optionworld",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T010",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／HALO-Arena ⭐",
+      "objectId": "halo-arena",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T014",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／AutoBuddy-Bench ⭐",
+      "objectId": "autobuddy-bench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T021",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／BEAM",
+      "objectId": "beam",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T056",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／OSWorld",
+      "objectId": "osworld",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T062",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／τ²-Bench",
+      "objectId": "tau2-bench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T063",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／AppWorld",
+      "objectId": "appworld",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T077",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／GUIOdyssey",
+      "objectId": "guiodyssey",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T061",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／AgentDojo",
+      "objectId": "agentdojo",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T068",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／LongMemEval",
+      "objectId": "longmemeval",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T028",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／MemOps",
+      "objectId": "memops",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T098",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／SCBench",
+      "objectId": "scbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T046",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／SimuHome",
+      "objectId": "simuhome",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T047",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／SAGE",
+      "objectId": "sage",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T049",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Home Assistant Datasets",
+      "objectId": "home-assistant-datasets",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T050",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／HomeBench",
+      "objectId": "homebench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T053",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／CRAB Benchmark-v0",
+      "objectId": "crab-benchmark-v0",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T057",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／MobileWorld",
+      "objectId": "mobileworld",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T059",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Toolathlon",
+      "objectId": "toolathlon",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T065",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Claw-Eval",
+      "objectId": "claw-eval",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T066",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／ClawMark",
+      "objectId": "clawmark",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T069",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／OdysseyBench",
+      "objectId": "odysseybench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T074",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／WildClawBench",
+      "objectId": "wildclawbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T075",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Workspace-Bench",
+      "objectId": "workspace-bench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T064",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／BFCL V4 Memory",
+      "objectId": "bfcl-v4-memory",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T070",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／PersistBench",
+      "objectId": "persistbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T080",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／EvoAgentBench",
+      "objectId": "evoagentbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T081",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／HALO-8K",
+      "objectId": "halo-8k",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T088",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／GAIA2",
+      "objectId": "gaia2",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T091",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／InterruptBench",
+      "objectId": "interruptbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T089",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／FreeInference Agentic Trace",
+      "objectId": "freeinference-agentic-trace",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T043",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Eva-Bench（车载）",
+      "objectId": "eva-bench-automotive",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T044",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／ShellOrScreen",
+      "objectId": "shellorscreen",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T045",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／CoMem（记忆控制）",
+      "objectId": "comem",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T048",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／EgoUseBench",
+      "objectId": "egousebench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T051",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／SmartBench",
+      "objectId": "smartbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T052",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／OS-Omni v1",
+      "objectId": "os-omni-v1",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T054",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／MobileGym++",
+      "objectId": "mobilegym-plusplus",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T055",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／WindowsWorld",
+      "objectId": "windowsworld",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T058",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／CLI-Bench（chengyixu）",
+      "objectId": "cli-bench-chengyixu",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T060",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／A Unified GUI-CLI Desktop Agent Benchmark",
+      "objectId": "a-unified-gui-cli-desktop-agent-benchmark",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T067",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／LiveClawBench",
+      "objectId": "liveclawbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T078",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Lark CLI Offline World",
+      "objectId": "lark-cli-offline-world",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T071",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／ProactBench",
+      "objectId": "proactbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T072",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／ProActEval",
+      "objectId": "proacteval",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T079",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／CoMemBench",
+      "objectId": "comembench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T084",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／AsyncTool",
+      "objectId": "asynctool",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T085",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Async-RBench",
+      "objectId": "async-rbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T087",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Switch-SWE",
+      "objectId": "switch-swe",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T090",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／InterventionBench",
+      "objectId": "interventionbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T073",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／SecondChance",
+      "objectId": "secondchance",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T092",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Agent Durability Lab",
+      "objectId": "agent-durability-lab",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T093",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Ambiguous Tool-Outcome Recovery",
+      "objectId": "ambiguous-tool-outcome-recovery",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T094",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／AgingBench",
+      "objectId": "agingbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T095",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／SentinelBench",
+      "objectId": "sentinelbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T096",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／TwinRouterBench",
+      "objectId": "twinrouterbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T097",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Code-Compression Bench",
+      "objectId": "code-compression-bench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T004",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／PersonalAgentEval ⭐",
+      "objectId": "personalagenteval",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T008",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／micro1 PersonalAgentBench ⭐",
+      "objectId": "micro1-personalagentbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T011",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Assistant Benchmark ⭐",
+      "objectId": "assistant-benchmark",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T022",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／MyPCBench",
+      "objectId": "mypcbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T023",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／PersonalWAB",
+      "objectId": "personalwab",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T024",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Persona2Web",
+      "objectId": "persona2web",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T026",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／MemoryCD",
+      "objectId": "memorycd",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T029",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／PersonaMem-v3",
+      "objectId": "personamem-v3",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T030",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／AgenticShop",
+      "objectId": "agenticshop",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T033",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／ATRBench",
+      "objectId": "atrbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T036",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／UserToolBench",
+      "objectId": "usertoolbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T037",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／AdaptArena",
+      "objectId": "adaptarena",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T039",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／AgentPrivArena",
+      "objectId": "agentprivarena",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T040",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／PersonaCUABench",
+      "objectId": "personacuabench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T041",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／MemJoin",
+      "objectId": "memjoin",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T042",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／iPrefBench",
+      "objectId": "iprefbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T076",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／τ-Rec",
+      "objectId": "tau-rec",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T031",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／OpenClaw Arena",
+      "objectId": "openclaw-arena",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T005",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／MuPPET ⭐",
+      "objectId": "muppet",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T012",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Collaborative Intelligence Benchmark ⭐",
+      "objectId": "collaborative-intelligence-benchmark",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T013",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／GroupAssistBench ⭐",
+      "objectId": "groupassistbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T015",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／DeputyBench ⭐",
+      "objectId": "deputybench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T016",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Company Agent Bench ⭐",
+      "objectId": "company-agent-bench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T017",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／CoworkerBench ⭐",
+      "objectId": "coworkerbench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T018",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／ORGWorld ⭐",
+      "objectId": "orgworld",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T020",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／TheAgentCompany",
+      "objectId": "theagentcompany",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T025",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Muses-Bench",
+      "objectId": "muses-bench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T027",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／GroupMemBench",
+      "objectId": "groupmembench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T083",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Ubuntu IRC Disentanglement",
+      "objectId": "ubuntu-irc-disentanglement",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T032",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／CI-Work",
+      "objectId": "ci-work",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T034",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／GateMem",
+      "objectId": "gatemem",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T035",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／PiSAs",
+      "objectId": "pisas",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T038",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／MAMUBench",
+      "objectId": "mamubench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T082",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／μ-Bench",
+      "objectId": "mu-bench",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T086",
+      "theme": "research-reports/super-agent-benchmark",
+      "path": "research-reports/super-agent__benchmark/plan.md",
+      "target": "benchmark／Slack Disentangled Conversations 2.0",
+      "objectId": "slack-disentangled-conversations-2-0",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T001",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／Meta Muse",
+      "objectId": "meta-muse",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T002",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／Instinct",
+      "objectId": "instinct",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T003",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／OpenAI dots",
+      "objectId": "openai-dots",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T004",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／Claude Duet",
+      "objectId": "claude-duet",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T005",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／Gemini Spark",
+      "objectId": "gemini-spark",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T006",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／Grok Bot（个人 Bot）",
+      "objectId": "grok-bot",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T007",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／蚂蚁灵光 2.0",
+      "objectId": "lingguang",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T008",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／Today AI",
+      "objectId": "today-ai",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T009",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／Hark Pro",
+      "objectId": "hark-pro",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T010",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／Poke",
+      "objectId": "poke",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T011",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／Fo（Wajo 个人版）",
+      "objectId": "wajo-fo",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T012",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／Cue by Manus",
+      "objectId": "manus-cue",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T013",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／千问 Go!",
+      "objectId": "qwen-go",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T014",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／Town（个人 Townie）",
+      "objectId": "town",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T015",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／Pally",
+      "objectId": "pally",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T016",
+      "theme": "research-reports/personal-agent",
+      "path": "research-reports/super-agent__personal-agent/plan.md",
+      "target": "product／Tomo",
+      "objectId": "tomo",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T001",
+      "theme": "research-reports/team-agent",
+      "path": "research-reports/super-agent__team-agent/plan.md",
+      "target": "product／Claude Tag",
+      "objectId": "claude-tag",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "已完成"
+    },
+    {
+      "taskId": "T002",
+      "theme": "research-reports/team-agent",
+      "path": "research-reports/super-agent__team-agent/plan.md",
+      "target": "product／千问办公 2.0 · 协作空间",
+      "objectId": "qwenwork",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T003",
+      "theme": "research-reports/team-agent",
+      "path": "research-reports/super-agent__team-agent/plan.md",
+      "target": "product／腾讯 WorkBuddy Enterprise · 项目与任务",
+      "objectId": "workbuddy-enterprise",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T004",
+      "theme": "research-reports/team-agent",
+      "path": "research-reports/super-agent__team-agent/plan.md",
+      "target": "product／飞书 aily · 企业工作伙伴",
+      "objectId": "feishu-aily-enterprise",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T005",
+      "theme": "research-reports/team-agent",
+      "path": "research-reports/super-agent__team-agent/plan.md",
+      "target": "product／百度办公搭子 Dumate 企业版",
+      "objectId": "baidu-dumate-enterprise",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T006",
+      "theme": "research-reports/team-agent",
+      "path": "research-reports/super-agent__team-agent/plan.md",
+      "target": "product／Dust Pods",
+      "objectId": "dust-pods",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T007",
+      "theme": "research-reports/team-agent",
+      "path": "research-reports/super-agent__team-agent/plan.md",
+      "target": "product／Kylon",
+      "objectId": "kylon",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T008",
+      "theme": "research-reports/team-agent",
+      "path": "research-reports/super-agent__team-agent/plan.md",
+      "target": "product／Grok Bot · Team Bots",
+      "objectId": "grok-team-bots",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T009",
+      "theme": "research-reports/team-agent",
+      "path": "research-reports/super-agent__team-agent/plan.md",
+      "target": "product／Town Teams · Background Routines",
+      "objectId": "town-teams",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T010",
+      "theme": "research-reports/team-agent",
+      "path": "research-reports/super-agent__team-agent/plan.md",
+      "target": "product／ChatGPT Workspace Agents",
+      "objectId": "chatgpt-workspace-agents",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T011",
+      "theme": "research-reports/team-agent",
+      "path": "research-reports/super-agent__team-agent/plan.md",
+      "target": "product／Asana AI Teammates",
+      "objectId": "asana-ai-teammates",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
+    },
+    {
+      "taskId": "T012",
+      "theme": "research-reports/team-agent",
+      "path": "research-reports/super-agent__team-agent/plan.md",
+      "target": "product／ClickUp Super Agents",
+      "objectId": "clickup-super-agents",
+      "plannedViews": "",
+      "plannedCategory": "",
+      "statusLabel": "待开始"
     }
   ],
   "warnings": []
