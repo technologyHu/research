@@ -2,8 +2,8 @@
 kind: research
 report_id: report-a09a845301ca4e51b17a9226a2cc2c57
 title: Codex 的事件驱动机制
-theme: harness-architecture
-target: event-driven-architecture
+theme: harness-event-driven
+target: codex
 related_themes: []
 perspectives:
 - product
@@ -16,26 +16,26 @@ items:
 status: complete
 created_at: '2026-11-18T11:29:17+08:00'
 updated_at: '2026-11-18T17:28:02+08:00'
-update:
-  added_sections: []
-  allow_files: []
-  baseline_date: 原报告未单独标注；原文日期说明保留
-  baseline_gaps: 无
-  baseline_sha256: 7381cdaa4883b7a2217df07655c8a129ef4e635e356feb9136e460275779b3f4
-  baseline_version: 3dbc6f86570ec10aaf1df2b1011912d47274622b；更早未复核记录：3dbc6f86570ec10aaf1df2b1011912d47274622b；更早未复核记录：Codex（3dbc6f86570ec10aaf1df2b1011912d47274622b）
-  files_sha256: 73da9aacc03abfec99be032f7a9d0c9264446b42b985239af16748662a8160cd
-  sections:
-  - '## 1. Codex Core 的 Submission 与 Event'
-  - '### 9.1 Core EventMsg 的生产者'
-run_id: 20261118t091454z-f57de6fc
-workflow: light
-research_digest: d2218c210ccd02daf7e6e89f3da1d9ffb212249b468d66afdd60e567153fa3f6
 created_by:
   github: technologyHu
   email: huenrui@zju.edu.cn
 updated_by:
   github: technologyHu
   email: huenrui@zju.edu.cn
+update:
+  baseline_sha256: 7381cdaa4883b7a2217df07655c8a129ef4e635e356feb9136e460275779b3f4
+  sections:
+  - '## 1. Codex Core 的 Submission 与 Event'
+  - '### 9.1 Core EventMsg 的生产者'
+  added_sections: []
+  allow_files: []
+  baseline_version: 3dbc6f86570ec10aaf1df2b1011912d47274622b；更早未复核记录：3dbc6f86570ec10aaf1df2b1011912d47274622b；更早未复核记录：Codex（3dbc6f86570ec10aaf1df2b1011912d47274622b）
+  baseline_date: 原报告未单独标注；原文日期说明保留
+  baseline_gaps: 无
+  files_sha256: 73da9aacc03abfec99be032f7a9d0c9264446b42b985239af16748662a8160cd
+run_id: 20261118t091454z-f57de6fc
+workflow: light
+research_digest: 18f9c111aa2b78daa2e651a5218ec26430064b59e84cd08e676fb27778455920
 ---
 # Codex 的事件驱动机制
 
