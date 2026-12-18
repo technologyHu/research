@@ -3,7 +3,7 @@ kind: research
 report_id: report-b46e17ec52294942a10546ef7600a9a0
 title: Codex 整体架构：客户端、Agent 核心与执行环境
 theme: harness-architecture
-target: overall-architecture
+target: codex
 related_themes: []
 perspectives:
 - product
@@ -17,6 +17,12 @@ items:
 status: complete
 created_at: '2026-11-19T09:44:24+08:00'
 updated_at: '2026-12-17T15:16:40+08:00'
+created_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
+updated_by:
+  github: technologyHu
+  email: huenrui@zju.edu.cn
 non_core_gaps:
 - item_id: codex
   question: 补充问题
@@ -42,7 +48,7 @@ update:
   files_sha256: 1e5c4e9940f1c3fecd15efe464036bccdf6ab4a1db8dcf755be60a34e6432a96
 run_id: 20261217t070805z-5afb4c30
 workflow: light
-research_digest: 7cb75628cf38d4ef48c482202f34e2f2bbe90d3aea67a7c5e0fe9873b5995be0
+research_digest: 2a35447b01fcc80fdc2cb73dfe010dd372190c368a3b42b910df5b9098dccc4b
 delivery:
   report: report.md
   extra_files:
@@ -50,12 +56,6 @@ delivery:
     reason: 历史删除受策略拒绝，原样保留
   - path: assets/codex-03-access-and-processes.fireworks.svg
     reason: 历史删除受策略拒绝，原样保留
-created_by:
-  github: technologyHu
-  email: huenrui@zju.edu.cn
-updated_by:
-  github: technologyHu
-  email: huenrui@zju.edu.cn
 ---
 # Codex 整体架构：客户端、Agent 核心与执行环境
 
