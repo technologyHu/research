@@ -3,7 +3,7 @@ window.RESEARCH_GRAPH = {
   "schemaVersion": 2,
   "repository": "technologyHu/research",
   "branch": "openjiuwen-harness",
-  "fingerprint": "29af1dd354f24d5a",
+  "fingerprint": "5e90ae2fd4307f13",
   "types": {
     "paper": "论文",
     "open-source": "开源项目",
@@ -21,12 +21,12 @@ window.RESEARCH_GRAPH = {
     "unknown": "#9aaac6"
   },
   "stats": {
-    "themes": 4,
+    "themes": 5,
     "types": 2,
     "objects": 6,
     "reports": 6
   },
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "nodes": [
     {
       "id": "theme:research-reports/agent-os",
@@ -71,12 +71,37 @@ window.RESEARCH_GRAPH = {
         "email": "huenrui@zju.edu.cn"
       },
       "createdAt": "2026-11-18",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-18",
       "color": "#b0a0ff",
       "statusLabel": "进行中",
       "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/architecture/plan.md",
-      "x": 0.79,
-      "y": 0.5
+      "x": 0.775806,
+      "y": 0.410385
+    },
+    {
+      "id": "theme:research-reports/harness-event-driven",
+      "kind": "theme",
+      "type": "theme",
+      "theme": "research-reports/harness-event-driven",
+      "label": "调研报告 · Harness / 事件驱动",
+      "displayLabel": "Harness / 事件驱动",
+      "status": "active",
+      "path": "research-reports/harness/event-driven/plan.md",
+      "createdBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "updatedBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "createdAt": "2026-12-18",
+      "updatedAt": "2026-12-18",
+      "color": "#b0a0ff",
+      "statusLabel": "进行中",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/event-driven/plan.md",
+      "x": 0.670458,
+      "y": 0.734615
     },
     {
       "id": "theme:research-reports/personal-agent",
@@ -100,8 +125,8 @@ window.RESEARCH_GRAPH = {
       "color": "#b0a0ff",
       "statusLabel": "进行中",
       "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/super-agent/personal-agent/plan.md",
-      "x": 0.5,
-      "y": 0.79
+      "x": 0.329542,
+      "y": 0.734615
     },
     {
       "id": "theme:research-reports/team-agent",
@@ -125,8 +150,8 @@ window.RESEARCH_GRAPH = {
       "color": "#b0a0ff",
       "statusLabel": "进行中",
       "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/super-agent/team-agent/plan.md",
-      "x": 0.21,
-      "y": 0.5
+      "x": 0.224194,
+      "y": 0.410385
     },
     {
       "id": "work:research-reports/agent-os:T001",
@@ -169,8 +194,8 @@ window.RESEARCH_GRAPH = {
       "themes": [
         "research-reports/agent-os"
       ],
-      "x": 0.325143,
-      "y": 0.187517
+      "x": 0.336961,
+      "y": 0.185732
     },
     {
       "id": "work:research-reports/agent-os:T002",
@@ -213,61 +238,15 @@ window.RESEARCH_GRAPH = {
       "themes": [
         "research-reports/agent-os"
       ],
-      "x": 0.358529,
-      "y": 0.281323
-    },
-    {
-      "id": "work:research-reports/harness-architecture:T001",
-      "kind": "object",
-      "type": "product",
-      "label": "以本地 openai/codex 提交 3dbc6f86570ec10aaf1df2b1011912d47274622b 追踪 turn 命令、模型流、工具与审批、客户端通知和历史恢复，并核对 Hooks、Goals 等生命周期触发点。",
-      "displayLabel": "Codex 的事件驱动机制",
-      "target": "Codex",
-      "taskId": "T001",
-      "theme": "research-reports/harness-architecture",
-      "path": "research-reports/harness/architecture/plan.md",
-      "objectId": "codex",
-      "plannedViews": "product",
-      "plannedCategories": [
-        "事件与轮次调度",
-        "状态与恢复"
-      ],
-      "plannedCategory": "事件与轮次调度、状态与恢复",
-      "status": "done",
-      "priority": "P1",
-      "runId": "20261118t091454z-f57de6fc",
-      "updatedAt": "2026-12-17",
-      "color": "#75acff",
-      "statusLabel": "已完成",
-      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/architecture/plan.md",
-      "reportIds": [
-        "report:report-a09a845301ca4e51b17a9226a2cc2c57"
-      ],
-      "pendingReportIds": [],
-      "sourceKind": "plan",
-      "perspectives": [
-        "product"
-      ],
-      "categories": [
-        "事件与轮次调度",
-        "状态与恢复"
-      ],
-      "relatedThemes": [],
-      "objectIds": [
-        "codex"
-      ],
-      "themes": [
-        "research-reports/harness-architecture"
-      ],
-      "x": 0.88,
-      "y": 0.619108
+      "x": 0.370475,
+      "y": 0.279439
     },
     {
       "id": "work:research-reports/harness-architecture:T002",
       "kind": "object",
       "type": "product",
       "label": "基于本地 openai/codex 提交 3dbc6f86570ec10aaf1df2b1011912d47274622b 与本次读取的官方文档，解释整体分层、进程边界、轮次闭环、模型通信、上下文、工具、安全与扩展；托管内部实现仅记录公开边界。",
-      "displayLabel": "Codex 整体架构：客户端、Agent 核心与执行环境",
+      "displayLabel": "codex",
       "target": "Codex",
       "taskId": "T002",
       "theme": "research-reports/harness-architecture",
@@ -283,7 +262,7 @@ window.RESEARCH_GRAPH = {
       "status": "partial",
       "priority": "P1",
       "runId": "20261217t070805z-5afb4c30",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-18",
       "color": "#75acff",
       "statusLabel": "部分完成",
       "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/architecture/plan.md",
@@ -307,8 +286,54 @@ window.RESEARCH_GRAPH = {
       "themes": [
         "research-reports/harness-architecture"
       ],
-      "x": 0.644711,
-      "y": 0.432869
+      "x": 0.641432,
+      "y": 0.348297
+    },
+    {
+      "id": "work:research-reports/harness-event-driven:T001",
+      "kind": "object",
+      "type": "product",
+      "label": "以本地 openai/codex 提交 3dbc6f86570ec10aaf1df2b1011912d47274622b 追踪 turn 命令、模型流、工具与审批、客户端通知和历史恢复，并核对 Hooks、Goals 等生命周期触发点。",
+      "displayLabel": "codex",
+      "target": "Codex",
+      "taskId": "T001",
+      "theme": "research-reports/harness-event-driven",
+      "path": "research-reports/harness/event-driven/plan.md",
+      "objectId": "codex",
+      "plannedViews": "product",
+      "plannedCategories": [
+        "事件与轮次调度",
+        "状态与恢复"
+      ],
+      "plannedCategory": "事件与轮次调度、状态与恢复",
+      "status": "done",
+      "priority": "P1",
+      "runId": "20261118t091454z-f57de6fc",
+      "updatedAt": "2026-12-18",
+      "color": "#75acff",
+      "statusLabel": "已完成",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/event-driven/plan.md",
+      "reportIds": [
+        "report:report-a09a845301ca4e51b17a9226a2cc2c57"
+      ],
+      "pendingReportIds": [],
+      "sourceKind": "plan",
+      "perspectives": [
+        "product"
+      ],
+      "categories": [
+        "事件与轮次调度",
+        "状态与恢复"
+      ],
+      "relatedThemes": [],
+      "objectIds": [
+        "codex"
+      ],
+      "themes": [
+        "research-reports/harness-event-driven"
+      ],
+      "x": 0.706169,
+      "y": 0.88
     },
     {
       "id": "work:research-reports/personal-agent:T001",
@@ -355,8 +380,8 @@ window.RESEARCH_GRAPH = {
       "themes": [
         "research-reports/personal-agent"
       ],
-      "x": 0.503447,
-      "y": 0.620962
+      "x": 0.333115,
+      "y": 0.565583
     },
     {
       "id": "work:research-reports/team-agent:T001",
@@ -403,8 +428,8 @@ window.RESEARCH_GRAPH = {
       "themes": [
         "research-reports/team-agent"
       ],
-      "x": 0.224581,
-      "y": 0.667749
+      "x": 0.239303,
+      "y": 0.578033
     }
   ],
   "edges": [
@@ -422,15 +447,15 @@ window.RESEARCH_GRAPH = {
     },
     {
       "source": "theme:research-reports/harness-architecture",
-      "target": "work:research-reports/harness-architecture:T001",
+      "target": "work:research-reports/harness-architecture:T002",
       "relation": "includes",
       "evidence": "research-reports/harness/architecture/plan.md"
     },
     {
-      "source": "theme:research-reports/harness-architecture",
-      "target": "work:research-reports/harness-architecture:T002",
+      "source": "theme:research-reports/harness-event-driven",
+      "target": "work:research-reports/harness-event-driven:T001",
       "relation": "includes",
-      "evidence": "research-reports/harness/architecture/plan.md"
+      "evidence": "research-reports/harness/event-driven/plan.md"
     },
     {
       "source": "theme:research-reports/personal-agent",
@@ -443,12 +468,6 @@ window.RESEARCH_GRAPH = {
       "target": "work:research-reports/team-agent:T001",
       "relation": "includes",
       "evidence": "research-reports/super-agent/team-agent/plan.md"
-    },
-    {
-      "source": "work:research-reports/harness-architecture:T001",
-      "target": "work:research-reports/harness-architecture:T002",
-      "relation": "depends",
-      "evidence": "research-reports/harness/architecture/plan.md · 前置任务"
     }
   ],
   "reports": [
@@ -540,17 +559,17 @@ window.RESEARCH_GRAPH = {
     {
       "id": "report:report-a09a845301ca4e51b17a9226a2cc2c57",
       "label": "Codex 的事件驱动机制",
-      "path": "research-reports/harness/architecture/codex__event-driven-architecture__20261118-172802/report.md",
-      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/architecture/codex__event-driven-architecture__20261118-172802/report.md",
+      "path": "research-reports/harness/event-driven/codex__20261118-172802/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/event-driven/codex__20261118-172802/report.md",
       "status": "review_complete",
       "statusLabel": "局部复查完成",
       "type": "product",
       "updatedAt": "2026-11-18T17:28:02+08:00",
       "createdAt": "2026-11-18T11:29:17+08:00",
-      "themeId": "harness-architecture",
+      "themeId": "harness-event-driven",
       "themePath": [
         "harness",
-        "architecture"
+        "event-driven"
       ],
       "perspectives": [
         "product"
@@ -577,14 +596,14 @@ window.RESEARCH_GRAPH = {
       },
       "associationStatus": "explicit",
       "workIds": [
-        "work:research-reports/harness-architecture:T001"
+        "work:research-reports/harness-event-driven:T001"
       ]
     },
     {
       "id": "report:report-b46e17ec52294942a10546ef7600a9a0",
       "label": "Codex 整体架构：客户端、Agent 核心与执行环境",
-      "path": "research-reports/harness/architecture/codex__overall-architecture__20261217-151640/report.md",
-      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/architecture/codex__overall-architecture__20261217-151640/report.md",
+      "path": "research-reports/harness/architecture/codex__20261217-151640/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/architecture/codex__20261217-151640/report.md",
       "status": "review_complete",
       "statusLabel": "局部复查完成",
       "type": "product",
@@ -855,12 +874,23 @@ window.RESEARCH_GRAPH = {
       "statusLabel": "进行中",
       "planPath": "research-reports/harness/architecture/plan.md",
       "reportIds": [
-        "report:report-b46e17ec52294942a10546ef7600a9a0",
+        "report:report-b46e17ec52294942a10546ef7600a9a0"
+      ],
+      "nextSteps": [
+        "系统分层与接入、事件与轮次调度、工具与执行环境：桌面具体传输、托管内部部署仍缺少公开证据；PID／IPC 端到端、资源隔离、性能、恢复和跨平台权限效果未实测。 SVG清理待完成：两份源文件删除被工具策略拒绝（blocked by policy），原文件保留，未换工具或路径绕过。"
+      ]
+    },
+    {
+      "theme": "research-reports/harness-event-driven",
+      "title": "调研报告 · Harness / 事件驱动",
+      "status": "active",
+      "statusLabel": "进行中",
+      "planPath": "research-reports/harness/event-driven/plan.md",
+      "reportIds": [
         "report:report-a09a845301ca4e51b17a9226a2cc2c57"
       ],
       "nextSteps": [
-        "事件与轮次调度、状态与恢复：过载时序与吞吐量仍待实测，托管服务内部行为超出可见源码范围。",
-        "系统分层与接入、事件与轮次调度、工具与执行环境：桌面具体传输、托管内部部署仍缺少公开证据；PID／IPC 端到端、资源隔离、性能、恢复和跨平台权限效果未实测。 SVG清理待完成：两份源文件删除被工具策略拒绝（blocked by policy），原文件保留，未换工具或路径绕过。"
+        "事件与轮次调度、状态与恢复：过载时序与吞吐量仍待实测，托管服务内部行为超出可见源码范围。"
       ]
     },
     {
@@ -1076,6 +1106,10 @@ window.RESEARCH_GRAPH = {
       "状态与恢复": "说明会话状态、历史记录和中断恢复如何衔接。",
       "工具与执行环境": "分析工具注册、调用、隔离和审批的实现。"
     },
+    "research-reports/harness-event-driven": {
+      "事件与轮次调度": "追踪请求如何启动执行轮次，以及事件怎样驱动模型、工具和客户端。",
+      "状态与恢复": "说明会话状态、历史记录和中断恢复如何衔接。"
+    },
     "research-reports/harness-ptc": {
       "PTC 方法优化": "改变工具接口、状态管理、程序校验或复用方式，能说明执行过程发生了什么变化。",
       "效果分析": "以比较调用方式、解释结果差异或检验成本估算为主要目标。只为验证自有方法做实验的论文不另加此标签。",
@@ -1177,6 +1211,14 @@ window.RESEARCH_GRAPH = {
       "path": [
         "harness",
         "architecture"
+      ],
+      "parent": "harness"
+    },
+    "harness-event-driven": {
+      "label": "Harness / 事件驱动",
+      "path": [
+        "harness",
+        "event-driven"
       ],
       "parent": "harness"
     },
@@ -2848,20 +2890,6 @@ window.RESEARCH_GRAPH = {
       "statusLabel": "待开始"
     },
     {
-      "taskId": "T001",
-      "theme": "research-reports/harness-architecture",
-      "path": "research-reports/harness/architecture/plan.md",
-      "target": "Codex",
-      "objectId": "codex",
-      "plannedViews": "product",
-      "plannedCategory": "事件与轮次调度、状态与恢复",
-      "plannedCategories": [
-        "事件与轮次调度",
-        "状态与恢复"
-      ],
-      "statusLabel": "已完成"
-    },
-    {
       "taskId": "T002",
       "theme": "research-reports/harness-architecture",
       "path": "research-reports/harness/architecture/plan.md",
@@ -2875,6 +2903,20 @@ window.RESEARCH_GRAPH = {
         "工具与执行环境"
       ],
       "statusLabel": "部分完成"
+    },
+    {
+      "taskId": "T001",
+      "theme": "research-reports/harness-event-driven",
+      "path": "research-reports/harness/event-driven/plan.md",
+      "target": "Codex",
+      "objectId": "codex",
+      "plannedViews": "product",
+      "plannedCategory": "事件与轮次调度、状态与恢复",
+      "plannedCategories": [
+        "事件与轮次调度",
+        "状态与恢复"
+      ],
+      "statusLabel": "已完成"
     },
     {
       "taskId": "T001",

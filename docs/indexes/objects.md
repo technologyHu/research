@@ -18,8 +18,8 @@
 
 | 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
 | --- | --- | --- | --- | --- | --- |
-| [Codex 整体架构：客户端、Agent 核心与执行环境](../../research-reports/harness/architecture/codex__overall-architecture__20261217-151640/report.md) | Harness / 架构设计 | 产品 | 系统分层与接入、事件与轮次调度、工具与执行环境 | 局部复查完成 | 2026-12-17 |
-| [Codex 的事件驱动机制](../../research-reports/harness/architecture/codex__event-driven-architecture__20261118-172802/report.md) | Harness / 架构设计 | 产品 | 事件与轮次调度、状态与恢复 | 局部复查完成 | 2026-11-18 |
+| [Codex 整体架构：客户端、Agent 核心与执行环境](../../research-reports/harness/architecture/codex__20261217-151640/report.md) | Harness / 架构设计 | 产品 | 系统分层与接入、事件与轮次调度、工具与执行环境 | 局部复查完成 | 2026-12-17 |
+| [Codex 的事件驱动机制](../../research-reports/harness/event-driven/codex__20261118-172802/report.md) | Harness / 事件驱动 | 产品 | 事件与轮次调度、状态与恢复 | 局部复查完成 | 2026-11-18 |
 
 ### HachimoDock（hachimodock）
 
@@ -110,8 +110,8 @@
 | ClickUp Super Agents | clickup-super-agents | [Super Agent / Team Agent · T012](../../research-reports/super-agent/team-agent/plan.md) | product | 事件响应与自动化、共享上下文、权限与审计 | 待开始 |
 | Cocoa论文 · CHI论文 · 作者全文 | cocoa | [Agent OS · T047](../../research-reports/agent-os/plan.md) | paper | 任务委派与协同执行 | 待开始 |
 | Code-Compression Bench | code-compression-bench | [Super Agent / Benchmark · T097](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 部分完成 |
-| Codex | codex | [Harness / 架构设计 · T001](../../research-reports/harness/architecture/plan.md) | product | 事件与轮次调度、状态与恢复 | 已完成 |
 | Codex | codex | [Harness / 架构设计 · T002](../../research-reports/harness/architecture/plan.md) | product | 系统分层与接入、事件与轮次调度、工具与执行环境 | 部分完成 |
+| Codex | codex | [Harness / 事件驱动 · T001](../../research-reports/harness/event-driven/plan.md) | product | 事件与轮次调度、状态与恢复 | 已完成 |
 | Collaborative Intelligence Benchmark ⭐ | collaborative-intelligence-benchmark | [Super Agent / Benchmark · T012](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Team Agent 专属 | 部分完成 |
 | CoMem（记忆控制） | comem | [Super Agent / Benchmark · T045](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | CoMemBench | comembench | [Super Agent / Benchmark · T079](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 部分完成 |

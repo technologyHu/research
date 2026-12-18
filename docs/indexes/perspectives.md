@@ -22,8 +22,8 @@
 | 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
 | --- | --- | --- | --- | --- | --- |
 | [Meta Muse 产品调研｜个人目标、周期购物与授权履约](../../research-reports/super-agent/personal-agent/meta-muse__20261217-193757/report.md) | Super Agent / Personal Agent | 产品 | 主动跟进、生活事务代办、授权与人工接手 | 部分完成 | 2026-12-17 |
-| [Codex 整体架构：客户端、Agent 核心与执行环境](../../research-reports/harness/architecture/codex__overall-architecture__20261217-151640/report.md) | Harness / 架构设计 | 产品 | 系统分层与接入、事件与轮次调度、工具与执行环境 | 局部复查完成 | 2026-12-17 |
-| [Codex 的事件驱动机制](../../research-reports/harness/architecture/codex__event-driven-architecture__20261118-172802/report.md) | Harness / 架构设计 | 产品 | 事件与轮次调度、状态与恢复 | 局部复查完成 | 2026-11-18 |
+| [Codex 整体架构：客户端、Agent 核心与执行环境](../../research-reports/harness/architecture/codex__20261217-151640/report.md) | Harness / 架构设计 | 产品 | 系统分层与接入、事件与轮次调度、工具与执行环境 | 局部复查完成 | 2026-12-17 |
+| [Codex 的事件驱动机制](../../research-reports/harness/event-driven/codex__20261118-172802/report.md) | Harness / 事件驱动 | 产品 | 事件与轮次调度、状态与恢复 | 局部复查完成 | 2026-11-18 |
 | [Claude Tag 产品调研：共享任务、组织身份与长期协作](../../research-reports/super-agent/team-agent/claude-tag__20261109-154839/report.md) | Super Agent / Team Agent | 产品 | 事件响应与自动化、共享上下文、权限与审计 | 局部复查完成 | 2026-11-09 |
 
 ## 评测（0）
