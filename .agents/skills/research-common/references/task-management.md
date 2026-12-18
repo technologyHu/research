@@ -123,7 +123,7 @@ python <skills_root>/research-common/scripts/research_task.py derive --work-dir 
 
 ## 从证据到报告
 
-报告落盘后或证据状态变化时，用 `research_task.py sync-report-note --work-dir <work_dir>` 同步Markdown 文档头。工具保留正文和人工备注，局部更新仍核对原基线和范围，并拒绝覆盖并发改动。没有变化时跳过写入。新报告尚未落盘时可用 `report-note` 预览。
+报告落盘后或证据状态变化时，用 `research_task.py sync-report-note --work-dir <work_dir>` 同步 Markdown 文档头。新建、恢复遗留任务、局部更新和 stamp-report 使用同一套当前元数据生成器；report_format 仅决定目录布局。旧同名 JSON 的兼容迁移按[文档头规范](markdown-metadata.md#文档头)保留原文件，写入或移动失败时恢复原报告。工具保留正文和人工备注，局部更新仍核对原基线和范围，并拒绝覆盖并发改动。没有变化时跳过写入。新报告尚未落盘时可用 `report-note` 预览。
 
 ```text
 python <skills_root>/research-common/scripts/research_task.py report-note --work-dir <work_dir>

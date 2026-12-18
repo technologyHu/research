@@ -127,6 +127,11 @@ def validate(meta, body):
 
 def project(context, body):
     """Publish evidence identity, not the possibly very long list of external URLs."""
+    previous, _ = split(body)
+    context = {**{key: previous[key] for key in ("perspectives", "categories", "related_themes", "source_reports") if key in previous}, **context}
+    required = {"classification", "report_id", "created_at", "updated_at"}
+    if not required <= context.keys():
+        raise ValueError("Legacy task lacks report identity; restore a dated report task before writing YAML metadata")
     cls = context["classification"]
     view = cls["type"]
     data = dict(kind="analysis" if view == "analysis" else "research",
@@ -161,6 +166,8 @@ def summary(data):
 
 def render(context, text):
     from research_update import strip_note
+    if not {"classification", "report_id", "created_at", "updated_at"} <= context.keys():
+        raise ValueError("Legacy task lacks report identity; restore a dated report task before writing YAML metadata")
     meta, body = split(text)
     if meta and not is_report(meta):
         raise ValueError("Unmanaged front matter: merge it explicitly before syncing")
@@ -172,7 +179,7 @@ def render(context, text):
     body = prefix + rest
     if not meta and rest:
         body = prefix.rstrip("\r\n") + ("\r\n" if "\r\n" in text else "\n") * 2 + rest
-    context = {**{key: meta[key] for key in ("created_by", "updated_by") if key in meta}, **context}
+    context = {**{key: meta[key] for key in ("created_by", "updated_by", "perspectives", "categories", "related_themes", "source_reports") if key in meta}, **context}
     if "created_by" in meta:
         if context.get("created_by") != meta["created_by"]:
             raise ValueError("Report creator changed")

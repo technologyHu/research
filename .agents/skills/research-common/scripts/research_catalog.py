@@ -219,6 +219,21 @@ def report_metadata_path(report):
     return Path(report).with_suffix(".meta.json")
 
 
+def uses_tree_layout(outline):
+    """Recover layout for old tasks without using a public metadata schema version."""
+    if outline.get("report_format") in (2, 3):
+        return outline["report_format"] == 3
+    try:
+        workspace = Path(outline["workspace"])
+        output = Path(outline["output_dir"])
+        entry = theme_entry(workspace, outline["theme_id"])
+        cls = outline["classification"]
+        return output == tree_directory(workspace, cls["type"], entry, cls["target"],
+                                        outline["updated_at"], outline["items"], date_separator(output.name))
+    except (KeyError, ValueError, TypeError):
+        return False
+
+
 def has_generated_report_opening(text):
     """Recognize the compact opening, including its quote paragraph separator."""
     front_matter = re.match(r"\A---[ \t]*\r?\n.*?^---[ \t]*\r?\n", text, re.S | re.M)

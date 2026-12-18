@@ -445,7 +445,10 @@ def validate(root, outline_path=None, fields_path=None):
     for path in image_files - report_images - extra_files:
         errors.append(f"Image is not embedded in a report: {path.relative_to(root)}")
     if context is not None and report in documents:
-        if outline.get("report_format") in (2, 3):
+        def legacy_context(saved):
+            additions = {"created_by", "updated_by", "perspectives", "categories", "related_themes", "source_reports", "report_format"}
+            return {key: value for key, value in context.items() if key not in additions or key in saved}
+        if report in inline or outline.get("report_format") in (2, 3):
             if report not in inline:
                 errors.append("Report needs generated YAML metadata; run sync-report-note")
             elif inline[report][0] != front.project(context, report_text):
@@ -456,7 +459,7 @@ def validate(root, outline_path=None, fields_path=None):
             if type(opening_version) is not int or not 1 <= opening_version <= OPENING_VERSION:
                 errors.append("Unknown report opening version")
                 opening_version = OPENING_VERSION
-            if saved_context != context:
+            if saved_context != legacy_context(saved_context):
                 errors.append("Report metadata is stale or disagrees with the current research")
             preamble, _ = split_preamble(report_text)
             span = note_span(preamble)
@@ -466,7 +469,8 @@ def validate(root, outline_path=None, fields_path=None):
             errors.append("Report needs generated metadata; run sync-report-note")
         else:
             try:
-                if json.loads(legacy_metadata[0]) != context:
+                saved_legacy = json.loads(legacy_metadata[0])
+                if saved_legacy != legacy_context(saved_legacy):
                     errors.append("Report summary is stale or disagrees with research completion, versions or core gaps")
             except ValueError:
                 errors.append("Report research-summary is not valid JSON")

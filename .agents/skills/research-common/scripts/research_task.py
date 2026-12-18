@@ -2,7 +2,7 @@
 """Create, find and verify owned research workspaces; never recursively delete files."""
 
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -14,7 +14,7 @@ import sys
 import tempfile
 import uuid
 
-from research_context import delivery_config, digest, light_fingerprint, render_report_note, report_context, report_context_with_inputs, report_metadata_bytes, researcher_name
+from research_context import delivery_config, digest, light_fingerprint, render_report_note, report_context, report_context_with_inputs, researcher_name
 import validate_report
 import validate_results
 import research_update
@@ -286,7 +286,11 @@ def create_task(workspace, topic, kind, depth="standard", workflow="auto", items
     if dated_existing and previous.get("theme_id") != theme_id:
         raise ValueError("Existing report must retain its registered theme identity")
     canonical_tree = not output or tuple(entry.get("path", ())) == parts[1:-1]
-    tree = (previous.get("schema_version") == 3 or front.is_current(previous) and canonical_tree) if existing_report else canonical_tree
+    tree = canonical_tree
+    if existing_report:
+        saved_layout = {**previous, "workspace": str(workspace), "output_dir": str(output), "theme_id": theme_id}
+        tree = (previous.get("schema_version") == 3 or front.is_current(previous) and canonical_tree
+                or dated_existing and catalog.uses_tree_layout(saved_layout))
     if tree and existing_report and not items:
         parsed = [parse_item(i["id"] + "=" + i["name"], category) for i in previous["items"]]
     if tree and existing_report and {i["id"] for i in parsed} != {i["id"] for i in previous["items"]}:
@@ -604,50 +608,51 @@ def apply_update(work_dir, replacements):
     return {"updated": True, "report": str(report), "scope": outline["update"]["sections"] + outline["update"]["added_sections"], "note": "Run verify after reviewing the updated prose and citations."}
 
 
-def replace_report(path, outline, report, content, previous, context):
+def replace_report(path, outline, report, content, previous, context, *, locked=False):
     """Write the checked Markdown and its metadata without losing a concurrent edit."""
-    from research_revision import write_atomic
+    from research_revision import write_atomic, move_directory
     root = Path(outline["output_dir"])
     metadata = catalog.report_metadata_path(report)
-    inline = outline.get("report_format") in (2, 3)
-    encoded = None if inline else report_metadata_bytes(context)
-    with delivery_lock(root, Path(outline["workspace"])):
+    with nullcontext() if locked else delivery_lock(root, Path(outline["workspace"])):
         no_links(report, root)
         no_links(metadata, root)
         if research_update.sha(report) != previous:
             raise ValueError("Report changed while composing the update; inspect concurrent edits before retrying")
         original = report.read_bytes()
-        if inline:
-            if metadata.exists():
+        old_metadata = metadata.read_bytes() if metadata.exists() else None
+        if old_metadata is not None:
+            original_meta, _ = front.split(original.decode("utf-8-sig"))
+            if front.is_report(original_meta):
                 raise ValueError("Remove the duplicate sidecar only after checking its contents")
-            content = front.render(context, content.lstrip("\ufeff"))
+            saved = catalog.report_summary(report)
+            if any(saved.get(key) not in (None, context.get(key)) for key in ("report_id", "created_at")):
+                raise ValueError("Legacy sidecar belongs to a different report identity")
+        content = front.render(context, content.lstrip("\ufeff"))
         changed = content.encode("utf-8") != original
-        metadata_changed = not inline and (not metadata.exists() or metadata.read_bytes() != encoded)
+        metadata_changed = old_metadata is not None
         if not changed and not metadata_changed:
             return False
-        temporary = None
         scratch = report.parent
         if outline.get("path_mode") == MODE:
             scratch = path / "scratch" if changed else path
         scratch.mkdir(exist_ok=True)
+        backup = None
         try:
             if changed:
-                with tempfile.NamedTemporaryFile(mode="wb", prefix=".research-update-", dir=scratch, delete=False) as stream:
-                    temporary = Path(stream.name)
-                    stream.write(content.encode("utf-8"))
                 if research_update.sha(report) != previous:
                     raise ValueError("Report changed while composing the update; inspect concurrent edits before retrying")
-                temporary.replace(report)
-                temporary = None
+                write_atomic(report, content.encode("utf-8"), staging_dir=scratch)
             if metadata_changed:
-                write_atomic(metadata, encoded, staging_dir=scratch)
+                if metadata.read_bytes() != old_metadata:
+                    raise ValueError("Legacy metadata changed during migration")
+                backup = path / "scratch" / "legacy-metadata" / (uuid.uuid4().hex + "-" + metadata.name)
+                move_directory(metadata, backup, Path(outline["workspace"]))
         except Exception:
-            if changed and temporary is None and report.read_bytes() != original:
+            if changed and report.read_bytes() != original:
                 write_atomic(report, original, staging_dir=scratch)
+            if backup is not None and backup.is_file() and not metadata.exists():
+                move_directory(backup, metadata, Path(outline["workspace"]))
             raise
-        finally:
-            if temporary is not None:
-                temporary.unlink(missing_ok=True)
         return changed or metadata_changed
 
 
@@ -660,7 +665,7 @@ def sync_report_note(work_dir):
     raw = report.read_bytes()
     original = raw.decode("utf-8-sig")
     context = report_context(path / "outline.json")
-    content = original if outline.get("report_format") in (2, 3) else research_update.with_report_note(original, render_report_note(context))
+    content = original
     errors = research_update.check_update(outline, content)
     if errors:
         raise ValueError("; ".join(errors))
@@ -931,17 +936,14 @@ def main():
                 result = articles.archive(outline, args.id, args.citation, args.image, args.exception, args.replace)
             result["manifest"] = str(path / "articles.json")
         elif args.command == "report-note":
-            path, _, _ = open_task(args.work_dir)
+            path, _, outline = open_task(args.work_dir)
             context = report_context(path / "outline.json")
             if "researcher" in context:
                 researcher_name(context["researcher"])
-            if "perspectives" in context:
-                report = path.parent.parent / context["delivery"]["report"]
-                body = report.read_text(encoding="utf-8-sig") if report.exists() else "# " + open_task(path)[2]["topic"]
-                preview = front.render(context, body)
-                print(front.FRONT.match(preview)[0].rstrip())
-            else:
-                print(render_report_note(context))
+            report = Path(outline["output_dir"]) / context["delivery"]["report"]
+            body = report.read_text(encoding="utf-8-sig") if report.exists() else "# " + outline["topic"]
+            preview = front.render(context, body)
+            print(front.FRONT.match(preview)[0].rstrip())
             return 0
         elif args.command == "sync-report-note":
             result = sync_report_note(args.work_dir)

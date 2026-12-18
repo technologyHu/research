@@ -150,7 +150,7 @@ def _stamp_report(work_dir, at=None):
         raise ValueError("Report revision time cannot move backwards")
     entry = catalog.theme_entry(workspace, outline["theme_id"])
     kind = outline["classification"]["type"]
-    if outline.get("report_format") == 3:
+    if catalog.uses_tree_layout(outline):
         theme_slug = entry["directory"]
         new = catalog.tree_directory(workspace, kind, entry, outline["classification"]["target"], moment,
                                      outline["items"], catalog.date_separator(old.name))
@@ -225,20 +225,13 @@ def _stamp_report(work_dir, at=None):
             written.append((file, target))
             write_atomic(target, content)
         new_work = new / path.relative_to(old)
+        updated_outline = task.open_task(new_work)[2]
         context = task.report_context(new_work / "outline.json")
         target = new / report_name
         content = target.read_text(encoding="utf-8-sig")
-        from research_context import report_metadata_bytes
-        from research_update import with_report_note
         metadata = catalog.report_metadata_path(target)
         task.no_links(metadata, workspace)
-        if outline.get("report_format") in (2, 3):
-            from report_frontmatter import render
-            write_atomic(target, render(context, content).encode("utf-8"))
-        else:
-            content = with_report_note(content, task.render_report_note(context))
-            write_atomic(target, content.encode("utf-8"))
-            write_atomic(metadata, report_metadata_bytes(context))
+        task.replace_report(new_work, updated_outline, target, content, task.research_update.sha(target), context, locked=True)
     except Exception:
         for file, target in reversed(written):
             if target.read_bytes() != originals[file]:

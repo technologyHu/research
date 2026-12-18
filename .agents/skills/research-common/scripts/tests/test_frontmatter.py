@@ -64,7 +64,6 @@ class ReportFrontMatter(unittest.TestCase):
         path = self.workspace / "research-reports/harness/example/plan.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("""---
-schema_version: 3
 kind: research-plan
 theme: harness-example
 ---

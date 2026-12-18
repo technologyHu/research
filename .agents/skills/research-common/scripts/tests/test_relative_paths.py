@@ -67,14 +67,14 @@ class RelativePaths(unittest.TestCase):
     def test_update_temporary_file_is_inside_the_same_task(self):
         path, _, _ = self.write_report(self.create())
         task.begin_update(path, ["## 分析"])
-        real = task.tempfile.NamedTemporaryFile
+        real = task.tempfile.mkstemp
         seen = []
 
         def inspect(*args, **kwargs):
             seen.append(Path(kwargs["dir"]))
             return real(*args, **kwargs)
 
-        with patch.object(task.tempfile, "NamedTemporaryFile", side_effect=inspect):
+        with patch.object(task.tempfile, "mkstemp", side_effect=inspect):
             task.apply_update(path, {"## 分析": "## 分析\n\n[资料](https://example.org/original)支持本次结论。"})
         self.assertEqual(seen, [path / "scratch"])
         self.assertEqual(list((path / "scratch").iterdir()), [])

@@ -290,9 +290,9 @@ class CatalogAndRevision(unittest.TestCase):
                 atomic = revision.write_atomic
                 injected, report_writes = False, 0
 
-                def interrupt(target, content):
+                def interrupt(target, content, **kwargs):
                     nonlocal injected, report_writes
-                    atomic(target, content)
+                    atomic(target, content, **kwargs)
                     if target.name == "report.md":
                         report_writes += 1
                     chosen = target.name == "outline.json" if failure == "outline" else target.name == "report.md" and report_writes == 2

@@ -149,8 +149,12 @@ class ClassificationAndCleanup(unittest.TestCase):
         legacy.mkdir(parents=True)
         (legacy / "report.md").write_text("# Existing report\n", encoding="utf-8")
         job = self.create(items=["example=示例论文"], theme="agent-memory", output="reports/legacy-location")
-        path, outline, report = self.write_report(job)
+        path, outline = self.populate(job)
+        report = legacy / "report.md"
         before = report.read_bytes()
+        with self.assertRaisesRegex(ValueError, "lacks report identity"):
+            task.sync_report_note(path)
+        self.assertFalse(task.catalog.report_metadata_path(report).exists())
         child = task.derive_task(path)
         self.assertEqual(child["output_dir"], outline["output_dir"])
         self.assertEqual(child["classification"], job["classification"])

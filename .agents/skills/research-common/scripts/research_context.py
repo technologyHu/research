@@ -252,8 +252,13 @@ def report_context_with_inputs(outline_path, fields_path=None):
     report = Path(outline["output_dir"]) / delivery["report"]
     if report.is_file():
         previous, _ = front.split(report.read_text(encoding="utf-8-sig"))
+        if not front.is_report(previous) and report_metadata_path(report).is_file():
+            from research_catalog import report_summary as saved_report_summary
+            previous = saved_report_summary(report)
     attribution = {key: outline.get(key, previous.get(key)) for key in ("created_by", "updated_by")
                    if key in outline or key in previous}
+    if "created_by" not in attribution and any(key in previous for key in ("created_by", "updated_by", "researcher")):
+        attribution["created_by"] = front.people(previous)["created_by"]
     context.update(front.people({**context, **attribution}))
     if update is not None:
         context["update"] = update
@@ -274,10 +279,13 @@ def report_context_with_inputs(outline_path, fields_path=None):
             if source["url"] in source_urls and (source["url"], source["accessed_at"]) in current_sources:
                 inherited.append(source)
         context["derived_from"] = {"run_id": origin["run_id"], "sources": inherited}
-    if outline.get("report_format") in (2, 3):
-        context["report_format"] = outline["report_format"]
-        for key in ("perspectives", "categories", "related_themes"):
-            context[key] = outline[key]
+    if outline.get("directory_layout") == "dated-flat":
+        if outline.get("report_format") in (2, 3):
+            context["report_format"] = outline["report_format"]
+        defaults = {"perspectives": [] if outline["object_type"] == "analysis" else [outline["classification"]["type"]],
+                    "categories": [], "related_themes": []}
+        for key, default in defaults.items():
+            context[key] = outline.get(key, previous.get(key, default))
         if outline["object_type"] == "analysis":
             from research_catalog import report_summary
             from research_paths import repo_report_path
@@ -392,6 +400,7 @@ def render_report_note(context, version=OPENING_VERSION):
 
 
 def report_metadata_bytes(context):
+    """Encode historical sidecar fixtures; public report writers use front.render."""
     if "researcher" in context:
         researcher_name(context["researcher"])
     metadata = {**context, "opening_version": OPENING_VERSION}

@@ -10,12 +10,13 @@ import unittest
 import test_task_workflow as fixtures
 from test_task_workflow import context, task, results, reports, SOURCE
 import research_update as updates
+import report_frontmatter as front
 
 
 class UpdateAndConflictChecks(unittest.TestCase):
     setUp = fixtures.TaskWorkflow.setUp
     def create(self, **kwargs):
-        # Replay pre-v2 outlines to keep the legacy opening upgrade tests meaningful.
+        # Exercise retained tasks that predate explicit report layout/label fields.
         job = fixtures.TaskWorkflow.create(self, **kwargs)
         path, _, config = task.open_task(job["work_dir"])
         for key in ("report_format", "report_revision", "perspectives", "categories", "related_themes"):
@@ -47,13 +48,14 @@ class UpdateAndConflictChecks(unittest.TestCase):
         checked = task.verify_task(path)
         text = report.read_text(encoding="utf-8")
         self.assertTrue(checked["verified"])
-        self.assertIn("> 调研状态：局部复查完成", text)
+        self.assertEqual(front.split(text)[0]["status"], "complete")
+        self.assertEqual(front.split(text)[0]["update"]["sections"], ["## 分析"])
         self.assertNotIn("> 调研状态：完整", text)
         self.assertNotIn("> 本次更新：", text)
         self.assertIn("原章节使用 v1，资料日期 2025-01-02。", text)
         self.assertNotIn("未复核部分原缺口", text)
         self.assertNotIn("<!-- research-summary", text)
-        self.assertIn("> 采用版本：示例调研（v2）", text)
+        self.assertEqual(context.report_context(path / "outline.json")["items"][0]["version"], "v2")
         summary = task.catalog.report_summary(report)
         self.assertIn("核心适用边界是什么？：附录未公开", summary["update"]["baseline_gaps"])
         self.assertEqual(summary["update"]["baseline_version"], "示例调研（v1）")
@@ -66,7 +68,7 @@ class UpdateAndConflictChecks(unittest.TestCase):
         path, outline, report = self.prepare_update()
         task.apply_update(path, {"## 分析": "## 分析\n\n[本次依据](https://example.org/original)\n\n> 调研状态：章节内引用的旧状态\n"})
         before = report.read_text(encoding="utf-8")
-        report.write_text(before.replace("> 调研状态：局部复查完成", "> 调研状态：过期摘要", 1), encoding="utf-8")
+        report.write_text(before.replace("status: complete", "status: partial", 1), encoding="utf-8")
         command = [sys.executable, "-X", "utf8", "-B", str(Path(task.__file__).resolve()), "sync-report-note", "--work-dir", str(path)]
         completed = subprocess.run(command, cwd=self.workspace, text=True, encoding="utf-8", capture_output=True)
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
@@ -86,19 +88,19 @@ class UpdateAndConflictChecks(unittest.TestCase):
         path, _, report = self.prepare_update(light=True)
         task.apply_update(path, {"## 分析": "## 分析\n\n简短复查：[依据](https://example.org/original)。"})
         self.assertTrue(task.verify_task(path)["verified"])
-        self.assertIn("> 调研状态：局部复查完成", report.read_text(encoding="utf-8"))
+        self.assertEqual(front.split(report.read_text(encoding="utf-8"))[0]["status"], "complete")
 
     def test_sync_note_preserves_preamble_quotes_and_report_encoding(self):
         path, _, report = self.write_report(self.create())
         intro = "示例引用\n\n> 调研状态：外部原文\n\n```text\n> 核心缺口：代码示例\n```\n\n"
         expected = report.read_text(encoding="utf-8").replace("## 分析", intro + "## 分析", 1)
-        stale = expected.replace("> 调研状态：完整", "> 调研状态：过期摘要", 1)
+        stale = expected.replace("status: complete", "status: partial", 1)
         report.write_bytes(stale.replace("\n", "\r\n").encode("utf-8-sig"))
         self.assertTrue(task.sync_report_note(path)["updated"])
-        self.assertEqual(report.read_bytes(), expected.replace("\n", "\r\n").encode("utf-8-sig"))
+        self.assertEqual(report.read_bytes(), expected.replace("\n", "\r\n").encode("utf-8"))
         self.assertFalse(task.sync_report_note(path)["updated"])
 
-    def test_sync_migrates_legacy_opening_to_one_visible_note(self):
+    def test_sync_migrates_legacy_opening_to_yaml(self):
         path, outline = self.populate(self.create(), partial=True)
         report = Path(outline["output_dir"]) / "report.md"
         summary = context.report_context(path / "outline.json")
@@ -109,9 +111,9 @@ class UpdateAndConflictChecks(unittest.TestCase):
         self.assertTrue(task.sync_report_note(path)["updated"])
         text = report.read_text(encoding="utf-8")
         self.assertNotIn("<!-- research-summary", text)
-        self.assertEqual(text.count("> 调研状态："), 1)
+        self.assertEqual(text.count("> 调研状态："), 0)
         self.assertTrue(text.endswith(body))
-        self.assertEqual(task.catalog.report_summary(report), {**summary, "opening_version": context.OPENING_VERSION})
+        self.assertEqual(task.catalog.report_summary(report), front.summary(front.project(summary, text)))
         self.assertTrue(task.verify_task(path)["verified"])
 
     def test_previous_compact_opening_verifies_and_can_upgrade(self):
@@ -124,9 +126,12 @@ class UpdateAndConflictChecks(unittest.TestCase):
         self.assertTrue(task.verify_task(path)["verified"])
         self.assertTrue(task.sync_report_note(path)["updated"])
         text = report.read_text(encoding="utf-8")
-        self.assertIn("> 调研人：调研员甲", text)
-        self.assertIn("> 调研时间：2026-11-08 12:00:00（北京时间）", text)
-        self.assertIn("> 主要待确认事项：核心适用边界是什么", text)
+        meta, _ = front.split(text)
+        self.assertIsNone(meta["created_by"]["github"])
+        self.assertEqual(meta["created_at"], "2026-11-08T12:00:00+08:00")
+        self.assertEqual(meta["core_gaps"][0]["question"], "核心适用边界是什么？")
+        backup = next((path / "scratch/legacy-metadata").glob("*.meta.json"))
+        self.assertEqual(json.loads(backup.read_text(encoding="utf-8"))["researcher"], "调研员甲")
         self.assertTrue(task.verify_task(path)["verified"])
 
     def test_new_section_can_be_added_without_rewriting_old_sections(self):
@@ -142,11 +147,13 @@ class UpdateAndConflictChecks(unittest.TestCase):
         summary = context.report_context(path / "outline.json")
         old_note = context.render_report_note(summary, 2)
         self.assertIn("> 调研状态：完整", old_note)
-        report.write_text(updates.with_report_note(current, old_note), encoding="utf-8")
+        report.write_text(updates.with_report_note(front.split(current)[1], old_note), encoding="utf-8")
         task.catalog.report_metadata_path(report).write_text(json.dumps({**summary, "opening_version": 2}), encoding="utf-8")
         self.assertTrue(task.verify_task(path)["verified"])
         self.assertTrue(task.sync_report_note(path)["updated"])
-        self.assertEqual(report.read_text(encoding="utf-8"), current)
+        restored = report.read_text(encoding="utf-8")
+        self.assertEqual(front.split(restored)[0], front.split(current)[0])
+        self.assertEqual(updates.skeleton(restored, []), updates.skeleton(current, []))
         self.assertTrue(task.verify_task(path)["verified"])
 
     def test_intro_only_update_protects_title_and_body(self):
@@ -161,8 +168,8 @@ class UpdateAndConflictChecks(unittest.TestCase):
         self.assertTrue(task.verify_task(path)["verified"])
         self.assertEqual(updates.split_preamble(text)[1], updates.split_preamble(original)[1])
         self.assertIn("资料分别在 11 月 8 日和 9 日查阅。", text)
-        self.assertIn("> 调研状态：局部复查完成", text)
-        self.assertNotIn(updates.INTRO, text)
+        self.assertEqual(front.split(text)[0]["status"], "complete")
+        self.assertNotIn(updates.INTRO, front.split(text)[1])
         self.assertTrue(updates.check_update(outline, text.replace("# 示例调研报告", "# 改过的标题")))
         self.assertTrue(updates.check_update(outline, text.replace("解释主要机制", "改写机制")))
 
@@ -223,7 +230,7 @@ class UpdateAndConflictChecks(unittest.TestCase):
         task.apply_update(path2, {"## 分析": "## 分析\n\n[再次复查](https://example.org/original)"})
         self.assertTrue(task.verify_task(path2)["verified"])
         text = report.read_text(encoding="utf-8")
-        self.assertNotIn("更早记录", text)
+        self.assertNotIn("更早记录", front.split(text)[1])
         update = task.catalog.report_summary(report)["update"]
         self.assertIn("更早记录：核心适用边界是什么？：附录未公开", update["baseline_gaps"])
         self.assertEqual(update["baseline_date"], "2025-01-02")

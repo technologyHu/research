@@ -172,7 +172,8 @@ def checked_paths(outline):
             created, updated = (datetime.fromisoformat(outline[key]) for key in ("created_at", "updated_at"))
             if created.tzinfo is None or updated.tzinfo is None or updated < created:
                 raise ValueError("Report timestamps must be timezone-aware and ordered")
-            if outline.get("report_format") == 3:
+            from research_catalog import uses_tree_layout
+            if uses_tree_layout(outline):
                 expected = tree_directory(workspace, classification["type"], entry, classification["target"],
                                           outline["updated_at"], outline["items"], date_separator(output.name))
             else:
