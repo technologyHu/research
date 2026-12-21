@@ -9,10 +9,11 @@ created_by:
   github: technologyHu
   email: huenrui@zju.edu.cn
 updated_by:
-  github: technologyHu
-  email: huenrui@zju.edu.cn
+  github: null
+  email: yangzequ1@huawei.com
 changes:
   - "2026-12-21 按用户要求将 T001 任务状态标记为完成（done），保留历史 v1.0 缺口记录；报告本身仍为 partial。"
+  - "2026-12-21 T006（The Bitter Lesson of Tool Calling）阶段交付（partial），已完成全文精读、表 2–6 复算与方法/一致性审计；保留样本 ID 清单与评测 harness 未公开缺口。"
   - "2026-12-21 补充 T001 正式成果关联，用于知识星图与索引同步，研究状态和缺口不变。"
   - "2026-12-21 审批模式生效后完成 I-PTC 两个临时任务目录清理，删除356文件；正式成果保留并通过文件与链接检查。"
   - "2026-12-21 用户授权清理 I-PTC 临时资料；两任务通过清理检查，但删除命令被工具策略拒绝，尚有残留。正式报告与 partial 缺口保留。"
@@ -54,7 +55,7 @@ changes:
 | ID | 优先级 | 研究对象（研究工作） | 计划调研视角 | 工作分类 | 选取依据与调研目标 | 交付与验收 | 缺口与下一步 | 状态 | 对象 ID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T001 | P0 | [I-PTC](https://arxiv.org/abs/2611.01446) | paper、open-source、benchmark | PTC 方法优化、Benchmark | 同一基准覆盖传统调用、无状态 PTC 和有状态 I-PTC，适合分辨不同机制的作用。 | 分解持久状态、按需查看接口和文档修正的贡献。对 PTC-Bench 的单轮、多轮、错误恢复三类任务各举一例，说明判分、第二轮调用量和故障恢复指标。 | 已重构[有状态程序化工具调用与 PTC-Bench 报告](i-ptc__20261218-165946/report.md)，覆盖方法过程、固定commit源码映射、三个官方任务的手写运行案例、主表/子集/全组合消融/外部基准/成本分析。Qwen 71.8%（完整）与77.8%（Raw）是配置差异，纠正旧报告冲突判断。剩余缺口：取得论文历史v1.0快照、逐任务答案/验证器/Token修订与原始运行配置；当前单次上传且无tag/release，不能严格还原原论文。 | done | i-ptc |
-| T006 | P0 | [The Bitter Lesson of Tool Calling](https://arxiv.org/abs/2608.06370) | paper | 效果分析 | 14 个模型的对照可用于判断不同模型、不同调用结构下的收益是否一致。 | 分列 JSON 调用与 PTC 的总体和分项表现，说明串联、并行及上下文干扰实验各自的样本来源，并列出 PTC 落后的情形。 | 核对 BFCL v4 主实验的 309 条样本如何抽取，区分主实验与额外构造的并行样本。 | planned | bitter-lesson-of-tool-calling |
+| T006 | P0 | [The Bitter Lesson of Tool Calling](https://arxiv.org/abs/2608.06370) | paper | 效果分析 | 14 个模型的对照可用于判断不同模型、不同调用结构下的收益是否一致。 | 分列 JSON 调用与 PTC 的总体和分项表现，说明串联、并行及上下文干扰实验各自的样本来源，并列出 PTC 落后的情形。 | 已交付[14 模型 JSON 与 PTC 对照报告](bitter-lesson-of-tool-calling__20261221-202919/report.md)，覆盖表 1–6 全量复算、四套样本口径、PTC 落后情形及五项一致性审计（表 6 并行类目重复、GPT-5.4-mini 日期矛盾、18.8% 无分链长表、Context Rot 反弹归因、`execute` 命名不一致）。剩余缺口：承诺随 harness 发布的完整 entry ID 清单、随机种子、合成并行语料/干扰池及评测代码仓库均未公开，无法核验 309 条抽样与实现映射。 | partial | bitter-lesson-of-tool-calling |
 | T008 | P0 | [Six Pitfalls in Measuring the Cost of Coding Agents](https://arxiv.org/abs/2612.15434) | paper | 效果分析 | 同时考察缓存计费和成功率，可识别节省 Token 却增加实际成本的情形。 | 列出六类计量偏差及控制办法。用同一组公开数据对照每次任务成本与每个成功任务成本，注明缓存、定价及失败任务的处理方式。 | 查计费记录和两套任务集的结果，追踪至少一例成本结论反转的原因。 | planned | six-pitfalls |
 | T002 | P1 | [Beyond Plain MCP](https://arxiv.org/abs/2611.19123) | paper | PTC 方法优化、效果分析 | 在大型工具目录下，可单独考察 Code Mode 及返回结构提示对工具使用的影响。 | 仅比较原生 MCP 与无路由器的 Code Mode，按模型和工具规模记录任务得分、Token 与延迟。标明返回结构提示实验的样本范围。 | 核对无路由器实验配置，区分预注册测试和开发集探索，排除微调路由器的结果。 | planned | beyond-plain-mcp |
 | T003 | P1 | [Deploying Programmatic Tool Calling for Large-Scale Agentic Systems](https://aclanthology.org/2026.emnlp-industry.78/) | paper | PTC 方法优化、工程实践 | 生产部署同时提供程序校验机制和上线前后数据，能检验实验室结论的适用范围。 | 逐层说明三层抽象语法树（AST）校验能发现和遗漏的错误。核对 19 个 Agent 的配对统计，区分回答率、正确率和脚本执行成功率。 | 查明 26,528 次调用的统计范围、流量分布与同期改动，明确观察性对照的归因限制。 | planned | deploying-ptc |
@@ -73,6 +74,7 @@ changes:
 ## 成果索引
 
 - T001：[I-PTC：有状态程序化工具调用、实现链路与 PTC-Bench](i-ptc__20261218-165946/report.md)
+- T006：[The Bitter Lesson of Tool Calling：14 个模型上的 JSON 与 PTC 对照分析](bitter-lesson-of-tool-calling__20261221-202919/report.md)
 
 ## 执行记录
 
@@ -89,5 +91,9 @@ changes:
 - 2026-12-21：追查清理拒绝原因。当前会话日志确认 `approval_policy=Never`；本地 Codex 的 Windows 命令检查将 `Remove-Item -Force` 判为危险命令，exec_policy 在 Never 模式下将其拒绝，可解释上次启动前拦截。用户规则文件仅有 allow 条目，未找到针对 I-PTC 的禁止规则。只读属性检查发现旧任务克隆中 `.git` 为隐藏目录、三个 pack 文件为只读；当前任务没有隐藏／只读／系统／链接项。正式报告、引用与图片哈希仍与有效回执一致。尚未重试删除或变更执行策略，等待可审批执行模式或用户手动处理；两任务残留及原研究缺口保持如实记录。
 
 - 2026-12-21：用户切换审批模式并再次明确清理范围后，经执行审批完成清理。重新核对路径、链接属性及两个 cleanup-plan 的 plan_id，先删除旧任务 `20261218t035246z-247eacc5`，再删除当前任务 `20261218t071603z-debabc01`；共删除356文件、15,102,675字节，两个任务目录均已不存在。删除前后正式报告、引用资料、四张图片及计划共7个文件的哈希一致；本条仅补记清理结果。独立文件检查通过（2份Markdown、4张图片、61个链接），不宣称工作证据清理后重新完成研究一致性校验。正式成果和本计划保留，T001 partial及历史v1.0缺口不变；后续补查需按保留的版本与来源重建执行资料。本轮未提交或推送。
+
+- 2026-12-21：开始 T006（The Bitter Lesson of Tool Calling），run_id `20261221t115733z-b16503b7`，报告 ID `report-c31af20018944a19b1c3f8e9a4290daf`，视角 `paper`，工作分类 `效果分析`。沿用原验收要求，无前置依赖，主题核心问题仍为空。
+
+- 2026-12-21：T006 阶段交付，报告目录 `bitter-lesson-of-tool-calling__20261221-202919/`，报告 ID `report-c31af20018944a19b1c3f8e9a4290daf`，run_id `20261221t115733z-b16503b7`。采用 `arXiv:2608.06370` v1（2026-08-06）HTML/abs，未调用模型复跑。11 项字段中 9 项完成（`confirmed`/`inferred`）、2 项核心未知（`evidence-sampling`、`implementation`，因论文声称随 harness 发布的 entry ID 清单、随机种子、合成语料及代码仓库均未公开）。已完成表 2–6 算术复算、润色快照检查（`changed_protected_content: {}`）、`stamp-report` 与 `verify`（`verified: true`，`completion: partial`，`research_digest: d7526ff6117c8ff3addc92bad43c40347cf2684c8f35285f51c365869c2408f1`）。关键审计发现：14 模型主集宏均值 PTC 76.96% < JSON 78.64%；表 6 并行配对行数值完全重复；§4.1 对 GPT-5.4-mini 发布时间线自相矛盾；§1 宣称链长 ≥12 差距 18.8% 但无分链长表；Context Rot PTC +5.5pp 主要由 3 个 `\n` 失败模型反弹拉动（剔除后仅 +0.57pp，Flood 绝对值 8/14 仍是 JSON 更高）。未提交、未推送、未重建图谱；临时目录 `.tmp/20261221t115733z-b16503b7` 待确认清理。
 
 - 2026-12-21：按用户明确要求，将 T001 任务状态由 partial 改为 done，缺口说明保留作为已知限制记录；报告自身状态仍为 partial，未修改研究成果内容。
