@@ -22,6 +22,8 @@ description: 把已有证据组织成中文调研报告或分析洞察报告，�
    关联主题时，成稿及正式回写前按 [范围快照对照](../research-common/references/theme-planning.md#本次执行范围快照与回写前对照) 核对当前问题和验收；实质变化先同步配置、复核受影响证据，旧范围 verify 不作为新目标完成依据。无关任务／排序变化不要求重查，正式回写保留起始／当前修订及对照结论。
    同时按 [依赖规则](../research-common/references/theme-planning.md#依赖的满足失效与复核) 核对 hard 条件及已接受的成果／版本；前置 done 不替代该检查，前置 partial 的片段仅在满足既定条件时采用。未解决的依赖在部分报告中明确披露，不回写 done；证据与部分报告仍按原完成度规则处理。
 3. 按 outline.delivery.report 起草主 Markdown，默认 report.md；局部更新先把选定章节草稿写到当前任务 scratch/sections.json，暂不 apply-update。partial 明确为部分报告，保留核心缺口及其影响；blocked 继续补查或说明阻碍，不宣称完成。正文真正引用证据，冲突各方保留条件、依据与处理理由。
+   含论文视角时，先按 [论文内容展开要求](../research-paper/references/report-template.md#内容展开要求) 与 [检查清单](../research-paper/references/checklist.md) 审查方法过程、适用的代码映射、案例及实验综合。不能由简短字段概括扩写出缺少证据的正文，也不能只因存在 partial 缺口省去可完成的分析；缺证交回取证阶段。正文以解释研究对象为主，任务指纹、校验操作等记录保留在元数据或临时资料，实际验证及影响判断的限制简明交代。
+   其他类型按各自模板与清单审查：开源项目能否沿用例追到关键实现与结果，产品能否解释任务、机制及价值证据，评测能否解释从任务到判分和汇总的过程。含 benchmark 视角时，按 [数据获取要求](../research-benchmark/references/report-template.md#数据获取与下载入口) 核对正文中的数据集下载／获取链接，论文附带基准与比较报告同样适用。比较报告按 [同类型比较](../research-common/references/routing.md#同类型比较的内容要求) 解释差异及条件，不能只展示并排表格。内容缺证先返回取证；既有结构、完成度和文件校验继续执行，不以增加章节或通过 verify 代替内容审查。
    核对 [本地参考资料的覆盖](../research-common/references/routing.md#用户指定的本地参考资料)，按 [链路验证规则](../research-common/references/evidence-policy.md#按链路记录验证) 写清实际验证及边界。新绘图按 [配图能力条件](../research-common/references/writing-policy.md#图表与代码) 和 [配图复核规则](../research-common/references/writing-policy.md#自绘技术图) 执行，确需静态技术图时调用 [draw-diagram](../draw-diagram/SKILL.md)。局部更新沿用获准修改的章节与附件范围。
 4. 按 [报告语言润色](../research-common/references/writing-policy.md#报告语言润色) 用 research_polish.py snapshot 保存润色前副本，读取项目内 [humanizer](../humanizer/SKILL.md) 并以 embedded 模式润色草稿，再用 check 检查受保护内容并人工阅读 diff。保持技术报告的客观语气、事实和引用；发现误改先修复，不覆盖快照来接受差异。只保存最终文本，中间资料留在任务 scratch/。
    按 [图文复核规则](../research-common/references/writing-policy.md#自绘技术图) 对照 diff 复核受影响的图；技术内容改变时返回成稿，不作为纯润色放行。
@@ -30,7 +32,7 @@ description: 把已有证据组织成中文调研报告或分析洞察报告，�
    自绘图按 [保存规则](../research-common/references/delivery-policy.md#自绘图的保存) 归档并检查最终嵌入效果。
 6. 按 [报告开头](../research-common/references/writing-policy.md#报告开头) 核对文档头。初稿可用 `report-note` 预览，落盘后运行 `research_task.py sync-report-note --work-dir <work_dir>`，由工具同步 Markdown 文档头。沿用来源及原日期保留在元数据中，来源和证据限制在正文交代。核对事实、限定条件和引用位置，按修订规则执行 `stamp-report`，再用返回的工作目录运行 `verify`。后续改动需重新校验。`verify` 只写临时回执，检查报告与任务是否一致。
    报告 verify 不替代绘图检查和视觉复核；按 [配图验收规则](../research-common/references/writing-policy.md#自绘技术图) 核对必需图的交付情况，未完成时不得仅凭 verify 通过就宣称全部交付或回写任务 done。
-7. 按类型清单人工复核。已关联主题计划时，先按 [主题计划维护](../research-common/references/theme-planning.md) 回填真实报告链接、版本／日期、问题覆盖、完整／部分结果及缺口；阶段收口或主题结束按交付规范直接更新当前计划的状态与收口记录。准备交付且无需保留工作资料时，再运行 cleanup-plan，向用户展示待删目录、文件数／大小和保留目录并取得明确确认。确认后复核 plan_id 未变，及时用原生操作清理精确任务目录并检查结果；同范围不重复询问。用户尚未确认、仍需补查或要求保留时保留临时资料。不要删除技能、其他任务、用户既有资料或项目根索引。汇报产物、缺口及实际清理状态。
+7. 按类型清单人工复核。已关联主题计划时，先按 [主题计划维护](../research-common/references/theme-planning.md) 回填真实报告链接、版本／日期、问题覆盖、完整／部分结果及缺口；阶段收口或主题结束按交付规范直接更新当前计划的状态与收口记录。交付或归档时按 [归档与保留判定](../research-common/references/delivery-policy.md#归档与保留判定) 收口临时资料，不能仅因 partial 或未来可能补查就保留全部文件。运行 cleanup-plan，展示待删目录、文件数／大小和保留项；已有同范围清理授权时不重复询问，否则取得所缺确认。复核 plan_id 未变后，用原生操作清理精确任务目录并检查结果。仍在执行的具体工作、用户保留要求及清理阻塞分别记录；不要删除技能、其他任务、用户既有资料或项目根索引。汇报产物、缺口及实际清理状态。
    报告 verify 通过不自动表示主题任务或主题整体完成，长期计划始终保留；主题归档与执行目录清理分别处理。
    回写主题核心问题时只更新已确认问题的覆盖情况。本轮新增发现与证据缺口记入任务成果和范围。拟新增或实质改写主题问题须先 [取得用户确认](../research-common/references/theme-planning.md#核心问题的确认)。
    本次报告修订了已被其他任务采用的结论时，回写计划同时标出相关依赖与实际下游，按规则复核影响并保留旧接受记录；不自动执行所有后续研究，清理前将相关成果、接受版本及待复核事项写入长期计划。

@@ -157,7 +157,7 @@ GitHub 账户使用用户明确指定或此前已确认的登录名；需要查�
 python <skills_root>/research-common/scripts/research_task.py cleanup-plan --work-dir <work_dir>
 ```
 
-该命令验证目录归属、当前结果、报告及历史检查记录，任何一方变化均需重新 verify。返回待删任务相对路径、保留的报告相对路径、文件数、字节数、plan_id 和 requires_confirmation，不执行删除。eligible 仅表示技术条件满足，不能代替用户确认。
+该命令验证目录归属、当前结果、报告及历史检查记录，任何一方变化均需重新 verify。返回待删任务相对路径、保留的报告相对路径、文件数、字节数、plan_id 和 requires_confirmation，不执行删除。eligible 仅表示技术条件满足，不能代替用户授权；requires_confirmation 也不表示会话中已有的同范围清理授权失效。授权与保留理由按 [归档与保留判定](delivery-policy.md#归档与保留判定) 核对。
 
 ### 已被新版报告替代的旧任务
 
@@ -173,7 +173,7 @@ python <skills_root>/research-common/scripts/research_task.py cleanup-plan --wor
 
 返回 cleanup_basis=superseded 和 superseded_by，清理目标仍仅为 old_work_dir。plan_id 同时绑定旧任务清单及新任务的清理依据。清理前同步主题计划并按原规则确认、复查；同范围已有明确授权不重复询问。先逐个清理旧任务，保留新任务及其有效回执直到最后，再按默认模式检查并清理新任务。
 
-向用户展示具体清理范围并取得确认后，重新运行该命令；plan_id 未变即可立即按 [交付规范](delivery-policy.md) 用原生文件操作删除精确任务目录并检查结果。同范围已有明确确认时不重复询问；计划变化、用户仍需补查或要求保留时不直接删除。不要为保存预览而向任务目录写入新文件，否则清单变化会使 plan_id 改变。检查被拒绝时不得换工具规避。
+向用户展示具体清理范围，核对已有授权或取得所缺确认后，重新运行该命令；plan_id 未变即可立即按 [交付规范](delivery-policy.md) 用原生文件操作删除精确任务目录并检查结果。同范围已有明确清理授权时不重复询问；计划变化、仍在执行的具体工作需要这些文件或用户要求保留时先处理差异，不能仅因报告尚有缺口就阻止已授权清理。不要为保存预览而向任务目录写入新文件，否则清单变化会使 plan_id 改变。检查被拒绝时不得换工具规避。
 
 ## 报告修订时间与目录更新
 
