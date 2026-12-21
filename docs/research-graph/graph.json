@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "repository": "technologyHu/research",
   "branch": "openjiuwen-harness",
-  "fingerprint": "5e90ae2fd4307f13",
+  "fingerprint": "dc739c0f93e935d7",
   "types": {
     "paper": "论文",
     "open-source": "开源项目",
@@ -20,12 +20,12 @@
     "unknown": "#9aaac6"
   },
   "stats": {
-    "themes": 5,
-    "types": 2,
-    "objects": 6,
-    "reports": 6
+    "themes": 6,
+    "types": 4,
+    "objects": 7,
+    "reports": 7
   },
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-21",
   "nodes": [
     {
       "id": "theme:research-reports/agent-os",
@@ -74,8 +74,8 @@
       "color": "#b0a0ff",
       "statusLabel": "进行中",
       "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/architecture/plan.md",
-      "x": 0.775806,
-      "y": 0.410385
+      "x": 0.751147,
+      "y": 0.355
     },
     {
       "id": "theme:research-reports/harness-event-driven",
@@ -99,8 +99,33 @@
       "color": "#b0a0ff",
       "statusLabel": "进行中",
       "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/event-driven/plan.md",
-      "x": 0.670458,
-      "y": 0.734615
+      "x": 0.751147,
+      "y": 0.645
+    },
+    {
+      "id": "theme:research-reports/harness-ptc",
+      "kind": "theme",
+      "type": "theme",
+      "theme": "research-reports/harness-ptc",
+      "label": "调研报告 · Harness / PTC",
+      "displayLabel": "Harness / PTC",
+      "status": "active",
+      "path": "research-reports/harness/ptc/plan.md",
+      "createdBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "updatedBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "createdAt": "2026-12-16",
+      "updatedAt": "2026-12-21",
+      "color": "#b0a0ff",
+      "statusLabel": "进行中",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/plan.md",
+      "x": 0.5,
+      "y": 0.79
     },
     {
       "id": "theme:research-reports/personal-agent",
@@ -124,8 +149,8 @@
       "color": "#b0a0ff",
       "statusLabel": "进行中",
       "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/super-agent/personal-agent/plan.md",
-      "x": 0.329542,
-      "y": 0.734615
+      "x": 0.248853,
+      "y": 0.645
     },
     {
       "id": "theme:research-reports/team-agent",
@@ -149,8 +174,8 @@
       "color": "#b0a0ff",
       "statusLabel": "进行中",
       "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/super-agent/team-agent/plan.md",
-      "x": 0.224194,
-      "y": 0.410385
+      "x": 0.248853,
+      "y": 0.355
     },
     {
       "id": "work:research-reports/agent-os:T001",
@@ -193,8 +218,8 @@
       "themes": [
         "research-reports/agent-os"
       ],
-      "x": 0.336961,
-      "y": 0.185732
+      "x": 0.345954,
+      "y": 0.184374
     },
     {
       "id": "work:research-reports/agent-os:T002",
@@ -237,8 +262,8 @@
       "themes": [
         "research-reports/agent-os"
       ],
-      "x": 0.370475,
-      "y": 0.279439
+      "x": 0.379569,
+      "y": 0.278004
     },
     {
       "id": "work:research-reports/harness-architecture:T002",
@@ -285,8 +310,8 @@
       "themes": [
         "research-reports/harness-architecture"
       ],
-      "x": 0.641432,
-      "y": 0.348297
+      "x": 0.62508,
+      "y": 0.29675
     },
     {
       "id": "work:research-reports/harness-event-driven:T001",
@@ -331,7 +356,55 @@
       "themes": [
         "research-reports/harness-event-driven"
       ],
-      "x": 0.706169,
+      "x": 0.754972,
+      "y": 0.81402
+    },
+    {
+      "id": "work:research-reports/harness-ptc:T001",
+      "kind": "object",
+      "type": "paper",
+      "label": "同一基准覆盖传统调用、无状态 PTC 和有状态 I-PTC，适合分辨不同机制的作用。",
+      "displayLabel": "i-ptc",
+      "target": "I-PTC",
+      "taskId": "T001",
+      "theme": "research-reports/harness-ptc",
+      "path": "research-reports/harness/ptc/plan.md",
+      "objectId": "i-ptc",
+      "plannedViews": "paper、open-source、benchmark",
+      "plannedCategories": [
+        "PTC 方法优化",
+        "Benchmark"
+      ],
+      "plannedCategory": "PTC 方法优化、Benchmark",
+      "status": "partial",
+      "priority": "P0",
+      "runId": "",
+      "updatedAt": "2026-12-21",
+      "color": "#ffbe75",
+      "statusLabel": "部分完成",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/plan.md",
+      "reportIds": [
+        "report:report-d6f971b43f14443cb4247d8f8d2c38e6"
+      ],
+      "pendingReportIds": [],
+      "sourceKind": "plan",
+      "perspectives": [
+        "paper",
+        "open-source",
+        "benchmark"
+      ],
+      "categories": [
+        "PTC 方法优化",
+        "Benchmark"
+      ],
+      "relatedThemes": [],
+      "objectIds": [
+        "i-ptc"
+      ],
+      "themes": [
+        "research-reports/harness-ptc"
+      ],
+      "x": 0.598187,
       "y": 0.88
     },
     {
@@ -379,8 +452,8 @@
       "themes": [
         "research-reports/personal-agent"
       ],
-      "x": 0.333115,
-      "y": 0.565583
+      "x": 0.18968,
+      "y": 0.500002
     },
     {
       "id": "work:research-reports/team-agent:T001",
@@ -427,8 +500,8 @@
       "themes": [
         "research-reports/team-agent"
       ],
-      "x": 0.239303,
-      "y": 0.578033
+      "x": 0.308034,
+      "y": 0.499998
     }
   ],
   "edges": [
@@ -455,6 +528,12 @@
       "target": "work:research-reports/harness-event-driven:T001",
       "relation": "includes",
       "evidence": "research-reports/harness/event-driven/plan.md"
+    },
+    {
+      "source": "theme:research-reports/harness-ptc",
+      "target": "work:research-reports/harness-ptc:T001",
+      "relation": "includes",
+      "evidence": "research-reports/harness/ptc/plan.md"
     },
     {
       "source": "theme:research-reports/personal-agent",
@@ -684,6 +763,51 @@
       ]
     },
     {
+      "id": "report:report-d6f971b43f14443cb4247d8f8d2c38e6",
+      "label": "I-PTC：有状态程序化工具调用、实现链路与 PTC-Bench",
+      "path": "research-reports/harness/ptc/i-ptc__20261218-165946/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/i-ptc__20261218-165946/report.md",
+      "status": "partial",
+      "statusLabel": "部分完成",
+      "type": "paper",
+      "updatedAt": "2026-12-18T16:59:46+08:00",
+      "createdAt": "2026-12-18T11:52:46+08:00",
+      "themeId": "harness-ptc",
+      "themePath": [
+        "harness",
+        "ptc"
+      ],
+      "perspectives": [
+        "paper",
+        "open-source",
+        "benchmark"
+      ],
+      "categories": [
+        "PTC 方法优化",
+        "Benchmark"
+      ],
+      "relatedThemes": [],
+      "objectIds": [
+        "i-ptc"
+      ],
+      "sourceReports": [],
+      "objectNames": {
+        "i-ptc": "I-PTC"
+      },
+      "createdBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "updatedBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "associationStatus": "explicit",
+      "workIds": [
+        "work:research-reports/harness-ptc:T001"
+      ]
+    },
+    {
       "id": "report:report-fd2531e6d5e24ef4817433ef6534fcf1",
       "label": "Claude Tag 产品调研：共享任务、组织身份与长期协作",
       "path": "research-reports/super-agent/team-agent/claude-tag__20261109-154839/report.md",
@@ -895,12 +1019,14 @@
     {
       "theme": "research-reports/harness-ptc",
       "title": "调研报告 · Harness / PTC",
-      "status": "draft",
-      "statusLabel": "草案",
+      "status": "active",
+      "statusLabel": "进行中",
       "planPath": "research-reports/harness/ptc/plan.md",
-      "reportIds": [],
+      "reportIds": [
+        "report:report-d6f971b43f14443cb4247d8f8d2c38e6"
+      ],
       "nextSteps": [
-        "I-PTC：对照论文表 2、3、5 与官方实现，核对 v1.0 之后答案、验证器和 Token 统计的修订。",
+        "I-PTC：已重构有状态程序化工具调用与 PTC-Bench 报告，覆盖方法过程、固定commit源码映射、三个官方任务的手写运行案例、主表/子集/全组合消融/外部基准/成本分析。Qwen 71.8%（完整）与77.8%（Raw）是配置差异，纠正旧报告冲突判断。剩余缺口：取得论文历史v1.0快照、逐任务答案/验证器/Token修订与原始运行配置；当前单次上传且无tag/release，不能严格还原原论文。",
         "The Bitter Lesson of Tool Calling：核对 BFCL v4 主实验的 309 条样本如何抽取，区分主实验与额外构造的并行样本。",
         "Six Pitfalls in Measuring the Cost of Coding Agents：查计费记录和两套任务集的结果，追踪至少一例成本结论反转的原因。",
         "Beyond Plain MCP：核对无路由器实验配置，区分预注册测试和开发集探索，排除微调路由器的结果。",
@@ -2929,7 +3055,7 @@
         "PTC 方法优化",
         "Benchmark"
       ],
-      "statusLabel": "待开始"
+      "statusLabel": "部分完成"
     },
     {
       "taskId": "T006",

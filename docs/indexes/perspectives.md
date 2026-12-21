@@ -6,14 +6,17 @@
 
 [按研究对象浏览](objects.md)
 
-## 论文（0）
-
-暂无已交付报告。
-
-## 开源项目（2）
+## 论文（1）
 
 | 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
 | --- | --- | --- | --- | --- | --- |
+| [I-PTC：有状态程序化工具调用、实现链路与 PTC-Bench](../../research-reports/harness/ptc/i-ptc__20261218-165946/report.md) | Harness / PTC | 论文、开源项目、评测 | PTC 方法优化、Benchmark | 部分完成 | 2026-12-18 |
+
+## 开源项目（3）
+
+| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
+| --- | --- | --- | --- | --- | --- |
+| [I-PTC：有状态程序化工具调用、实现链路与 PTC-Bench](../../research-reports/harness/ptc/i-ptc__20261218-165946/report.md) | Harness / PTC | 论文、开源项目、评测 | PTC 方法优化、Benchmark | 部分完成 | 2026-12-18 |
 | [HachimoDock 调研：从桌面 Agent 状态跟随到宠物语音控制](../../research-reports/agent-os/hachimodock__20261119-203934/report.md) | Agent OS | 开源项目 | 专用硬件与终端 | 局部复查完成 | 2026-11-19 |
 | [Muse Gadget SDK 调研](../../research-reports/agent-os/muse-gadget-sdk__20261118-155515/report.md) | Agent OS | 开源项目 | 专用硬件与终端 | 局部复查部分完成 | 2026-11-18 |
 
@@ -26,8 +29,10 @@
 | [Codex 的事件驱动机制](../../research-reports/harness/event-driven/codex__20261118-172802/report.md) | Harness / 事件驱动 | 产品 | 事件与轮次调度、状态与恢复 | 局部复查完成 | 2026-11-18 |
 | [Claude Tag 产品调研：共享任务、组织身份与长期协作](../../research-reports/super-agent/team-agent/claude-tag__20261109-154839/report.md) | Super Agent / Team Agent | 产品 | 事件响应与自动化、共享上下文、权限与审计 | 局部复查完成 | 2026-11-09 |
 
-## 评测（0）
+## 评测（1）
 
-暂无已交付报告。
+| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
+| --- | --- | --- | --- | --- | --- |
+| [I-PTC：有状态程序化工具调用、实现链路与 PTC-Bench](../../research-reports/harness/ptc/i-ptc__20261218-165946/report.md) | Harness / PTC | 论文、开源项目、评测 | PTC 方法优化、Benchmark | 部分完成 | 2026-12-18 |
 
 <!-- research-index:end -->

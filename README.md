@@ -21,6 +21,7 @@
 | Agent OS | [Muse Gadget SDK 调研](research-reports/agent-os/muse-gadget-sdk__20261118-155515/report.md) | technologyHu |
 | Harness / 架构设计 | [Codex 整体架构：客户端、Agent 核心与执行环境](research-reports/harness/architecture/codex__20261217-151640/report.md) | technologyHu |
 | Harness / 事件驱动 | [Codex 的事件驱动机制](research-reports/harness/event-driven/codex__20261118-172802/report.md) | technologyHu |
+| Harness / PTC | [I-PTC：有状态程序化工具调用、实现链路与 PTC-Bench](research-reports/harness/ptc/i-ptc__20261218-165946/report.md) | technologyHu |
 | Super Agent / Personal Agent | [Meta Muse 产品调研｜个人目标、周期购物与授权履约](research-reports/super-agent/personal-agent/meta-muse__20261217-193757/report.md) | technologyHu |
 | Super Agent / Team Agent | [Claude Tag 产品调研：共享任务、组织身份与长期协作](research-reports/super-agent/team-agent/claude-tag__20261109-154839/report.md) | technologyHu |
 
@@ -28,7 +29,7 @@
 
 | 排名 | 贡献者 | 报告数 |
 | --- | --- | --- |
-| 1 | technologyHu | 6 |
+| 1 | technologyHu | 7 |
 
 ## 分析洞察报告总览
 
@@ -45,7 +46,7 @@
 | [Agent OS](research-reports/agent-os/plan.md) | 调研 | 进行中 |
 | [Harness / 架构设计](research-reports/harness/architecture/plan.md) | 调研 | 进行中 |
 | [Harness / 事件驱动](research-reports/harness/event-driven/plan.md) | 调研 | 进行中 |
-| [Harness / PTC](research-reports/harness/ptc/plan.md) | 调研 | 草案 |
+| [Harness / PTC](research-reports/harness/ptc/plan.md) | 调研 | 进行中 |
 | [Super Agent / Benchmark](research-reports/super-agent/benchmark/plan.md) | 调研 | 进行中 |
 | [Super Agent / Personal Agent](research-reports/super-agent/personal-agent/plan.md) | 调研 | 进行中 |
 | [Super Agent / Team Agent](research-reports/super-agent/team-agent/plan.md) | 调研 | 进行中 |

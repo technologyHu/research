@@ -2,7 +2,7 @@
 
 # 研究对象索引
 
-共 256 个对象，其中 5 个已有调研报告。按对象 ID 汇总跨主题成果。
+共 256 个对象，其中 6 个已有调研报告。按对象 ID 汇总跨主题成果。
 
 [按调研视角浏览](perspectives.md)
 
@@ -26,6 +26,12 @@
 | 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
 | --- | --- | --- | --- | --- | --- |
 | [HachimoDock 调研：从桌面 Agent 状态跟随到宠物语音控制](../../research-reports/agent-os/hachimodock__20261119-203934/report.md) | Agent OS | 开源项目 | 专用硬件与终端 | 局部复查完成 | 2026-11-19 |
+
+### I-PTC（i-ptc）
+
+| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
+| --- | --- | --- | --- | --- | --- |
+| [I-PTC：有状态程序化工具调用、实现链路与 PTC-Bench](../../research-reports/harness/ptc/i-ptc__20261218-165946/report.md) | Harness / PTC | 论文、开源项目、评测 | PTC 方法优化、Benchmark | 部分完成 | 2026-12-18 |
 
 ### Meta Muse（meta-muse）
 
@@ -163,7 +169,7 @@
 | Herald OS仓库 | herald-os | [Agent OS · T005](../../research-reports/agent-os/plan.md) | open-source | Agent 原生发行版 | 待开始 |
 | Home Assistant Datasets | home-assistant-datasets | [Super Agent / Benchmark · T049](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | HomeBench | homebench | [Super Agent / Benchmark · T050](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
-| I-PTC | i-ptc | [Harness / PTC · T001](../../research-reports/harness/ptc/plan.md) | paper、open-source、benchmark | PTC 方法优化、Benchmark | 待开始 |
+| I-PTC | i-ptc | [Harness / PTC · T001](../../research-reports/harness/ptc/plan.md) | paper、open-source、benchmark | PTC 方法优化、Benchmark | 部分完成 |
 | Instant OS仓库 | instant-os | [Agent OS · T061](../../research-reports/agent-os/plan.md) | open-source | 自然语言与生成式界面 | 待开始 |
 | Instinct | instinct | [Super Agent / Personal Agent · T002](../../research-reports/super-agent/personal-agent/plan.md) | product | 持续记忆、生活事务代办、沟通与日程协调 | 部分完成 |
 | InterruptBench | interruptbench | [Super Agent / Benchmark · T091](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 部分完成 |
