@@ -169,7 +169,7 @@
 | Herald OS仓库 | herald-os | [Agent OS · T005](../../research-reports/agent-os/plan.md) | open-source | Agent 原生发行版 | 待开始 |
 | Home Assistant Datasets | home-assistant-datasets | [Super Agent / Benchmark · T049](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | HomeBench | homebench | [Super Agent / Benchmark · T050](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
-| I-PTC | i-ptc | [Harness / PTC · T001](../../research-reports/harness/ptc/plan.md) | paper、open-source、benchmark | PTC 方法优化、Benchmark | 部分完成 |
+| I-PTC | i-ptc | [Harness / PTC · T001](../../research-reports/harness/ptc/plan.md) | paper、open-source、benchmark | PTC 方法优化、Benchmark | 已完成 |
 | Instant OS仓库 | instant-os | [Agent OS · T061](../../research-reports/agent-os/plan.md) | open-source | 自然语言与生成式界面 | 待开始 |
 | Instinct | instinct | [Super Agent / Personal Agent · T002](../../research-reports/super-agent/personal-agent/plan.md) | product | 持续记忆、生活事务代办、沟通与日程协调 | 部分完成 |
 | InterruptBench | interruptbench | [Super Agent / Benchmark · T091](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 部分完成 |

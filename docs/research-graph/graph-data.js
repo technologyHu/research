@@ -3,7 +3,7 @@ window.RESEARCH_GRAPH = {
   "schemaVersion": 2,
   "repository": "technologyHu/research",
   "branch": "openjiuwen-harness",
-  "fingerprint": "dc739c0f93e935d7",
+  "fingerprint": "b069f8be17d6c375",
   "types": {
     "paper": "论文",
     "open-source": "开源项目",
@@ -377,12 +377,12 @@ window.RESEARCH_GRAPH = {
         "Benchmark"
       ],
       "plannedCategory": "PTC 方法优化、Benchmark",
-      "status": "partial",
+      "status": "done",
       "priority": "P0",
       "runId": "",
       "updatedAt": "2026-12-21",
       "color": "#ffbe75",
-      "statusLabel": "部分完成",
+      "statusLabel": "已完成",
       "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/plan.md",
       "reportIds": [
         "report:report-d6f971b43f14443cb4247d8f8d2c38e6"
@@ -3056,7 +3056,7 @@ window.RESEARCH_GRAPH = {
         "PTC 方法优化",
         "Benchmark"
       ],
-      "statusLabel": "部分完成"
+      "statusLabel": "已完成"
     },
     {
       "taskId": "T006",

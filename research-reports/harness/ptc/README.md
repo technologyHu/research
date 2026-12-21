@@ -25,7 +25,7 @@
 
 | 编号 | 研究对象 | 计划视角 | 工作分类 | 进度 |
 | --- | --- | --- | --- | --- |
-| T001 | I-PTC | paper、open-source、benchmark | PTC 方法优化、Benchmark | 部分完成 |
+| T001 | I-PTC | paper、open-source、benchmark | PTC 方法优化、Benchmark | 已完成 |
 | T006 | The Bitter Lesson of Tool Calling | paper | 效果分析 | 待开始 |
 | T008 | Six Pitfalls in Measuring the Cost of Coding Agents | paper | 效果分析 | 待开始 |
 | T002 | Beyond Plain MCP | paper | PTC 方法优化、效果分析 | 待开始 |
