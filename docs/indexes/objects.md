@@ -2,7 +2,7 @@
 
 # 研究对象索引
 
-共 256 个对象，其中 9 个已有调研报告。按对象 ID 汇总跨主题成果。
+共 256 个对象，其中 13 个已有调研报告。按对象 ID 汇总跨主题成果。
 
 [按调研视角浏览](perspectives.md)
 
@@ -13,6 +13,12 @@
 | 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
 | --- | --- | --- | --- | --- | --- |
 | [Beyond Plain MCP：大型工具目录下免训练 Code Mode 与返回结构提示分析](../../research-reports/harness/ptc/beyond-plain-mcp__20261222-105902/report.md) | Harness / PTC | 论文 | PTC 方法优化、效果分析 | 完整 | 2026-12-22 |
+
+### The Bitter Lesson of Tool Calling（bitter-lesson-of-tool-calling）
+
+| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
+| --- | --- | --- | --- | --- | --- |
+| [The Bitter Lesson of Tool Calling：14 个模型上的 JSON 与 PTC 对照重研](../../research-reports/harness/ptc/bitter-lesson-of-tool-calling__20261222-170021/report.md) | Harness / PTC | 论文 | 效果分析 | 部分完成 | 2026-12-22 |
 
 ### Claude Tag（claude-tag）
 
@@ -26,6 +32,18 @@
 | --- | --- | --- | --- | --- | --- |
 | [Codex 整体架构：客户端、Agent 核心与执行环境](../../research-reports/harness/architecture/codex__20261217-151640/report.md) | Harness / 架构设计 | 产品 | 系统分层与接入、事件与轮次调度、工具与执行环境 | 局部复查完成 | 2026-12-17 |
 | [Codex 的事件驱动机制](../../research-reports/harness/event-driven/codex__20261118-172802/report.md) | Harness / 事件驱动 | 产品 | 事件与轮次调度、状态与恢复 | 局部复查完成 | 2026-11-18 |
+
+### Compiling Agent Traces into Typed Workflows（compiling-agent-traces）
+
+| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
+| --- | --- | --- | --- | --- | --- |
+| [Compiling Agent Traces into Typed Workflows：三类节点编译、开销与回本分析](../../research-reports/harness/ptc/compiling-agent-traces__20261222-165751/report.md) | Harness / PTC | 论文 | PTC 方法优化 | 完整 | 2026-12-22 |
+
+### Deploying Programmatic Tool Calling for Large-Scale Agentic Systems（deploying-ptc）
+
+| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
+| --- | --- | --- | --- | --- | --- |
+| [Deploying Programmatic Tool Calling：三层 AST 校验与大规模生产部署](../../research-reports/harness/ptc/deploying-ptc__20261222-165449/report.md) | Harness / PTC | 论文 | PTC 方法优化、工程实践 | 部分完成 | 2026-12-22 |
 
 ### FlashScript（flashscript）
 
@@ -44,6 +62,12 @@
 | 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
 | --- | --- | --- | --- | --- | --- |
 | [I-PTC：有状态程序化工具调用、实现链路与 PTC-Bench](../../research-reports/harness/ptc/i-ptc__20261218-165946/report.md) | Harness / PTC | 论文、开源项目、评测 | PTC 方法优化、Benchmark | 部分完成 | 2026-12-18 |
+
+### Is Bash All You Need?（is-bash-all-you-need）
+
+| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
+| --- | --- | --- | --- | --- | --- |
+| [Is Bash All You Need?：五种企业工具接口与权限边界对照](../../research-reports/harness/ptc/is-bash-all-you-need__20261222-164939/report.md) | Harness / PTC | 论文 | 效果分析 | 部分完成 | 2026-12-22 |
 
 ### Meta Muse（meta-muse）
 
@@ -117,7 +141,7 @@
 | BEAM | beam | [Super Agent / Benchmark · T021](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | Beyond Plain MCP | beyond-plain-mcp | [Harness / PTC · T002](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化、效果分析 | 已完成 |
 | BFCL V4 Memory | bfcl-v4-memory | [Super Agent / Benchmark · T064](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
-| The Bitter Lesson of Tool Calling | bitter-lesson-of-tool-calling | [Harness / PTC · T006](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 待开始 |
+| The Bitter Lesson of Tool Calling | bitter-lesson-of-tool-calling | [Harness / PTC · T006](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 部分完成 |
 | BuckyOS仓库 | buckyos | [Agent OS · T017](../../research-reports/agent-os/plan.md) | open-source | 个人智能与多设备系统 | 待开始 |
 | ChatGPT agent 的虚拟浏览器接管产品说明 | chatgpt-agent-virtual-browser | [Agent OS · T123](../../research-reports/agent-os/plan.md) | product | 人工干预与控制权转移 | 待开始 |
 | ChatGPT Workspace Agents | chatgpt-workspace-agents | [Super Agent / Team Agent · T010](../../research-reports/super-agent/team-agent/plan.md) | product | 事件响应与自动化、分派与交接、权限与审计 | 待开始 |
@@ -140,14 +164,14 @@
 | CoMem（记忆控制） | comem | [Super Agent / Benchmark · T045](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | CoMemBench | comembench | [Super Agent / Benchmark · T079](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 部分完成 |
 | Company Agent Bench ⭐ | company-agent-bench | [Super Agent / Benchmark · T016](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Team Agent 专属 | 待开始 |
-| Compiling Agent Traces into Typed Workflows | compiling-agent-traces | [Harness / PTC · T005](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化 | 待开始 |
+| Compiling Agent Traces into Typed Workflows | compiling-agent-traces | [Harness / PTC · T005](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化 | 已完成 |
 | CoworkerBench ⭐ | coworkerbench | [Super Agent / Benchmark · T017](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Team Agent 专属 | 待开始 |
 | CRAB Benchmark-v0 | crab-benchmark-v0 | [Super Agent / Benchmark · T053](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | Cua仓库 | cua | [Agent OS · T032](../../research-reports/agent-os/plan.md) | open-source | 专用计算机与虚拟化 | 待开始 |
 | Daytona产品 · 仓库 | daytona | [Agent OS · T034](../../research-reports/agent-os/plan.md) | product | 专用计算机与虚拟化 | 待开始 |
 | DeltaBox论文 · 项目 | deltabox | [Agent OS · T045](../../research-reports/agent-os/plan.md) | paper | 状态管理与可靠执行 | 待开始 |
 | DeltaBox Lite仓库 | deltabox-lite | [Agent OS · T052](../../research-reports/agent-os/plan.md) | open-source | 状态管理与可靠执行 | 待开始 |
-| Deploying Programmatic Tool Calling for Large-Scale Agentic Systems | deploying-ptc | [Harness / PTC · T003](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化、工程实践 | 待开始 |
+| Deploying Programmatic Tool Calling for Large-Scale Agentic Systems | deploying-ptc | [Harness / PTC · T003](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化、工程实践 | 部分完成 |
 | DeputyBench ⭐ | deputybench | [Super Agent / Benchmark · T015](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Team Agent 专属 | 部分完成 |
 | DeskIF-Bench 与 ANIS论文 | deskif-bench-anis | [Agent OS · T063](../../research-reports/agent-os/plan.md) | benchmark | 应用模型与软件生态 | 待开始 |
 | Docker Sandboxes隔离架构 | docker-sandboxes | [Agent OS · T081](../../research-reports/agent-os/plan.md) | product | 专用计算机与虚拟化 | 待开始 |
@@ -193,7 +217,7 @@
 | InterruptBench | interruptbench | [Super Agent / Benchmark · T091](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 部分完成 |
 | InterventionBench | interventionbench | [Super Agent / Benchmark · T090](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 部分完成 |
 | iPrefBench | iprefbench | [Super Agent / Benchmark · T042](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Personal Agent 专属 | 待开始 |
-| Is Bash All You Need? | is-bash-all-you-need | [Harness / PTC · T007](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 待开始 |
+| Is Bash All You Need? | is-bash-all-you-need | [Harness / PTC · T007](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 部分完成 |
 | Isolation in the Age of Agents研讨会论文 · SOSP 2026 AgenticOS 研讨会 | isolation-in-the-age-of-agents | [Agent OS · T085](../../research-reports/agent-os/plan.md) | paper | 身份与授权安全 | 待开始 |
 | It is Time to Virtualize Foundation Models研讨会论文 · ASPLOS 2026 AgenticOS 研讨会 | it-is-time-to-virtualize-foundation-models | [Agent OS · T069](../../research-reports/agent-os/plan.md) | paper | 基础理论与系统抽象 | 待开始 |
 | JarvisBench ⭐ | jarvisbench | [Super Agent / Benchmark · T007](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 部分完成 |

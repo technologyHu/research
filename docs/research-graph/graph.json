@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "repository": "technologyHu/research",
   "branch": "openjiuwen-harness",
-  "fingerprint": "aed2eb8c86a94356",
+  "fingerprint": "6563a0ae17f9e48b",
   "types": {
     "paper": "论文",
     "open-source": "开源项目",
@@ -22,8 +22,8 @@
   "stats": {
     "themes": 6,
     "types": 4,
-    "objects": 10,
-    "reports": 10
+    "objects": 14,
+    "reports": 14
   },
   "updatedAt": "2026-12-22",
   "nodes": [
@@ -356,8 +356,8 @@
       "themes": [
         "research-reports/harness-event-driven"
       ],
-      "x": 0.754972,
-      "y": 0.81402
+      "x": 0.773843,
+      "y": 0.808742
     },
     {
       "id": "work:research-reports/harness-ptc:T001",
@@ -404,7 +404,7 @@
       "themes": [
         "research-reports/harness-ptc"
       ],
-      "x": 0.668778,
+      "x": 0.723892,
       "y": 0.88
     },
     {
@@ -450,7 +450,53 @@
       "themes": [
         "research-reports/harness-ptc"
       ],
-      "x": 0.402641,
+      "x": 0.403309,
+      "y": 0.88
+    },
+    {
+      "id": "work:research-reports/harness-ptc:T003",
+      "kind": "object",
+      "type": "paper",
+      "label": "生产部署同时提供程序校验机制和上线前后数据，能检验实验室结论的适用范围。",
+      "displayLabel": "deploying-ptc",
+      "target": "Deploying Programmatic Tool Calling for Large-Scale Agentic Systems",
+      "taskId": "T003",
+      "theme": "research-reports/harness-ptc",
+      "path": "research-reports/harness/ptc/plan.md",
+      "objectId": "deploying-ptc",
+      "plannedViews": "paper",
+      "plannedCategories": [
+        "PTC 方法优化",
+        "工程实践"
+      ],
+      "plannedCategory": "PTC 方法优化、工程实践",
+      "status": "partial",
+      "priority": "P1",
+      "runId": "",
+      "updatedAt": "2026-12-22",
+      "color": "#ffbe75",
+      "statusLabel": "部分完成",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/plan.md",
+      "reportIds": [
+        "report:report-b713c0d280444371a8e3d25effc963a6"
+      ],
+      "pendingReportIds": [],
+      "sourceKind": "plan",
+      "perspectives": [
+        "paper"
+      ],
+      "categories": [
+        "PTC 方法优化",
+        "工程实践"
+      ],
+      "relatedThemes": [],
+      "objectIds": [
+        "deploying-ptc"
+      ],
+      "themes": [
+        "research-reports/harness-ptc"
+      ],
+      "x": 0.655483,
       "y": 0.88
     },
     {
@@ -498,6 +544,138 @@
       "y": 0.666757
     },
     {
+      "id": "work:research-reports/harness-ptc:T005",
+      "kind": "object",
+      "type": "paper",
+      "label": "引入有类型的工作流节点，适合分析哪些步骤可以脱离模型，以及重复多少次才能收回编译成本。",
+      "displayLabel": "compiling-agent-traces",
+      "target": "Compiling Agent Traces into Typed Workflows",
+      "taskId": "T005",
+      "theme": "research-reports/harness-ptc",
+      "path": "research-reports/harness/ptc/plan.md",
+      "objectId": "compiling-agent-traces",
+      "plannedViews": "paper",
+      "plannedCategories": [
+        "PTC 方法优化"
+      ],
+      "plannedCategory": "PTC 方法优化",
+      "status": "done",
+      "priority": "P2",
+      "runId": "",
+      "updatedAt": "2026-12-22",
+      "color": "#ffbe75",
+      "statusLabel": "已完成",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/plan.md",
+      "reportIds": [
+        "report:report-d4f995c2810d4cd4a33cc62a3876c8f3"
+      ],
+      "pendingReportIds": [],
+      "sourceKind": "plan",
+      "perspectives": [
+        "paper"
+      ],
+      "categories": [
+        "PTC 方法优化"
+      ],
+      "relatedThemes": [],
+      "objectIds": [
+        "compiling-agent-traces"
+      ],
+      "themes": [
+        "research-reports/harness-ptc"
+      ],
+      "x": 0.326931,
+      "y": 0.774427
+    },
+    {
+      "id": "work:research-reports/harness-ptc:T006",
+      "kind": "object",
+      "type": "paper",
+      "label": "14 个模型的对照可用于判断不同模型、不同调用结构下的收益是否一致。",
+      "displayLabel": "bitter-lesson-of-tool-calling",
+      "target": "The Bitter Lesson of Tool Calling",
+      "taskId": "T006",
+      "theme": "research-reports/harness-ptc",
+      "path": "research-reports/harness/ptc/plan.md",
+      "objectId": "bitter-lesson-of-tool-calling",
+      "plannedViews": "paper",
+      "plannedCategories": [
+        "效果分析"
+      ],
+      "plannedCategory": "效果分析",
+      "status": "partial",
+      "priority": "P0",
+      "runId": "",
+      "updatedAt": "2026-12-22",
+      "color": "#ffbe75",
+      "statusLabel": "部分完成",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/plan.md",
+      "reportIds": [
+        "report:report-9a5bf261652f4517a8a82da4dcd578c5"
+      ],
+      "pendingReportIds": [],
+      "sourceKind": "plan",
+      "perspectives": [
+        "paper"
+      ],
+      "categories": [
+        "效果分析"
+      ],
+      "relatedThemes": [],
+      "objectIds": [
+        "bitter-lesson-of-tool-calling"
+      ],
+      "themes": [
+        "research-reports/harness-ptc"
+      ],
+      "x": 0.331593,
+      "y": 0.88
+    },
+    {
+      "id": "work:research-reports/harness-ptc:T007",
+      "kind": "object",
+      "type": "paper",
+      "label": "把 PTC 与通用 Shell 放在同一企业任务中比较，可检验可用操作范围对结果的影响。",
+      "displayLabel": "is-bash-all-you-need",
+      "target": "Is Bash All You Need?",
+      "taskId": "T007",
+      "theme": "research-reports/harness-ptc",
+      "path": "research-reports/harness/ptc/plan.md",
+      "objectId": "is-bash-all-you-need",
+      "plannedViews": "paper",
+      "plannedCategories": [
+        "效果分析"
+      ],
+      "plannedCategory": "效果分析",
+      "status": "partial",
+      "priority": "P1",
+      "runId": "",
+      "updatedAt": "2026-12-22",
+      "color": "#ffbe75",
+      "statusLabel": "部分完成",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/plan.md",
+      "reportIds": [
+        "report:report-44fdb3a846934d12acf51dce034330d3"
+      ],
+      "pendingReportIds": [],
+      "sourceKind": "plan",
+      "perspectives": [
+        "paper"
+      ],
+      "categories": [
+        "效果分析"
+      ],
+      "relatedThemes": [],
+      "objectIds": [
+        "is-bash-all-you-need"
+      ],
+      "themes": [
+        "research-reports/harness-ptc"
+      ],
+      "x": 0.652651,
+      "y": 0.774204
+    },
+    {
       "id": "work:research-reports/harness-ptc:T008",
       "kind": "object",
       "type": "paper",
@@ -538,7 +716,7 @@
       "themes": [
         "research-reports/harness-ptc"
       ],
-      "x": 0.596951,
+      "x": 0.588563,
       "y": 0.88
     },
     {
@@ -677,7 +855,31 @@
     },
     {
       "source": "theme:research-reports/harness-ptc",
+      "target": "work:research-reports/harness-ptc:T003",
+      "relation": "includes",
+      "evidence": "research-reports/harness/ptc/plan.md"
+    },
+    {
+      "source": "theme:research-reports/harness-ptc",
       "target": "work:research-reports/harness-ptc:T004",
+      "relation": "includes",
+      "evidence": "research-reports/harness/ptc/plan.md"
+    },
+    {
+      "source": "theme:research-reports/harness-ptc",
+      "target": "work:research-reports/harness-ptc:T005",
+      "relation": "includes",
+      "evidence": "research-reports/harness/ptc/plan.md"
+    },
+    {
+      "source": "theme:research-reports/harness-ptc",
+      "target": "work:research-reports/harness-ptc:T006",
+      "relation": "includes",
+      "evidence": "research-reports/harness/ptc/plan.md"
+    },
+    {
+      "source": "theme:research-reports/harness-ptc",
+      "target": "work:research-reports/harness-ptc:T007",
       "relation": "includes",
       "evidence": "research-reports/harness/ptc/plan.md"
     },
@@ -740,6 +942,48 @@
       "associationStatus": "explicit",
       "workIds": [
         "work:research-reports/agent-os:T001"
+      ]
+    },
+    {
+      "id": "report:report-44fdb3a846934d12acf51dce034330d3",
+      "label": "Is Bash All You Need?：五种企业工具接口与权限边界对照",
+      "path": "research-reports/harness/ptc/is-bash-all-you-need__20261222-164939/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/is-bash-all-you-need__20261222-164939/report.md",
+      "status": "partial",
+      "statusLabel": "部分完成",
+      "type": "paper",
+      "updatedAt": "2026-12-22T16:49:39+08:00",
+      "createdAt": "2026-12-22T16:31:09+08:00",
+      "themeId": "harness-ptc",
+      "themePath": [
+        "harness",
+        "ptc"
+      ],
+      "perspectives": [
+        "paper"
+      ],
+      "categories": [
+        "效果分析"
+      ],
+      "relatedThemes": [],
+      "objectIds": [
+        "is-bash-all-you-need"
+      ],
+      "sourceReports": [],
+      "objectNames": {
+        "is-bash-all-you-need": "Is Bash All You Need?"
+      },
+      "createdBy": {
+        "github": null,
+        "email": "yangzequ1@huawei.com"
+      },
+      "updatedBy": {
+        "github": null,
+        "email": "yangzequ1@huawei.com"
+      },
+      "associationStatus": "explicit",
+      "workIds": [
+        "work:research-reports/harness-ptc:T007"
       ]
     },
     {
@@ -826,6 +1070,48 @@
       "associationStatus": "explicit",
       "workIds": [
         "work:research-reports/harness-ptc:T004"
+      ]
+    },
+    {
+      "id": "report:report-9a5bf261652f4517a8a82da4dcd578c5",
+      "label": "The Bitter Lesson of Tool Calling：14 个模型上的 JSON 与 PTC 对照重研",
+      "path": "research-reports/harness/ptc/bitter-lesson-of-tool-calling__20261222-170021/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/bitter-lesson-of-tool-calling__20261222-170021/report.md",
+      "status": "partial",
+      "statusLabel": "部分完成",
+      "type": "paper",
+      "updatedAt": "2026-12-22T17:00:21+08:00",
+      "createdAt": "2026-12-22T16:31:34+08:00",
+      "themeId": "harness-ptc",
+      "themePath": [
+        "harness",
+        "ptc"
+      ],
+      "perspectives": [
+        "paper"
+      ],
+      "categories": [
+        "效果分析"
+      ],
+      "relatedThemes": [],
+      "objectIds": [
+        "bitter-lesson-of-tool-calling"
+      ],
+      "sourceReports": [],
+      "objectNames": {
+        "bitter-lesson-of-tool-calling": "The Bitter Lesson of Tool Calling"
+      },
+      "createdBy": {
+        "github": null,
+        "email": "yangzequ1@huawei.com"
+      },
+      "updatedBy": {
+        "github": null,
+        "email": "yangzequ1@huawei.com"
+      },
+      "associationStatus": "explicit",
+      "workIds": [
+        "work:research-reports/harness-ptc:T006"
       ]
     },
     {
@@ -959,6 +1245,49 @@
       ]
     },
     {
+      "id": "report:report-b713c0d280444371a8e3d25effc963a6",
+      "label": "Deploying Programmatic Tool Calling：三层 AST 校验与大规模生产部署",
+      "path": "research-reports/harness/ptc/deploying-ptc__20261222-165449/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/deploying-ptc__20261222-165449/report.md",
+      "status": "partial",
+      "statusLabel": "部分完成",
+      "type": "paper",
+      "updatedAt": "2026-12-22T16:54:49+08:00",
+      "createdAt": "2026-12-22T16:30:13+08:00",
+      "themeId": "harness-ptc",
+      "themePath": [
+        "harness",
+        "ptc"
+      ],
+      "perspectives": [
+        "paper"
+      ],
+      "categories": [
+        "PTC 方法优化",
+        "工程实践"
+      ],
+      "relatedThemes": [],
+      "objectIds": [
+        "deploying-ptc"
+      ],
+      "sourceReports": [],
+      "objectNames": {
+        "deploying-ptc": "Deploying Programmatic Tool Calling for Large-Scale Agentic Systems"
+      },
+      "createdBy": {
+        "github": null,
+        "email": "yangzequ1@huawei.com"
+      },
+      "updatedBy": {
+        "github": null,
+        "email": "yangzequ1@huawei.com"
+      },
+      "associationStatus": "explicit",
+      "workIds": [
+        "work:research-reports/harness-ptc:T003"
+      ]
+    },
+    {
       "id": "report:report-c9579138f6094b519dc5247fd63e155f",
       "label": "HachimoDock 调研：从桌面 Agent 状态跟随到宠物语音控制",
       "path": "research-reports/agent-os/hachimodock__20261119-203934/report.md",
@@ -997,6 +1326,48 @@
       "associationStatus": "explicit",
       "workIds": [
         "work:research-reports/agent-os:T002"
+      ]
+    },
+    {
+      "id": "report:report-d4f995c2810d4cd4a33cc62a3876c8f3",
+      "label": "Compiling Agent Traces into Typed Workflows：三类节点编译、开销与回本分析",
+      "path": "research-reports/harness/ptc/compiling-agent-traces__20261222-165751/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/compiling-agent-traces__20261222-165751/report.md",
+      "status": "complete",
+      "statusLabel": "完整",
+      "type": "paper",
+      "updatedAt": "2026-12-22T16:57:51+08:00",
+      "createdAt": "2026-12-22T16:31:23+08:00",
+      "themeId": "harness-ptc",
+      "themePath": [
+        "harness",
+        "ptc"
+      ],
+      "perspectives": [
+        "paper"
+      ],
+      "categories": [
+        "PTC 方法优化"
+      ],
+      "relatedThemes": [],
+      "objectIds": [
+        "compiling-agent-traces"
+      ],
+      "sourceReports": [],
+      "objectNames": {
+        "compiling-agent-traces": "Compiling Agent Traces into Typed Workflows"
+      },
+      "createdBy": {
+        "github": null,
+        "email": "yangzequ1@huawei.com"
+      },
+      "updatedBy": {
+        "github": null,
+        "email": "yangzequ1@huawei.com"
+      },
+      "associationStatus": "explicit",
+      "workIds": [
+        "work:research-reports/harness-ptc:T005"
       ]
     },
     {
@@ -1302,6 +1673,10 @@
       "statusLabel": "进行中",
       "planPath": "research-reports/harness/ptc/plan.md",
       "reportIds": [
+        "report:report-9a5bf261652f4517a8a82da4dcd578c5",
+        "report:report-d4f995c2810d4cd4a33cc62a3876c8f3",
+        "report:report-b713c0d280444371a8e3d25effc963a6",
+        "report:report-44fdb3a846934d12acf51dce034330d3",
         "report:report-9bea6c67b0e1413f84174d37e36ad54e",
         "report:report-de45df4265f54e23a273757277462a82",
         "report:report-7a1b867cb0c2466cbad227923ab16046",
@@ -1309,13 +1684,13 @@
       ],
       "nextSteps": [
         "I-PTC：已重构有状态程序化工具调用与 PTC-Bench 报告，覆盖方法过程、固定commit源码映射、三个官方任务的手写运行案例、主表/子集/全组合消融/外部基准/成本分析。Qwen 71.8%（完整）与77.8%（Raw）是配置差异，纠正旧报告冲突判断。剩余缺口：取得论文历史v1.0快照、逐任务答案/验证器/Token修订与原始运行配置；当前单次上传且无tag/release，不能严格还原原论文。",
-        "The Bitter Lesson of Tool Calling：报告已按用户要求删除，待重新调研。核对 309 条抽样来源、完整 entry ID 清单、随机种子、合成语料与评测代码是否公开，区分论文结果与可核验实现。",
+        "The Bitter Lesson of Tool Calling：已重新交付The Bitter Lesson of Tool Calling 重研报告（partial），复算表 2–6 并列出 6 项一致性审计异常（宏均值 76.96% < 78.64%、表 6 配对行重复、时间线矛盾、缺链长 ≥12 明细、工具名不一致、Flood 绝对值 8/14 仍是 JSON 更高）。剩余缺口：309 条抽样与完整 entry ID 清单、随机种子、并行合成语料及评测 harness 均未公开，区分论文报告结果与可核验实现。",
         "Six Pitfalls in Measuring the Cost of Coding Agents：已交付六类成本计量偏差与反转分析报告（complete），核对 Max6617/agent-cost-pitfalls@v1.0 的 MANIFEST.json、quality-guard、anthropic-cost-bracket 与 rerun-compare JSON，完整列出六类偏差及表 10 对策、每任务 vs 每成功任务美元对照和五条反转链路。剩余边界：62-run pilot/表 4 原始日志不在校验和清单内，2026-10-02 早期 7 模型面板已损毁，未本地运行 Node 校验脚本或重跑模型。",
         "Beyond Plain MCP：已交付免训练 Code Mode 与返回结构提示报告（complete），严格排除微调路由器与 B/D/D-oracle，完整区分预注册测试（119 实例、21 家族）、Ext-1（同 119 实例）与探索性开发集（118–119 cells、39 任务延迟、10 任务规模臂）。剩余边界：全为合成即时工具、无缓存感知实付账单、未本地运行模型或复算 traces。",
-        "Deploying Programmatic Tool Calling for Large-Scale Agentic Systems：查明 26,528 次调用的统计范围、流量分布与同期改动，明确观察性对照的归因限制。",
-        "Is Bash All You Need?：核对各组能访问的数据、命令、接口和执行预算，指出哪些差异无法单独归因于调用方式。",
+        "Deploying Programmatic Tool Calling for Large-Scale Agentic Systems：已交付Deploying PTC 调研报告（partial），核对三层 AST 覆盖/遗漏边界、回答率/正确率/执行成功率区分与 26,528 次调用流量偏斜（单一 Agent 占 66%，致加权 −77.2% vs 等权 −9.4%/中位 −15.4%）。剩余缺口：AWS 闭源系统无代码/AST 规则/每 Agent 明细，全文无正确率与实付账单，且捆绑 TOON、缓存与残余 ReAct 回退。",
+        "Is Bash All You Need?：已交付Is Bash All You Need? 报告（partial），覆盖五接口×双基准×双模型表 1–12 与归因审计（表 12 显示 Shell 含无类型对应物的 OCR/文档脚本，cache-read 占输入 80.1%–95.4%，PTC 调用成功率最低）。剩余缺口：无公开代码仓库、完整提示词、工具 schema JSON、PTC 运行时白名单与数值化执行预算。",
         "FlashScript：已交付FlashScript 调研报告，覆盖 arXiv:2610.33876v1 方法（llm 固定调用、input/computation/output 三层、caching/codifying/clubbing）、WorkBench 120 个 Analytics 任务/108 个同模板未见实例/组合任务证据与租赁周报案例。核对结论：论文未报告编译与人工修订成本或回本次数；未见实例均为同模板，无跨模板泛化；无公开代码，figshare 补充材料被 WAF 拦截，未取得生成指令。后续缺口：取得补充材料与实现，验证跨模板泛化及含编译成本的回本条件。",
-        "Compiling Agent Traces into Typed Workflows：核对 AppWorld 三个任务族、30 个留出实例的划分，检查均值、中位数及零模型调用样本对结论的影响。"
+        "Compiling Agent Traces into Typed Workflows：已交付Compiling Agent Traces 调研报告（complete），核对 jgcarrasco/agent-trace-compiler-appworld@v1.0.0 的 pricing.py、audit.txt 与 plans/p1.json（证实 heldout 0 未见指令，主包 0 个 GENERATE，Songs 10/30 零调用拉大均值 139× vs 中位 98.5×，含轨迹回本 50/41/31 次大于各族实例供给 25/24/27）。剩余边界：未下载 Zenodo 本地执行 audit，未测跨模板泛化、失败轨迹与运行时路由开销。"
       ]
     },
     {
@@ -3350,7 +3725,7 @@
       "plannedCategories": [
         "效果分析"
       ],
-      "statusLabel": "待开始"
+      "statusLabel": "部分完成"
     },
     {
       "taskId": "T008",
@@ -3391,7 +3766,7 @@
         "PTC 方法优化",
         "工程实践"
       ],
-      "statusLabel": "待开始"
+      "statusLabel": "部分完成"
     },
     {
       "taskId": "T007",
@@ -3404,7 +3779,7 @@
       "plannedCategories": [
         "效果分析"
       ],
-      "statusLabel": "待开始"
+      "statusLabel": "部分完成"
     },
     {
       "taskId": "T004",
@@ -3430,7 +3805,7 @@
       "plannedCategories": [
         "PTC 方法优化"
       ],
-      "statusLabel": "待开始"
+      "statusLabel": "已完成"
     },
     {
       "taskId": "T003",

@@ -21,6 +21,10 @@
 | Agent OS | [Muse Gadget SDK 调研](research-reports/agent-os/muse-gadget-sdk__20261118-155515/report.md) | technologyHu |
 | Harness / 架构设计 | [Codex 整体架构：客户端、Agent 核心与执行环境](research-reports/harness/architecture/codex__20261217-151640/report.md) | technologyHu |
 | Harness / 事件驱动 | [Codex 的事件驱动机制](research-reports/harness/event-driven/codex__20261118-172802/report.md) | technologyHu |
+| Harness / PTC | [The Bitter Lesson of Tool Calling：14 个模型上的 JSON 与 PTC 对照重研](research-reports/harness/ptc/bitter-lesson-of-tool-calling__20261222-170021/report.md) | — |
+| Harness / PTC | [Compiling Agent Traces into Typed Workflows：三类节点编译、开销与回本分析](research-reports/harness/ptc/compiling-agent-traces__20261222-165751/report.md) | — |
+| Harness / PTC | [Deploying Programmatic Tool Calling：三层 AST 校验与大规模生产部署](research-reports/harness/ptc/deploying-ptc__20261222-165449/report.md) | — |
+| Harness / PTC | [Is Bash All You Need?：五种企业工具接口与权限边界对照](research-reports/harness/ptc/is-bash-all-you-need__20261222-164939/report.md) | — |
 | Harness / PTC | [Beyond Plain MCP：大型工具目录下免训练 Code Mode 与返回结构提示分析](research-reports/harness/ptc/beyond-plain-mcp__20261222-105902/report.md) | — |
 | Harness / PTC | [Six Pitfalls in Measuring the Cost of Coding Agents：六类成本计量偏差与成本结论反转分析](research-reports/harness/ptc/six-pitfalls__20261222-103326/report.md) | — |
 | Harness / PTC | [FlashScript：将重复 Agent 工作流编译为可复用神经符号程序](research-reports/harness/ptc/flashscript__20261222-013909/report.md) | technologyHu |

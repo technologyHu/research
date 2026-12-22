@@ -6,10 +6,14 @@
 
 [按研究对象浏览](objects.md)
 
-## 论文（4）
+## 论文（8）
 
 | 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
 | --- | --- | --- | --- | --- | --- |
+| [The Bitter Lesson of Tool Calling：14 个模型上的 JSON 与 PTC 对照重研](../../research-reports/harness/ptc/bitter-lesson-of-tool-calling__20261222-170021/report.md) | Harness / PTC | 论文 | 效果分析 | 部分完成 | 2026-12-22 |
+| [Compiling Agent Traces into Typed Workflows：三类节点编译、开销与回本分析](../../research-reports/harness/ptc/compiling-agent-traces__20261222-165751/report.md) | Harness / PTC | 论文 | PTC 方法优化 | 完整 | 2026-12-22 |
+| [Deploying Programmatic Tool Calling：三层 AST 校验与大规模生产部署](../../research-reports/harness/ptc/deploying-ptc__20261222-165449/report.md) | Harness / PTC | 论文 | PTC 方法优化、工程实践 | 部分完成 | 2026-12-22 |
+| [Is Bash All You Need?：五种企业工具接口与权限边界对照](../../research-reports/harness/ptc/is-bash-all-you-need__20261222-164939/report.md) | Harness / PTC | 论文 | 效果分析 | 部分完成 | 2026-12-22 |
 | [Beyond Plain MCP：大型工具目录下免训练 Code Mode 与返回结构提示分析](../../research-reports/harness/ptc/beyond-plain-mcp__20261222-105902/report.md) | Harness / PTC | 论文 | PTC 方法优化、效果分析 | 完整 | 2026-12-22 |
 | [Six Pitfalls in Measuring the Cost of Coding Agents：六类成本计量偏差与成本结论反转分析](../../research-reports/harness/ptc/six-pitfalls__20261222-103326/report.md) | Harness / PTC | 论文 | 效果分析 | 完整 | 2026-12-22 |
 | [FlashScript：将重复 Agent 工作流编译为可复用神经符号程序](../../research-reports/harness/ptc/flashscript__20261222-013909/report.md) | Harness / PTC | 论文 | PTC 方法优化 | 完整 | 2026-12-22 |
