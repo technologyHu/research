@@ -55,4 +55,4 @@ description: 基于已有调研输出，围绕某一主题或问题开展综合�
 
 典型用法见 [主题综合与洞察示例](references/topic-insights-example.md)；选型类见 [记忆部署取舍示例](references/worked-example.md)。成稿前使用 [检查清单](references/checklist.md)，保存与清理只遵循 [交付规范](../research-common/references/delivery-policy.md)。同主题只维护一份当前分析计划，不另存快照；本技能不自动提交、推送或发布，配图沿用项目图像能力约束。
 
-需要配图时可直接使用 [draw-diagram](../draw-diagram/SKILL.md)，按共用写作规则核对证据、来源与图像能力条件。本技能在分析报告交付与计划回写后完成，不执行 Git 提交、推送或发布。
+按共用[写作规范](../research-common/references/writing-policy.md#图表与代码)评估正文是否需要配图：机制关系、依据与发现的对应、方案对比或演进等有解释价值时配图，没有新增解释价值时用文字或表格。满足图像能力条件并需要新绘时可直接使用 [draw-diagram](../draw-diagram/SKILL.md)，按共用写作规则核对证据、来源、图示编号与图注。本技能在分析报告交付与计划回写后完成，不执行 Git 提交、推送或发布。
