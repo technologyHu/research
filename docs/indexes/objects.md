@@ -2,11 +2,17 @@
 
 # 研究对象索引
 
-共 256 个对象，其中 6 个已有调研报告。按对象 ID 汇总跨主题成果。
+共 256 个对象，其中 7 个已有调研报告。按对象 ID 汇总跨主题成果。
 
 [按调研视角浏览](perspectives.md)
 
 ## 已有报告
+
+### The Bitter Lesson of Tool Calling（bitter-lesson-of-tool-calling）
+
+| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
+| --- | --- | --- | --- | --- | --- |
+| [The Bitter Lesson of Tool Calling：14 个模型上的 JSON 与 PTC 对照分析](../../research-reports/harness/ptc/bitter-lesson-of-tool-calling__20261221-202919/report.md) | Harness / PTC | 论文 | 效果分析 | 部分完成 | 2026-12-21 |
 
 ### Claude Tag（claude-tag）
 
@@ -99,7 +105,7 @@
 | BEAM | beam | [Super Agent / Benchmark · T021](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | Beyond Plain MCP | beyond-plain-mcp | [Harness / PTC · T002](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化、效果分析 | 待开始 |
 | BFCL V4 Memory | bfcl-v4-memory | [Super Agent / Benchmark · T064](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
-| The Bitter Lesson of Tool Calling | bitter-lesson-of-tool-calling | [Harness / PTC · T006](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 待开始 |
+| The Bitter Lesson of Tool Calling | bitter-lesson-of-tool-calling | [Harness / PTC · T006](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 部分完成 |
 | BuckyOS仓库 | buckyos | [Agent OS · T017](../../research-reports/agent-os/plan.md) | open-source | 个人智能与多设备系统 | 待开始 |
 | ChatGPT agent 的虚拟浏览器接管产品说明 | chatgpt-agent-virtual-browser | [Agent OS · T123](../../research-reports/agent-os/plan.md) | product | 人工干预与控制权转移 | 待开始 |
 | ChatGPT Workspace Agents | chatgpt-workspace-agents | [Super Agent / Team Agent · T010](../../research-reports/super-agent/team-agent/plan.md) | product | 事件响应与自动化、分派与交接、权限与审计 | 待开始 |
