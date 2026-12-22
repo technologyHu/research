@@ -4,7 +4,7 @@ theme: harness-ptc
 title: Harness / PTC 调研计划
 status: active
 created_at: "2026-12-16"
-updated_at: "2026-12-21"
+updated_at: "2026-12-22"
 created_by:
   github: technologyHu
   email: huenrui@zju.edu.cn
@@ -12,6 +12,10 @@ updated_by:
   github: null
   email: yangzequ1@huawei.com
 changes:
+  - "2026-12-22 完成 T004 临时任务目录清理，删除25个文件、1,542,484字节；正式报告、图片和计划保留。"
+  - "2026-12-22 按用户规范统一 T004 图示：按正文顺序编号图 1–3，逐图补名称、描述与图源括号说明。"
+  - "2026-12-22 修正 T004 配图与版本表述：Figure 1 裁去原图注并移到方法节，补自绘编译/运行流程图，删除不必要的历史版本比较文字。"
+  - "2026-12-21 完成 T004 FlashScript 调研并交付报告；论文未报告编译/人工成本，无公开代码和补充材料，保留跨模板泛化与成本缺口。"
   - "2026-12-21 按用户要求将 T001 任务状态标记为完成（done），保留历史 v1.0 缺口记录；报告本身仍为 partial。"
   - "2026-12-21 T006（The Bitter Lesson of Tool Calling）阶段交付（partial），已完成全文精读、表 2–6 复算与方法/一致性审计；保留样本 ID 清单与评测 harness 未公开缺口。"
   - "2026-12-21 补充 T001 正式成果关联，用于知识星图与索引同步，研究状态和缺口不变。"
@@ -60,7 +64,7 @@ changes:
 | T002 | P1 | [Beyond Plain MCP](https://arxiv.org/abs/2611.19123) | paper | PTC 方法优化、效果分析 | 在大型工具目录下，可单独考察 Code Mode 及返回结构提示对工具使用的影响。 | 仅比较原生 MCP 与无路由器的 Code Mode，按模型和工具规模记录任务得分、Token 与延迟。标明返回结构提示实验的样本范围。 | 核对无路由器实验配置，区分预注册测试和开发集探索，排除微调路由器的结果。 | planned | beyond-plain-mcp |
 | T003 | P1 | [Deploying Programmatic Tool Calling for Large-Scale Agentic Systems](https://aclanthology.org/2026.emnlp-industry.78/) | paper | PTC 方法优化、工程实践 | 生产部署同时提供程序校验机制和上线前后数据，能检验实验室结论的适用范围。 | 逐层说明三层抽象语法树（AST）校验能发现和遗漏的错误。核对 19 个 Agent 的配对统计，区分回答率、正确率和脚本执行成功率。 | 查明 26,528 次调用的统计范围、流量分布与同期改动，明确观察性对照的归因限制。 | planned | deploying-ptc |
 | T007 | P1 | [Is Bash All You Need?](https://arxiv.org/abs/2609.11999) | paper | 效果分析 | 把 PTC 与通用 Shell 放在同一企业任务中比较，可检验可用操作范围对结果的影响。 | 按两个基准、模型和五种接口列出任务得分与消耗，说明固定工具目录和通用执行权限对结论的限制。 | 核对各组能访问的数据、命令、接口和执行预算，指出哪些差异无法单独归因于调用方式。 | planned | is-bash-all-you-need |
-| T004 | P2 | [FlashScript](https://arxiv.org/abs/2610.33876) | paper | PTC 方法优化 | 关注相同流程换一批数据后的复用，补充单次任务实验无法衡量的收益。 | 追踪一条成功记录如何变成参数化程序，标明保留的模型判断。与 Skill 引导执行比较正确性、调用一致性、Token 和耗时。 | 查编译与人工修订成本是否计入，区分同模板新实例和跨模板泛化。 | planned | flashscript |
+| T004 | P2 | [FlashScript](https://arxiv.org/abs/2610.33876) | paper | PTC 方法优化 | 关注相同流程换一批数据后的复用，补充单次任务实验无法衡量的收益。 | 追踪一条成功记录如何变成参数化程序，标明保留的模型判断。与 Skill 引导执行比较正确性、调用一致性、Token 和耗时。 | 已交付[FlashScript 调研报告](flashscript__20261222-013909/report.md)，覆盖 arXiv:2610.33876v1 方法（llm<T> 固定调用、input/computation/output 三层、caching/codifying/clubbing）、WorkBench 120 个 Analytics 任务/108 个同模板未见实例/组合任务证据与租赁周报案例。核对结论：论文未报告编译与人工修订成本或回本次数；未见实例均为同模板，无跨模板泛化；无公开代码，figshare 补充材料被 WAF 拦截，未取得生成指令。后续缺口：取得补充材料与实现，验证跨模板泛化及含编译成本的回本条件。 | done | flashscript |
 | T005 | P2 | [Compiling Agent Traces into Typed Workflows](https://arxiv.org/abs/2611.36322) | paper | PTC 方法优化 | 引入有类型的工作流节点，适合分析哪些步骤可以脱离模型，以及重复多少次才能收回编译成本。 | 对照 EXECUTE、DECIDE、GENERATE 三类节点的定义和实际使用，按任务族核算收集轨迹、编译和单次运行开销，给出回本次数及假设。 | 核对 AppWorld 三个任务族、30 个留出实例的划分，检查均值、中位数及零模型调用样本对结论的影响。 | planned | compiling-agent-traces |
 
 ## 交付与比较规则
@@ -74,6 +78,7 @@ changes:
 ## 成果索引
 
 - T001：[I-PTC：有状态程序化工具调用、实现链路与 PTC-Bench](i-ptc__20261218-165946/report.md)
+- T004：[FlashScript：将重复 Agent 工作流编译为可复用神经符号程序](flashscript__20261222-013909/report.md)
 - T006：[The Bitter Lesson of Tool Calling：14 个模型上的 JSON 与 PTC 对照分析](bitter-lesson-of-tool-calling__20261221-202919/report.md)
 
 ## 执行记录
@@ -97,3 +102,13 @@ changes:
 - 2026-12-21：T006 阶段交付，报告目录 `bitter-lesson-of-tool-calling__20261221-202919/`，报告 ID `report-c31af20018944a19b1c3f8e9a4290daf`，run_id `20261221t115733z-b16503b7`。采用 `arXiv:2608.06370` v1（2026-08-06）HTML/abs，未调用模型复跑。11 项字段中 9 项完成（`confirmed`/`inferred`）、2 项核心未知（`evidence-sampling`、`implementation`，因论文声称随 harness 发布的 entry ID 清单、随机种子、合成语料及代码仓库均未公开）。已完成表 2–6 算术复算、润色快照检查（`changed_protected_content: {}`）、`stamp-report` 与 `verify`（`verified: true`，`completion: partial`，`research_digest: d7526ff6117c8ff3addc92bad43c40347cf2684c8f35285f51c365869c2408f1`）。关键审计发现：14 模型主集宏均值 PTC 76.96% < JSON 78.64%；表 6 并行配对行数值完全重复；§4.1 对 GPT-5.4-mini 发布时间线自相矛盾；§1 宣称链长 ≥12 差距 18.8% 但无分链长表；Context Rot PTC +5.5pp 主要由 3 个 `\n` 失败模型反弹拉动（剔除后仅 +0.57pp，Flood 绝对值 8/14 仍是 JSON 更高）。未提交、未推送、未重建图谱；临时目录 `.tmp/20261221t115733z-b16503b7` 待确认清理。
 
 - 2026-12-21：按用户明确要求，将 T001 任务状态由 partial 改为 done，缺口说明保留作为已知限制记录；报告自身状态仍为 partial，未修改研究成果内容。
+
+- 2026-12-21：开始 T004，run_id `20261221t154246z-744ae170`。对照计划起始范围与验收，无前置依赖，核心问题仍为空；采用 arXiv:2610.33876v1 与 e-print 源文件。
+
+- 2026-12-21：T004 交付。报告 ID `report-7a1b867cb0c2466cbad227923ab16046`，创建 23:42:46、修订 23:50:13。全文阅读论文 6 页与 LaTeX 源文件，提取并核对 Figure 1、Figure 2，核对 Table I/II；未运行实验或独立复现。结论：NSP 在 120 个 Analytics 任务三次运行全对且工具调用一致，输入 Token 约 321 vs 21,986/23,138，运行时间 1.5s vs 4.3/4.4s；组合任务 10 子任务 Skill 准确率约 23% 而 NSP 全对；108 个未见实例为同模板复用（NSP 100%，Skill 96%），没有跨模板泛化。编译与人工修订成本、回本分析未报告；无公开代码，figshare 补充材料访问被 WAF 拦截。结果结构有效、completion complete、verify 通过（report.md、2 张图片）；润色快照与 check 通过。计划回写 T004 done；临时资料待交付确认后按需清理；未提交或推送。
+
+- 2026-12-22：按用户反馈修订 T004 报告。Figure 1 改为裁去论文原图注的完整图并移至 §3.1，补充图 3（自绘 Mermaid，编译与重复运行流程），删除“只有 v1、没有历史版本可比对”等不必要表述；重新 stamp-report 为修订时间 2026-12-22 01:33:13，目录更新为 `flashscript__20261222-013313`。润色快照/check 通过，任务 verify 重新通过（report.md 与 2 张原图）。
+
+- 2026-12-22：按用户图示规范修订 T004 报告：三张图按正文出现顺序编号为图 1（论文 Figure 1）、图 2（自绘流程图）、图 3（论文 Figure 2），每图均补编号、名称、描述和括号内图源；修正 Figure 2 源文件名为 `composite.pdf`。重新 stamp-report 为 2026-12-22 01:39:09，目录更新为 `flashscript__20261222-013909`；润色快照/check 通过，任务 verify 重新通过。
+
+- 2026-12-22：用户确认清理 FlashScript 临时任务目录 `research-reports/harness/ptc/flashscript__20261222-013909/.tmp/20261221t154246z-744ae170`。重新运行 cleanup-plan（plan_id `38dc6f0547b637ee9a8d6cf0b55095bc9207220c823e3a8c5a5be64771df86eb`），核对解析后的绝对路径与文件属性（25文件、1,542,484字节，无链接属性），用原生 PowerShell 删除并确认目录不存在。删除后正式报告 [report.md](flashscript__20261222-013909/report.md)、2张图片与计划保留，独立文件检查通过；不宣称清理后重新完成研究一致性 verify。未提交或推送。
