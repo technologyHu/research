@@ -12,6 +12,7 @@ updated_by:
   github: null
   email: yangzequ1@huawei.com
 changes:
+  - "2026-12-22 T007（Is Bash All You Need?）阶段交付（partial），核对 arXiv:2609.11999 v1 全文及表 1–12 并复算差值与 cache-read 占比；无公开代码仓库与数值化执行预算。"
   - "2026-12-22 按用户要求删除 T006 调研报告目录，任务状态恢复为 planned，移除成果索引引用并同步重建图谱。"
   - "2026-12-22 T002（Beyond Plain MCP）免训练范围交付（complete），严格排除微调路由器结果，核验 confirmatory-freeze-v1 协议与三层样本范围。"
   - "2026-12-22 T008（Six Pitfalls in Measuring the Cost of Coding Agents）交付（complete），已精读全文并远程核验公开仓库 v1.0 的 MANIFEST 与三份分析 JSON；全部 P0 论文初轮调研完毕。"
@@ -66,7 +67,7 @@ changes:
 | T008 | P0 | [Six Pitfalls in Measuring the Cost of Coding Agents](https://arxiv.org/abs/2612.15434) | paper | 效果分析 | 同时考察缓存计费和成功率，可识别节省 Token 却增加实际成本的情形。 | 列出六类计量偏差及控制办法。用同一组公开数据对照每次任务成本与每个成功任务成本，注明缓存、定价及失败任务的处理方式。 | 已交付[六类成本计量偏差与反转分析报告](six-pitfalls__20261222-103326/report.md)（`complete`），核对 `Max6617/agent-cost-pitfalls@v1.0` 的 `MANIFEST.json`、`quality-guard`、`anthropic-cost-bracket` 与 `rerun-compare` JSON，完整列出六类偏差及表 10 对策、每任务 vs 每成功任务美元对照和五条反转链路。剩余边界：62-run pilot/表 4 原始日志不在校验和清单内，2026-10-02 早期 7 模型面板已损毁，未本地运行 Node 校验脚本或重跑模型。 | done | six-pitfalls |
 | T002 | P1 | [Beyond Plain MCP](https://arxiv.org/abs/2611.19123) | paper | PTC 方法优化、效果分析 | 在大型工具目录下，可单独考察 Code Mode 及返回结构提示对工具使用的影响。 | 仅比较原生 MCP 与无路由器的 Code Mode，按模型和工具规模记录任务得分、Token 与延迟。标明返回结构提示实验的样本范围。 | 已交付[免训练 Code Mode 与返回结构提示报告](beyond-plain-mcp__20261222-105902/report.md)（`complete`），严格排除微调路由器与 `B`/`D`/`D-oracle`，完整区分预注册测试（119 实例、21 家族）、Ext-1（同 119 实例）与探索性开发集（118–119 cells、39 任务延迟、10 任务规模臂）。剩余边界：全为合成即时工具、无缓存感知实付账单、未本地运行模型或复算 traces。 | done | beyond-plain-mcp |
 | T003 | P1 | [Deploying Programmatic Tool Calling for Large-Scale Agentic Systems](https://aclanthology.org/2026.emnlp-industry.78/) | paper | PTC 方法优化、工程实践 | 生产部署同时提供程序校验机制和上线前后数据，能检验实验室结论的适用范围。 | 逐层说明三层抽象语法树（AST）校验能发现和遗漏的错误。核对 19 个 Agent 的配对统计，区分回答率、正确率和脚本执行成功率。 | 查明 26,528 次调用的统计范围、流量分布与同期改动，明确观察性对照的归因限制。 | planned | deploying-ptc |
-| T007 | P1 | [Is Bash All You Need?](https://arxiv.org/abs/2609.11999) | paper | 效果分析 | 把 PTC 与通用 Shell 放在同一企业任务中比较，可检验可用操作范围对结果的影响。 | 按两个基准、模型和五种接口列出任务得分与消耗，说明固定工具目录和通用执行权限对结论的限制。 | 核对各组能访问的数据、命令、接口和执行预算，指出哪些差异无法单独归因于调用方式。 | planned | is-bash-all-you-need |
+| T007 | P1 | [Is Bash All You Need?](https://arxiv.org/abs/2609.11999) | paper | 效果分析 | 把 PTC 与通用 Shell 放在同一企业任务中比较，可检验可用操作范围对结果的影响。 | 按两个基准、模型和五种接口列出任务得分与消耗，说明固定工具目录和通用执行权限对结论的限制。 | 已交付[Is Bash All You Need? 报告](is-bash-all-you-need__20261222-164939/report.md)（`partial`），覆盖五接口×双基准×双模型表 1–12 与归因审计（表 12 显示 Shell 含无类型对应物的 OCR/文档脚本，cache-read 占输入 80.1%–95.4%，PTC 调用成功率最低）。剩余缺口：无公开代码仓库、完整提示词、工具 schema JSON、PTC 运行时白名单与数值化执行预算。 | partial | is-bash-all-you-need |
 | T004 | P2 | [FlashScript](https://arxiv.org/abs/2610.33876) | paper | PTC 方法优化 | 关注相同流程换一批数据后的复用，补充单次任务实验无法衡量的收益。 | 追踪一条成功记录如何变成参数化程序，标明保留的模型判断。与 Skill 引导执行比较正确性、调用一致性、Token 和耗时。 | 已交付[FlashScript 调研报告](flashscript__20261222-013909/report.md)，覆盖 arXiv:2610.33876v1 方法（llm<T> 固定调用、input/computation/output 三层、caching/codifying/clubbing）、WorkBench 120 个 Analytics 任务/108 个同模板未见实例/组合任务证据与租赁周报案例。核对结论：论文未报告编译与人工修订成本或回本次数；未见实例均为同模板，无跨模板泛化；无公开代码，figshare 补充材料被 WAF 拦截，未取得生成指令。后续缺口：取得补充材料与实现，验证跨模板泛化及含编译成本的回本条件。 | done | flashscript |
 | T005 | P2 | [Compiling Agent Traces into Typed Workflows](https://arxiv.org/abs/2611.36322) | paper | PTC 方法优化 | 引入有类型的工作流节点，适合分析哪些步骤可以脱离模型，以及重复多少次才能收回编译成本。 | 对照 EXECUTE、DECIDE、GENERATE 三类节点的定义和实际使用，按任务族核算收集轨迹、编译和单次运行开销，给出回本次数及假设。 | 核对 AppWorld 三个任务族、30 个留出实例的划分，检查均值、中位数及零模型调用样本对结论的影响。 | planned | compiling-agent-traces |
 
@@ -84,6 +85,7 @@ changes:
 - T004：[FlashScript：将重复 Agent 工作流编译为可复用神经符号程序](flashscript__20261222-013909/report.md)
 - T008：[Six Pitfalls in Measuring the Cost of Coding Agents：六类成本计量偏差与成本结论反转分析](six-pitfalls__20261222-103326/report.md)
 - T002：[Beyond Plain MCP：大型工具目录下免训练 Code Mode 与返回结构提示分析](beyond-plain-mcp__20261222-105902/report.md)
+- T007：[Is Bash All You Need?：五种企业工具接口与权限边界对照](is-bash-all-you-need__20261222-164939/report.md)
 
 ## 执行记录
 
@@ -126,3 +128,7 @@ changes:
 - 2026-12-22：T002 免训练范围完整交付，报告目录 `beyond-plain-mcp__20261222-105902/`，报告 ID `report-9bea6c67b0e1413f84174d37e36ad54e`，run_id `20261222t025132z-3da313aa`。精读 `arXiv:2611.19123` v1（2026-11-14）HTML/abs 并远程核验 `abhishek085/mcp-decision-layer` 的 `main/README.md` 与 `confirmatory-freeze-v1/docs/PREREG.md`；严格排除微调路由器及 `B`/`D`/`D-oracle`。11/11 字段完成，通过润色检查（`changed_protected_content: {}`）、`stamp-report`、`validate_report.py`（26 链接无误）与任务 `verify`（`verified: true`，`completion: complete`，`research_digest: 9010219044f82c1fcb7941a401cd2168091ded51f191fdaf5ddb1d0bafa57582`）。核心发现：封存测试集 119 实例（21 家族）上 `C` 相对 `A` 降 Token 69.5%–89.9%（Qwen ΔU=+0.364、Nemotron ΔU=+0.861 显著；Gemma +0.118 不显著且存在 890s 长尾）；2,000 工具规模下 `A` 溢出归零而 `C` 保持 90% 成功率；返回结构提示是一阶变量（Ext-1 上 Gemma +22.7pp、Nemotron +39.5pp，无提示反输 `A`）。临时目录 `.tmp/20261222t025132z-3da313aa` 待确认清理。
 
 - 2026-12-22：按用户要求删除 T006 报告目录 `research-reports/harness/ptc/bitter-lesson-of-tool-calling__20261221-202919`（1 个文件，38,489 字节，无链接属性）。T006 任务状态由 partial 恢复为 planned，移除成果索引引用；历史交付记录保留。同步重建图谱与索引。
+
+- 2026-12-22：开始 T007（Is Bash All You Need?），run_id `20261222t083109z-62bd922a`，报告 ID `report-44fdb3a846934d12acf51dce034330d3`，视角 `paper`，工作分类 `效果分析`。沿用原验收要求，无前置依赖，主题核心问题仍为空。
+
+- 2026-12-22：T007 阶段交付，报告目录 `is-bash-all-you-need__20261222-164939/`，报告 ID `report-44fdb3a846934d12acf51dce034330d3`，run_id `20261222t083109z-62bd922a`。核对 `arXiv:2609.11999` v1（2026-09-10）abs/html 全文及表 1–12 并复算差值与 cache-read 占比；未本地搭建双基准或复跑模型。11 项字段中 10 项完成（`confirmed`/`inferred`）、`implementation` 因无公开代码仓库、提示词正文、工具 schema JSON 及数值化执行预算记为 `unknown`。通过润色快照检查（`changed_protected_content: {}`）、`sync-report-note`、`stamp-report` 与任务 `verify`（`verified: true`，`completion: partial`，`research_digest: 8a8e38f7967e223cb659bc7ca67067e4859e03f3f2f281807e86fe50a3e62d08`）。临时目录 `.tmp/20261222t083109z-62bd922a`（13 文件，427,471 字节）待确认清理。
