@@ -3,7 +3,7 @@ window.RESEARCH_GRAPH = {
   "schemaVersion": 2,
   "repository": "technologyHu/research",
   "branch": "openjiuwen-harness",
-  "fingerprint": "8f62c488f2bb8fa8",
+  "fingerprint": "10360f832f7a6cda",
   "types": {
     "paper": "论文",
     "open-source": "开源项目",
@@ -23,8 +23,8 @@ window.RESEARCH_GRAPH = {
   "stats": {
     "themes": 6,
     "types": 4,
-    "objects": 9,
-    "reports": 9
+    "objects": 8,
+    "reports": 8
   },
   "updatedAt": "2026-12-22",
   "nodes": [
@@ -453,50 +453,6 @@ window.RESEARCH_GRAPH = {
       "y": 0.666757
     },
     {
-      "id": "work:research-reports/harness-ptc:T006",
-      "kind": "object",
-      "type": "paper",
-      "label": "14 个模型的对照可用于判断不同模型、不同调用结构下的收益是否一致。",
-      "displayLabel": "bitter-lesson-of-tool-calling",
-      "target": "The Bitter Lesson of Tool Calling",
-      "taskId": "T006",
-      "theme": "research-reports/harness-ptc",
-      "path": "research-reports/harness/ptc/plan.md",
-      "objectId": "bitter-lesson-of-tool-calling",
-      "plannedViews": "paper",
-      "plannedCategories": [
-        "效果分析"
-      ],
-      "plannedCategory": "效果分析",
-      "status": "partial",
-      "priority": "P0",
-      "runId": "",
-      "updatedAt": "2026-12-22",
-      "color": "#ffbe75",
-      "statusLabel": "部分完成",
-      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/plan.md",
-      "reportIds": [
-        "report:report-c31af20018944a19b1c3f8e9a4290daf"
-      ],
-      "pendingReportIds": [],
-      "sourceKind": "plan",
-      "perspectives": [
-        "paper"
-      ],
-      "categories": [
-        "效果分析"
-      ],
-      "relatedThemes": [],
-      "objectIds": [
-        "bitter-lesson-of-tool-calling"
-      ],
-      "themes": [
-        "research-reports/harness-ptc"
-      ],
-      "x": 0.382897,
-      "y": 0.864652
-    },
-    {
       "id": "work:research-reports/personal-agent:T001",
       "kind": "object",
       "type": "product",
@@ -627,12 +583,6 @@ window.RESEARCH_GRAPH = {
     {
       "source": "theme:research-reports/harness-ptc",
       "target": "work:research-reports/harness-ptc:T004",
-      "relation": "includes",
-      "evidence": "research-reports/harness/ptc/plan.md"
-    },
-    {
-      "source": "theme:research-reports/harness-ptc",
-      "target": "work:research-reports/harness-ptc:T006",
       "relation": "includes",
       "evidence": "research-reports/harness/ptc/plan.md"
     },
@@ -862,48 +812,6 @@ window.RESEARCH_GRAPH = {
       "associationStatus": "explicit",
       "workIds": [
         "work:research-reports/harness-architecture:T002"
-      ]
-    },
-    {
-      "id": "report:report-c31af20018944a19b1c3f8e9a4290daf",
-      "label": "The Bitter Lesson of Tool Calling：14 个模型上的 JSON 与 PTC 对照分析",
-      "path": "research-reports/harness/ptc/bitter-lesson-of-tool-calling__20261221-202919/report.md",
-      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/bitter-lesson-of-tool-calling__20261221-202919/report.md",
-      "status": "partial",
-      "statusLabel": "部分完成",
-      "type": "paper",
-      "updatedAt": "2026-12-21T20:29:19+08:00",
-      "createdAt": "2026-12-21T19:57:33+08:00",
-      "themeId": "harness-ptc",
-      "themePath": [
-        "harness",
-        "ptc"
-      ],
-      "perspectives": [
-        "paper"
-      ],
-      "categories": [
-        "效果分析"
-      ],
-      "relatedThemes": [],
-      "objectIds": [
-        "bitter-lesson-of-tool-calling"
-      ],
-      "sourceReports": [],
-      "objectNames": {
-        "bitter-lesson-of-tool-calling": "The Bitter Lesson of Tool Calling"
-      },
-      "createdBy": {
-        "github": null,
-        "email": "yangzequ1@huawei.com"
-      },
-      "updatedBy": {
-        "github": null,
-        "email": "yangzequ1@huawei.com"
-      },
-      "associationStatus": "explicit",
-      "workIds": [
-        "work:research-reports/harness-ptc:T006"
       ]
     },
     {
@@ -1209,12 +1117,11 @@ window.RESEARCH_GRAPH = {
       "planPath": "research-reports/harness/ptc/plan.md",
       "reportIds": [
         "report:report-7a1b867cb0c2466cbad227923ab16046",
-        "report:report-c31af20018944a19b1c3f8e9a4290daf",
         "report:report-d6f971b43f14443cb4247d8f8d2c38e6"
       ],
       "nextSteps": [
         "I-PTC：已重构有状态程序化工具调用与 PTC-Bench 报告，覆盖方法过程、固定commit源码映射、三个官方任务的手写运行案例、主表/子集/全组合消融/外部基准/成本分析。Qwen 71.8%（完整）与77.8%（Raw）是配置差异，纠正旧报告冲突判断。剩余缺口：取得论文历史v1.0快照、逐任务答案/验证器/Token修订与原始运行配置；当前单次上传且无tag/release，不能严格还原原论文。",
-        "The Bitter Lesson of Tool Calling：已交付14 模型 JSON 与 PTC 对照报告，覆盖表 1–6 全量复算、四套样本口径、PTC 落后情形及五项一致性审计（表 6 并行类目重复、GPT-5.4-mini 日期矛盾、18.8% 无分链长表、Context Rot 反弹归因、execute 命名不一致）。剩余缺口：承诺随 harness 发布的完整 entry ID 清单、随机种子、合成并行语料/干扰池及评测代码仓库均未公开，无法核验 309 条抽样与实现映射。",
+        "The Bitter Lesson of Tool Calling：报告已按用户要求删除，待重新调研。核对 309 条抽样来源、完整 entry ID 清单、随机种子、合成语料与评测代码是否公开，区分论文结果与可核验实现。",
         "Six Pitfalls in Measuring the Cost of Coding Agents：查计费记录和两套任务集的结果，追踪至少一例成本结论反转的原因。",
         "Beyond Plain MCP：核对无路由器实验配置，区分预注册测试和开发集探索，排除微调路由器的结果。",
         "Deploying Programmatic Tool Calling for Large-Scale Agentic Systems：查明 26,528 次调用的统计范围、流量分布与同期改动，明确观察性对照的归因限制。",
@@ -3255,7 +3162,7 @@ window.RESEARCH_GRAPH = {
       "plannedCategories": [
         "效果分析"
       ],
-      "statusLabel": "部分完成"
+      "statusLabel": "待开始"
     },
     {
       "taskId": "T008",
