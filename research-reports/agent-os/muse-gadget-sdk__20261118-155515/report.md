@@ -204,6 +204,8 @@ SDK 实现配对、身份认证、安全长连接、能力声明和消息传送�
 
 ### 组件、部署和职责
 
+系统中的角色分为手机上的 Muse App、Meta 云端与用户专属 VM，以及运行在设备端的 Gadget SDK。各组件的运行位置和职责如下。
+
 | 组件 | 运行位置 | 职责 |
 | --- | --- | --- |
 | Muse App | 手机 | 登录、发现和配对 Gadget，查看主会话或独立会话。官方文档也描述了手机和 Web 客户端与用户 VM 的日常连接 |
@@ -216,6 +218,8 @@ SDK 实现配对、身份认证、安全长连接、能力声明和消息传送�
 开源仓库提供设备端实现，也包含视频测试手机应用、Web Flasher 和家居技能。Meta 的架构说明把 Hatch Agent 及其工具放在隔离的 runtime cell，凭证服务、推理代理和 Sentinel 运行于 cell 之外。正式 Muse App 的配对实现、云端鉴权及 VM 路由的内部代码未见于 SDK。产品模型更新与设备协议各自演进。 [Muse 安全架构][security] · [Meta 模型更新说明][models] · [设备 API 代码][api] · [仓库说明][repository]
 
 ## 2. 面向的场景
+
+SDK 面向三类场景：Muse 调用设备能力、用户通过设备与 Muse 对话，以及设备主动向 Muse 上报。各场景的用户体验、交互路径和对应实现如下。
 
 | 场景 | 用户体验和交互路径 | 示例对应的实现 |
 | --- | --- | --- |
@@ -231,6 +235,8 @@ Pebble Index 01 经蓝牙把录音交给手机，两条路线都由 Pebble App �
 
 ## 3. SDK 能力清单
 
+SDK 提供的能力覆盖设备身份与能力发现、远程执行与本机文件、ESP32 硬件接口、文本语音图片、局域网访问、基于 WASM（WebAssembly）的板端应用、访问用户 VM 数据，以及本地视频与开发工具。各项能力的接口和适用条件如下。
+
 | 能力 | SDK 提供的接口或实现 | 适用条件 |
 | --- | --- | --- |
 | 设备身份与能力发现 | `link.register` 上报设备身份及 `commands_v2`，`device.guide` 提供可按需读取的说明 | 设备已成功接入。启用板端应用的 ESP32 还可返回结构化屏幕、按钮、硬件设备和运行时信息。 [设备描述协议][device] |
@@ -244,7 +250,11 @@ Pebble Index 01 经蓝牙把录音交给手机，两条路线都由 Pebble App �
 
 ## 4. 技术原理与完整流程
 
+从首次接入到日常使用，设备与 Muse 的交互分为四个阶段：首次配对并取得凭证、建立连接并注册能力、对话与主动上报，以及访问 VM 文件和媒体链路。下面按此顺序展开。
+
 ### 4.1 首次接入与凭证
+
+首次接入由 Muse App 与设备完成 BLE（低功耗蓝牙）配对，向设备交付 SDK token、设备凭证和 VM 信息；设备再用设备凭证查询可用 VM，成功后保存配对记录。
 
 ```mermaid
 sequenceDiagram
@@ -274,7 +284,7 @@ sequenceDiagram
 **图 2：首次接入与凭证交付时序。** 以已联网的 Linux Gadget 为例，配对和凭证交付经 BLE，设备查 VM 时改用 HTTPS。（图源：自绘，依据 [BLE 消息处理][ble-setup]、[配对状态元数据][pairing-status]、[Linux 凭证校验][pair]。）
 
 1. **准备 SDK token。** 开发者从 Muse Gadgets 获取，Linux 安装时配置，ESP32 在固件构建或支持的 USB 配置入口设置。它标识 Gadget 集成。配对所得的设备 access/refresh token，以及随后查询获得的 VM bearer，都各有用途。 [SDK 入门][repository] · [Linux 配置][linux-readme] · [ESP32 配置][esp-readme] · [设备 API][api]
-2. **设备开启 BLE 配对。** 用户在 Muse App 开启开发者模式，选中附近的 Gadget。设备以 GATT 提供 `get_device_info`。社区配对 v5 在 BLE 上以 P-256 ECDH、HKDF-SHA256 和 AES-256-GCM 建立加密会话。Linux 依赖 App 侧确认，ESP32 还可以采用设备按钮或屏幕交互。社区设备缺少厂商身份验证，因此主动中间人仍是配对阶段的威胁。 [Linux 配对说明][linux-pair-guide] · [配对状态机][pairing] · [ESP32 配对说明][esp-pair]
+2. **设备开启 BLE 配对。** 用户在 Muse App 开启开发者模式，选中附近的 Gadget。设备以 GATT（BLE 通用属性协议）提供 `get_device_info`。社区配对 v5 在 BLE 上以 P-256 ECDH、HKDF-SHA256 和 AES-256-GCM 建立加密会话。Linux 依赖 App 侧确认，ESP32 还可以采用设备按钮或屏幕交互。社区设备缺少厂商身份验证，因此主动中间人仍是配对阶段的威胁。 [Linux 配对说明][linux-pair-guide] · [配对状态机][pairing] · [ESP32 配对说明][esp-pair]
 3. **App 交付设备凭证。** Linux 会在加密的 `pairing_confirmed` 状态中附上配置的 SDK token，再接收加密的 `provision_v2`，其中包括设备 access/refresh token、API 地址和 Noise 主机。ESP32 可同时接收 Wi-Fi 配置，已联网的 Linux 复用原连接。公开设备端代码确认 BLE 凭证交付及设备令牌服务的存在。图 1 中的 App 云端凭证申请是协议层归纳，正式 App 的精确请求顺序仍待确认。ESP32 代码还保留了未收到 refresh token 时兼容申请设备令牌的分支。 [Linux 凭证处理][ble-setup] · [配对状态元数据][pairing-status] · [ESP32 凭证分支][esp-credentials] · [设备令牌接口][mint]
 4. **设备校验并保存。** Linux 的 `_verify_and_save()` 用设备 access token 请求 `/fetch_vms`，获得可用 VM 后原子保存 `pairing.json`，包含本次配对的节点身份和凭证，再经 BLE 返回配置成功。ESP32 将配对数据持久化到 NVS，并按固件设置连接 VM 或重启建连。在线命令注册随后由设备会话完成。 [Linux 配对入口][pair] · [BLE 配置回报][ble-setup] · [ESP32 配置流程][esp-provision]
 
@@ -290,6 +300,8 @@ sequenceDiagram
 Linux 的 `provision_v2` 校验 `ssid` 和 `password` 字段为字符串，随后丢弃这两个值，复用本机网络。VM 查询失败时返回 `auth_failed`，凭证在查询有结果且会话仍允许提交的情况下才进入 `pairing.json`。ESP32 的兼容补发分支要求 Wi-Fi 已连接。 [Linux BLE 配置处理][ble-setup] · [Linux 配对入口][pair] · [配置原子替换][config-save] · [ESP32 凭证分支][esp-credentials]
 
 ### 4.2 建连、注册与调用
+
+设备查到 VM 后，通过 WSS 和 Noise 加密握手建立到 VM 的连接，注册自身能力，并按调用 ID 接收和回传结果。
 
 ```mermaid
 sequenceDiagram
@@ -323,6 +335,8 @@ sequenceDiagram
 
 ### 4.3 对话与上报
 
+本节说明设备侧的消息交互：Linux 如何提交消息并等待回复，ESP32 的普通语音留言与实时通话，以及脚本或板端应用如何主动向 Muse 上报。
+
 - **发送消息。** `musegadget send-user-msg` 把消息交给本地 Unix socket `/run/musegadget/musegadget.sock` 上的服务，服务复用已配对的设备会话，向 VM 发 `POST /chat/stream`。请求包含 `message`、`device_id`、`output_modality`，可选 `session_id` 用于独立会话，省略时投主会话。服务端的确认对象可用于跟踪提交，消息 ID 取决于服务端返回的内容。以 root 运行服务时，socket 归 root 和命令执行账户所在的组，权限设为 `0660`，root 和该组的进程可经它发消息。 [本地 socket][local-socket] · [发送接口][send] · [确认对象](https://github.com/facebookincubator/muse-gadget-sdk/blob/6a44074014daad1a623f54e62a169f514741836b/linux/src/musegadget/link_client.py#L917-L928) · [CLI 说明][linux-chat]
 - **跟踪回复。** `musegadget chat` 读取终端输入，也订阅 `/chat/subscribe` 的会话事件。`send-user-msg --wait` 可等待一轮回复。SDK 用确认对象中的消息 ID 关联回复。确认对象缺少可用的 ID 时，`--wait` 保留发送结果，返回 `reply: null` 并说明原因。主会话并发时，来自其他客户端的回复可能进入等待结果。 [终端交互][terminal] · [订阅实现][subscribe] · [等待与关联][wait] · [消息 ID 提取](https://github.com/facebookincubator/muse-gadget-sdk/blob/6a44074014daad1a623f54e62a169f514741836b/linux/src/musegadget/muse_turn.py#L187-L195)
 - **ESP32 的语音形态。** 普通语音留言按一次录音、一次提交处理，回复经会话事件呈现，屏幕或扬声器取决于设备能力。实时通话用 `POST /voice/realtime` 流式传音频与事件，并在结束时呼叫 `/voice/end-call`。实验性实时语音的专用连接不发送 `link.register`，设备控制仍使用原控制会话。 [普通对话实现][esp-chat] · [ESP32 实时语音][esp-voice] · [Linux 实时语音代码][linux-voice-code]
@@ -342,11 +356,15 @@ flowchart TD
 
 ### 4.4 VM 文件与媒体链路
 
+设备文件访问分为两条链路：本地文件操作由设备执行器在设备侧完成，设备主动发起的文件请求落在 VM 用户 home 下；媒体流则由手机经局域网直接送到 ESP32。
+
 Linux 的本地 `file.read`、`file.write` 由执行器在设备侧处理，每块最多 64 KiB，分块写入完成后才替换目标。设备主动发起的 `/fs/read`、`/fs/write` 使用 VM 用户 home 下的路径，由服务器决定是否为设备令牌开放。Linux 的缓冲式 VM 请求最多接收 1 MiB。ESP32 文档建议 VM 文件每次读取不超过 1024 字节，预留 JSON 转义和 Base64 膨胀空间。多次 VM append 请求分别提交。 [本地文件实现][fileops] · [Linux VM 数据接口][vm-data] · [ESP32 VM 数据接口][esp-requests]
 
 Android 和 iOS 的 Muse Gadgets Test 可将手机摄像头或片段通过局域网 TCP 发送到 ESP32，板上解码 H.264 或 VP8。仓库还记录了 USB 线缆镜像协议。手机投屏、USB 调试和设备与 Muse 的语音会话使用独立的协议入口。 [本地视频协议][video] · [线缆镜像协议][mirror] · [实时语音说明][esp-voice]
 
 ## 5. 代码实现与扩展示例
+
+本节先给出 Linux 与 ESP32 两端的源码阅读顺序，再用两个示例说明如何扩展设备能力：Linux 添加自定义只读命令，ESP32 可在固件级或板端应用级扩展。
 
 ### 源码阅读顺序
 
@@ -382,12 +400,16 @@ print(json.dumps({"total_bytes": usage.total, "free_bytes": usage.free}))
 
 ### 5.2 ESP32 扩展的两种层级
 
+ESP32 侧扩展设备能力有两种层级：直接编译进固件的命令，以及基于 WASM 的板端应用。
+
 - **固件级。** 增加板级驱动或控制逻辑，在 `build_register_json()` 声明参数与行为，在 `on_ws_command()` 实现。已有板型的 `sensors.read` 可作为参考。耗时任务应交专用设备任务处理，避免阻塞处理在线会话的任务。 [命令扩展步骤][esp-extension] · [注册实现][esp-register] · [命令处理][esp-app]
 - **板端应用级。** 设备先通过 `device.guide` 报告硬件设备、屏幕和内存预算，`app.api` 再分片返回完整的应用 API 文本。应用从 `gadget` 模块导入 Host API，通过清单声明所需设备和权限，可用 `app.run` 启动，或者经 `app.install` 放入设备启动器。可用于温度仪表、阈值监测、看板等，实际设备字段和执行器动作由固件提供。 [设备说明协议][device] · [应用 SDK][wasm] · [应用使用说明][wasm-permissions]
 
 板端模块导出 `on_start`，可选 `on_event`、`on_frame` 和 `on_stop`。请求 VM 等耗时工作立即返回操作 ID，应用用 `EV_DONE` 接收结果。在应用清单中，`requires` 是启动时需满足的依赖，`uses` 声明会使用的设备与权限。应用退出后内存释放，可用 `state_save` 和 `state_load` 保存跨运行状态。 [应用生命周期][wasm-lifecycle] · [应用清单与权限][wasm-permissions]
 
 ## 6. 边界与设计启示
+
+从源码和协议可以确认，这套 SDK 的边界主要在设备权限归属、消息确认语义、资源上限和云服务依赖；对 Agent OS 的启示相应落在身份、能力契约与权限分层上。具体如下。
 
 - **设备权限。** Linux 命令和文件操作具有执行账户的访问权，账户能够 sudo 时，实际权限面会扩大。凭证由服务管理，命令子进程使用指定运行账户。可选的 `command_guard` 示例通过覆写 `Service.run_command()` 检查命令及参数，并写入摘要链日志。设备协议通常未向执行器提供用户原始请求。缺少请求上下文时，Guard 根据命令策略作判断，并把请求范围检查记为 `not_evaluated`。示例遇到 `confirm` 会返回错误，用户审批和批准后的执行需要上层流程。Muse 官方资料将 Sentinel 描述为云端连接器动作和网络出站的权限服务。 [Linux 执行器][executor] · [Command Guard 示例][guard] · [请求范围检查](https://github.com/facebookincubator/muse-gadget-sdk/blob/6a44074014daad1a623f54e62a169f514741836b/linux/examples/command_guard/README.md#L73-L87) · [Muse 安全架构][security]
 - **消息确认与可靠告警。** `send-user-msg` 的 ACK 表示 VM 收到了会话消息。重试、去重、人工确认及跨渠道送达属于应用职责，现场告警也要管理并发和延迟。断线会留下物理动作是否已经执行的不确定性，设备能力设计应考虑查询真实状态和幂等。 [消息发送实现][send] · [Linux 断线行为][linux-readme]
@@ -396,6 +418,8 @@ print(json.dumps({"total_bytes": usage.total, "free_bytes": usage.free}))
 - **对 Agent OS 的启示。** 设备身份、能力契约、执行权限和传输机制可以独立设计。设备身份支持重新配对和撤销，`commands_v2` 表达调用契约，`device.guide` 补充跨命令的约定，执行权限由本地账户、应用权限或 VM 策略约束。传输层可复用连接，执行结果与对话确认仍有不同的失败语义。可撤销授权、可追溯的调用结果和关键告警的可靠投递，需要在相应的执行或业务层实现。 [设备协议][device] · [链路实现][link] · [Command Guard 示例][guard]
 
 ## 7. 验证范围
+
+本轮实际复跑的是 Linux 与 ESP32 的主机测试，覆盖范围见下表；实机配对、云端交互与固件构建仍待验证。
 
 本地 checkout 的 Git 远端对应 Meta 官方仓库，工作区干净，提交与参考报告相同。SDK 源码引用固定到该提交。产品说明沿用 2026 年 11 月 18 日查阅的官方资料。 [固定提交][commit] · [来源及覆盖说明](references/sources.md)
 

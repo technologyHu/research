@@ -41,6 +41,8 @@ research_digest: 18f9c111aa2b78daa2e651a5218ec26430064b59e84cd08e676fb2777845592
 
 ## 1. Codex Core 的 Submission 与 Event
 
+Core 通过 Submission 接收宿主和内部组件的输入，通过 Event 向外报告状态、增量和请求。本节先定义两种消息及其区别，再列出典型链路和固定提交的全部类型。
+
 ### 1.1 定义、区别和关系
 
 `Submission` 和 `Event` 是 Core 线程接口上方向相反的两种消息。一个提交可以启动任务，任务执行期间可发出多条事件。事件也可以来自 Core 内部的观察器和模型流。宿主收到某些事件后，还会把后续决定提交给 Core。[两条通道](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/mod.rs#L760-L766) · [Core 的多路输入](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/handlers.rs#L538-L600) · [App Server 消费事件](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/request_processors/thread_lifecycle.rs#L534-L599)
@@ -57,6 +59,8 @@ research_digest: 18f9c111aa2b78daa2e651a5218ec26430064b59e84cd08e676fb2777845592
 普通 `submit(op)` 返回入队时生成的提交 ID。带一次性回复的轮次输入还会等待 Core 的路由决定。轮次事件由 `Session::send_event` 填入活动轮次的 `TurnContext.sub_id`。一次启动可以对应多条同轮事件，追加输入则可以进入已有轮次。审批答复还有自己的提交 ID，Core 根据答复载荷里的审批 ID，以及可用的轮次 ID，找到原等待项。环境监听器可以直接发空 ID 的事件，模型目录更新也可以自行生成事件 ID。[提交 ID 与回执](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/mod.rs#L1195-L1266) · [轮次事件采用活动轮次 ID](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/mod.rs#L2773-L2783) · [启动与追加回执](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/protocol/src/turn_input.rs#L315-L341) · [审批等待项匹配](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/handlers.rs#L184-L226) · [空 ID 环境事件](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/environment_selection/attachment.rs#L79-L100) · [目录变化自行生成 ID](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/model_catalog_settings.rs#L13-L24)
 
 ### 1.2 典型场景和链路
+
+以下按触发来源列出四类链路：用户输入、审批答复、系统发起或环境变化，以及只由组件直接接收的信号。
 
 #### 1.2.1 用户发消息或追加输入
 
@@ -103,7 +107,7 @@ Goals 的续跑内容和 Queue 的调度动作都可由系统发起。Queue 中�
 
 #### 1.2.4 哪些信号由组件直接接收
 
-`submission_loop` 的 `tokio::select!` 同时等待 `rx_sub.recv()` 和独立的系统信号。正在执行的轮次、实时会话及其他组件也各有接收入口。表中的输出只有在相应处理分支实际发射时才存在。[提交循环的多个输入分支](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/handlers.rs#L522-L600)
+除提交队列外，Core 和 App Server 的多个组件还有自己的输入通道，这部分信号多数不经过 Submission，其中 mailbox 指子代理消息队列。`submission_loop` 的 `tokio::select!` 同时等待 `rx_sub.recv()` 和独立的系统信号。正在执行的轮次、实时会话及其他组件也各有接收入口。表中的输出只有在相应处理分支实际发射时才存在。[提交循环的多个输入分支](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/handlers.rs#L522-L600)
 
 | 信号 | 谁直接接收，如何消费 | Core 输出及客户端可见结果 |
 | --- | --- | --- |
@@ -121,6 +125,8 @@ Goals 的续跑内容和 Queue 的调度动作都可由系统发起。Queue 中�
 
 ### 1.3 四种信号分别能确认什么
 
+四类对外可观察的信号各自只证明流程到达某一阶段，不能互相替代：回执说明提交已被接受，单次响应完成和轮次终态反映模型或轮次的执行进度，历史记录只反映已保存内容。
+
 | 信号 | 能确认什么 | 接下来查什么 |
 | --- | --- | --- |
 | `turn/start` 成功回执 | Core 已接受输入。返回的 `turn.id` 可能是新轮次，也可能是接收追加输入的活动轮次。回执中的状态为 `inProgress`。 | 用该 ID 关联后续通知，或查询该轮状态。 |
@@ -137,6 +143,8 @@ Goals 的续跑内容和 Queue 的调度动作都可由系统发起。Queue 中�
 固定提交的 `SubmissionOp` 有 **2 种**。`Protocol` 包装下面列出的 **34 种** `Op`，`TurnInput` 包装轮次输入请求。附件先由宿主解析，再通过 Core 通道。两种提交共用 `Submission` 元数据和队列。[操作类型](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/submission.rs#L14-L27) · [Op 声明](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/protocol/src/protocol.rs#L733-L971) · [两种入队方式](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/mod.rs#L1195-L1266)
 
 #### 1.4.1 TurnInput 的载荷、路由和回执
+
+轮次输入提交的载荷有四种来源，Core 消费时另分四种输入类型；路由模式决定内容是启动新轮次、追加到活动轮次还是只作内部续接，结果通过四种一次性回执告知。
 
 | 提交载荷 `protocol::turn_input::TurnInput` | 典型来源和用途 |
 | --- | --- |
@@ -285,6 +293,8 @@ Goals 的续跑内容和 Queue 的调度动作都可由系统发起。Queue 中�
 
 ## 2. 一条需要审批的命令如何走完一轮
 
+一次需要审批的命令调用不会阻塞整个轮次：工具停在权限检查点等待决定，批准后继续执行并写回结果，由模型给出最终解释。
+
 假设用户在已有线程里说「运行检查命令，并根据结果解释失败原因」。模型决定调用命令工具，且这次执行按权限配置需要用户批准。下表描述批准后成功完成的路径。一次模型响应可能与工具执行重叠，所以能在第一条响应收尾前看到审批提示。
 
 | 阶段 | 谁向谁传什么 | 发生的状态变化 |
@@ -300,6 +310,8 @@ Goals 的续跑内容和 Queue 的调度动作都可由系统发起。Queue 中�
 
 ## 3. Core 如何启动轮次并接收后续输入
 
+Core 以线程、轮次和条目组织一次任务，提交循环接收输入并管理活动轮次，具体执行由独立的轮次任务推进。
+
 ### 3.1 线程、轮次和条目如何关联
 
 **线程（thread）** 是会话和历史的归属，使用 `threadId`。**轮次（turn）** 是线程内的一次调度任务。一个轮次可以产生多次模型响应。**条目（item）** 是客户端可识别的消息、工具命令等单元。App Server 的消息增量带 `threadId`、`turnId` 和 `itemId`，让客户端知道应该把文字或终端输出追加到哪一项。Core 在常规路径中用 `TurnContext.sub_id` 填充 `Event.id`，同轮事件共享该值。JSON-RPC 的请求 ID 用来配对请求和回复，例如一次人工审批。[Core Event 与 EventMsg](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/protocol/src/protocol.rs#L1549-L1575) · [活动轮次事件标识](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/mod.rs#L2773-L2783) · [助手文本增量映射](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server-protocol/src/protocol/event_mapping.rs#L371-L386) · [审批请求生成与等待任务](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/bespoke_event_handling.rs#L782-L861)
@@ -312,14 +324,20 @@ Goals 的续跑内容和 Queue 的调度动作都可由系统发起。Queue 中�
 
 ### 3.3 追加输入和中断分别做什么
 
-- **追加输入。** `turn/start` 会尝试把输入交给已有的可 steer 轮次。显式调用 `turn/steer` 则提供 `expectedTurnId`，Core 会核对活动轮次，并拒绝 ID 不匹配、空输入、review 或 compact 等不可 steer 的轮次。接受的内容加入当前轮次的待处理输入。采样器在合适的边界读入这些内容，配置允许的路径也可以抢占或排空正在进行的模型响应，再用追加输入采样。轮次 ID 沿用原值。[启动或追加输入的 RPC](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/request_processors/turn_processor.rs#L722-L804) · [Steer 的校验及入队](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn_input.rs#L1034-L1112) · [等待待处理用户输入](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/input_queue.rs#L341-L360) · [下一次采样前合并输入](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn.rs#L535-L571) · [区分采样抢占与取消轮次](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn.rs#L3136-L3201)
+两种操作都作用于活动轮次：追加输入沿用原轮次 ID 并影响后续采样，中断触发取消令牌和任务收尾，结果通过轮次终态通知确认。
+
+- **追加输入。** `turn/start` 会尝试把输入交给已有的可 steer（可追加输入）轮次。显式调用 `turn/steer` 则提供 `expectedTurnId`，Core 会核对活动轮次，并拒绝 ID 不匹配、空输入、review 或 compact 等不可 steer 的轮次。接受的内容加入当前轮次的待处理输入。采样器在合适的边界读入这些内容，配置允许的路径也可以抢占或排空正在进行的模型响应，再用追加输入采样。轮次 ID 沿用原值。[启动或追加输入的 RPC](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/request_processors/turn_processor.rs#L722-L804) · [Steer 的校验及入队](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn_input.rs#L1034-L1112) · [等待待处理用户输入](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/input_queue.rs#L341-L360) · [下一次采样前合并输入](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn.rs#L535-L571) · [区分采样抢占与取消轮次](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn.rs#L3136-L3201)
 - **停止活动轮次。** 带目标 ID 的 `turn/interrupt` 通常先在 App Server 登记待答复请求，再向 Core 提交中断操作。Core 触发取消令牌，给在途任务短暂的收尾机会，再撤销任务并清理剩余等待。listener 观察到目标轮次终态后回复；如果正常完结与中断竞争，正常终态也可以结清这次中断请求。客户端仍应查看 `turn/completed.turn.status`。启动期使用空 `turnId` 的分支在提交中断后就答复。[指定目标的中断请求](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/request_processors/turn_processor.rs#L1532-L1629) · [取消令牌和任务收尾](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/tasks/mod.rs#L1196-L1243) · [在途任务及审批等待的清理](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/tasks/mod.rs#L688-L724) · [正常完结也可答复仍在等待的中断请求](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/bespoke_event_handling.rs#L202-L222) · [中止时答复中断请求](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/bespoke_event_handling.rs#L1288-L1305)
 
 ## 4. 模型响应如何驱动工具和下一次采样
 
+工具调用从模型响应中识别，经权限检查后执行，结果写回历史并决定同一轮是否继续采样。
+
 Core 的模型连接与 App Server 的客户端连接属于两段协议。模型侧可用 SSE 或 Responses WebSocket，两者都把提供方的事件转换为统一的 `ResponseEvent`。采样器按这些事件推进当前请求。它处理 `OutputItemAdded` 来建立输出条目的状态，处理 `OutputTextDelta` 来更新可展示文本，并在 `OutputItemDone` 时检查该项是助手输出还是完整的工具调用。文本增量只有在对应条目允许流式显示时才继续发往客户端。[模型流事件归一化](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/codex-api/src/sse/responses.rs#L400-L496) · [WebSocket 复用同一解析逻辑](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/codex-api/src/endpoint/responses_websocket.rs#L995-L1020) · [输出 item 的起始处理](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn.rs#L3445-L3529) · [文本增量与展示条件](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn.rs#L3681-L3712)
 
 ### 4.1 完整工具调用何时开始执行
+
+工具调用在模型输出完整调用项后才进入执行，并行与否由路由器声明，开始时机还受处理模式影响。
 
 识别到工具调用后，Core 先记录模型输出的调用 item，再创建带子取消令牌的工具执行任务。工具是否可以并行由路由器声明，执行器以读锁放行可并行调用，需独占的调用拿写锁。拿到执行位置前，调用还可能因取消或预算条件结束。Core 用 `FuturesOrdered` 收集工具 future，采样器收尾时按序写回结果。工具在途时仍可产生进度事件，收集顺序与实际何时开始、何时显示输出是两件事。[工具识别、记录及派发条件](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/stream_events_utils.rs#L351-L423) · [工具任务派发与并行锁](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/tools/parallel.rs#L309-L346) · [采样结束时收集工具结果](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn.rs#L3832-L3879) · [工具结果写回模型历史](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn.rs#L2904-L2929)
 
@@ -327,11 +345,15 @@ Core 的模型连接与 App Server 的客户端连接属于两段协议。模型
 
 ### 4.2 审批如何暂停和恢复工具
 
+人工审批通过登记等待项暂停工具，客户端答复经提交队列回到 Core，再按审批 ID 或调用 ID 唤醒对应等待项。
+
 工具进入人工审批时，Core 在活动轮次里登记一个待处理项，保存一次性通道 `oneshot` 的发送端。工具发 `ExecApprovalRequest` 后等待接收端。App Server 将这个事件转换为带 JSON-RPC 请求 ID 的 `item/commandExecution/requestApproval`，请求里另有 `threadId`、`turnId`、`itemId` 和可选的 `approvalId`。listener 派出等待答复的任务，继续消费其余 Core 事件。[登记审批及等待决定](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/mod.rs#L3347-L3465) · [审批请求生成与等待任务](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/bespoke_event_handling.rs#L782-L861)
 
 客户端答复后，App Server 把 accept、decline 或 cancel 等决定转换成 Core 的决定，经 `Op::ExecApproval` 送回线程提交队列。Core 用审批 ID 或回退到调用 ID 匹配等待项，核对轮次和决定，再把决定交给工具。批准可以放行执行，拒绝结束这次权限等待，取消可中断对应轮次。审批界面需要把用户的答复发给原请求 ID，Core 才能继续处理该工具。[用户决定到 Core 决定的映射](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/bespoke_event_handling.rs#L2095-L2142) · [将审批回复送回 Core](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/bespoke_event_handling.rs#L2206-L2221) · [认领审批并唤醒等待任务](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/handlers.rs#L182-L226)
 
 ### 4.3 命令结束后为何还要等一个模型响应
+
+同一轮是否继续采样由工具结果和待处理输入共同决定，命令执行完成和模型响应完成都只是进度，整轮结果以最终的 turn.status 为准。
 
 执行中的终端输出可以通过 `item/commandExecution/outputDelta` 展示。工具结束时，命令条目可以带退出码，采样器再把工具结果写进会话的模型历史。外层循环根据 `model_needs_follow_up || has_pending_input` 判断同一轮还要不要采样。模型请求明确返回 `end_turn: false` 也可以要求继续。此时工具条目状态和模型响应状态都只是执行进度，整个轮次的结果由最终的 `turn.status` 表示。[命令输出增量来源](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/exec.rs#L1224-L1260) · [命令输出增量的协议映射](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server-protocol/src/protocol/event_mapping.rs#L448-L462) · [工具条目的退出状态](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/tools/events.rs#L515-L558) · [工具结果写回模型历史](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn.rs#L2904-L2929) · [单次响应完成与用量](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn.rs#L3594-L3679) · [同一轮里的续采样条件](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn.rs#L677-L725)
 
@@ -339,7 +361,9 @@ Core 的模型连接与 App Server 的客户端连接属于两段协议。模型
 
 ## 5. 客户端能观察到什么
 
-App Server 为线程维护 listener。它接收 Core 的 `Event { id, msg }`，先更新供客户端读取的活动轮次状态，再做协议转换并交给相应连接。因此，客户端看到的结构是 App Server 的轮次与条目视图。原始模型响应事件还有实验能力开关。TUI 根据通知更新界面，`codex exec --json` 则把通知转换成自己的 JSONL 事件。[线程监听和通知顺序](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/request_processors/thread_lifecycle.rs#L509-L599) · [TUI 消费通知](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/tui/src/chatwidget/protocol.rs#L125-L150) · [exec JSONL 事件转换](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L474-L552)
+客户端看到的是 App Server 的轮次与条目视图，Core 的原始事件先经线程监听器更新状态，再转换为客户端通知。
+
+App Server 为线程维护 listener（监听器）。它接收 Core 的 `Event { id, msg }`，先更新供客户端读取的活动轮次状态，再做协议转换并交给相应连接。因此，客户端看到的结构是 App Server 的轮次与条目视图。原始模型响应事件还有实验能力开关。TUI 根据通知更新界面，`codex exec --json` 则把通知转换成自己的 JSONL 事件。[线程监听和通知顺序](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/request_processors/thread_lifecycle.rs#L509-L599) · [TUI 消费通知](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/tui/src/chatwidget/protocol.rs#L125-L150) · [exec JSONL 事件转换](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L474-L552)
 
 | 阶段或数据 | Core 与 App Server 的对应关系 |
 | --- | --- |
@@ -351,6 +375,8 @@ App Server 为线程维护 listener。它接收 Core 的 `Event { id, msg }`，�
 有最终助手消息时，终态通知的 `turn.items` 只带该项，`itemsView` 为 `summary`。其余情况返回空数组，视图为 `notLoaded`。需要恢复命令、消息等其他已保存条目时，应查询历史。[App Server 通知方法](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server-protocol/src/protocol/common.rs#L2084-L2140) · [终态转换为客户端状态](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/bespoke_event_handling.rs#L1582-L1657) · [终态通知中的条目视图](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/bespoke_event_handling.rs#L1415-L1442)
 
 ### 5.1 过载时哪些消息会丢失
+
+队列满时消息是否丢失取决于交付位置：普通通知尝试立即入队，满时可能丢弃；指定通知和部分出站消息等待容量；服务器请求收到错误；支持主动断开的连接会被断开。
 
 每线程 listener 依次处理其收到的事件。模型、工具和后台任务仍是并发生产者，而且从 listener 到客户端还有传输队列。下表中的规则适用于这一版 App Server 的具体交付路径。
 
@@ -369,11 +395,15 @@ Rollout 是 Codex 按线程保存的运行记录。它的写入和 App Server �
 
 ### 6.1 收到 turn/completed 时，什么已经发生
 
+收到 turn/completed 时，记录的追加和落盘可能尚未完成，是否以及何时落盘取决于实际写入路径。
+
 在常规轮次的终态发送路径上，Core 先尝试将 `TurnComplete` 或 `TurnAborted` 作为 `RolloutItem::EventMsg` 追加到历史，再把事件送入事件队列。对本地 rollout 写入器，追加和 `flush` 是不同操作。追加将记录放进写入队列，`flush` 等待写入任务回执。Core 在发出终态之后还有收尾 `flush`，且追加失败时仍可继续发送事件。[Core 追加终态记录并入队](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/mod.rs#L2993-L3042) · [Core 记录追加失败](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/mod.rs#L5421-L5445) · [Rollout 追加和 flush 回执](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/rollout/src/recorder.rs#L1104-L1157) · [Core 终态及收尾动作](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/tasks/mod.rs#L1037-L1116)
 
 App Server 的 listener 处理终态时，还有一条**先等待写入**的分支。它先判断线程是否有可用状态库、终态是否符合发布读状态的条件。比如临时线程跳过发布，Goal 仍活跃的正常完成结果也跳过。符合条件时，App Server 先等 `flush_rollout()` 成功，再写入线程的待关注状态。有新读状态可发布时，先发 `thread/readState/changed`，然后继续发送 `turn/completed`。跳过读状态、等待写入失败或读状态更新失败时，listener 仍继续处理终态。收到 `turn/completed` 因此只能确认公开的轮次结果，判断落盘需要另外核对写入路径或已保存历史。[读状态发布条件和写入时序](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/request_processors/thread_read_state.rs#L67-L155) · [线程监听和通知顺序](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/request_processors/thread_lifecycle.rs#L509-L599)
 
 ### 6.2 历史里有什么，重连又能补回什么
+
+历史只保存筛选后的记录，重连或重启后能补回的内容有限；实时增量、条目开始事件和待审批提示等瞬时事件不在历史中，上一进程的审批等待也无法补回。
 
 Rollout 筛选需要保存的记录。常规轮次的起止、适用的完成条目和模型历史有持久记录，旧版 history mode 还有兼容事件。文本和命令输出的实时增量、item 开始事件、待审批提示属于瞬时事件。Core 用保存的 `ResponseItem` 和压缩记录等恢复模型上下文，App Server 用历史记录和适用的活动快照组装客户端可读的轮次视图。[Rollout 筛选策略](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/rollout/src/policy.rs#L128-L229) · [从 rollout 重建模型历史](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/rollout_reconstruction.rs#L526-L581) · [已保存轮次和活动快照](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/request_processors/thread_processor.rs#L3479-L3516)
 
@@ -387,11 +417,15 @@ Rollout 筛选需要保存的记录。常规轮次的起止、适用的完成条
 
 ## 7. 还有哪些机制会让 Codex 继续工作
 
+除客户端显式提交外，Hooks、Goals 和子代理消息也能让当前轮次继续或触发新的轮次，它们分别经过钩子运行时、线程空闲回调和 mailbox 变更入口。
+
 - **Hooks 可以改变当前轮次。** `PreToolUse` 在工具执行前调用，可阻止执行或改写输入。`PermissionRequest` 可参与权限判断，强制人工审批的分支仍等待人工决定。普通采样已无后续工作时，`Stop` hook 若返回阻止停止并提供反馈，Core 会把反馈作为输入写回当前轮次，继续采样。[PreToolUse 钩子](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/hook_runtime.rs#L192-L268) · [权限钩子与人工审批](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/tools/approvals.rs#L591-L635) · [Stop 钩子及后续采样](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn.rs#L833-L881)
 - **Goals 可以申请新的轮次。** Core 在收尾后释放活动轮次槽，且没有应优先触发轮次的 mailbox 工作时，才发出线程空闲回调。Goal 扩展在回调中读取持久目标，并检查功能可用、没有续跑推迟标记、目标仍为 `Active`，再经 `start_turn_if_idle` 申请启动新轮次。恢复仍加载的线程时，App Server 在发送 resume 响应和重发待处理请求后，也会检查线程是否空闲。Core 对活动轮次、预算、mailbox 和计划模式等条件再次校验。连续三个自动轮次满足空响应判定时，对应目标可变成 `Blocked`。[Core 发出线程空闲回调的条件](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/tasks/lifecycle.rs#L58-L82) · [Goal 的恢复与空闲回调](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/ext/goal/src/extension.rs#L165-L202) · [活跃目标申请续跑](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/ext/goal/src/runtime.rs#L434-L512) · [自动轮次的准入条件](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/turn_input.rs#L597-L664) · [已加载线程的 resume 和请求重发](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/request_processors/thread_lifecycle.rs#L1302-L1336) · [自动续跑的空响应判定](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/ext/goal/src/accounting.rs#L228-L246) · [被判定为空响应时的状态](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/ext/goal/src/runtime.rs#L313-L334)
 - **子代理消息可以带来待处理工作。** 提交循环能接收 mailbox 的变更通知。功能开启或会话有待恢复的睡眠任务时，可以尝试启动待处理工作。消息是否并入当前轮次还受交付阶段控制。比如当前轮次已经给出终态回答时，迟到的子代理消息先留待后续轮次。[提交循环的等待和分发](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/session/handlers.rs#L522-L645) · [子代理消息的交付阶段](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/core/src/state/turn.rs#L49-L67)
 
 ## 8. 验证依据与边界
+
+本次以固定提交的静态源码和三项集成测试断言核实机制，集成测试尚未运行，队列过载时序和托管服务内部实现不在验证范围内。
 
 除实现代码外，对照了三个集成测试的关键断言。
 

@@ -227,6 +227,8 @@ Claude Tag 把团队委派、共同接续、工具执行和长期跟进放进 Sl
 
 ## 2. 产品身份与时间范围
 
+Claude Tag 由 Anthropic 提供，当前在 Team 和 Enterprise 套餐中以 Slack 为协作入口，仍处于 Public Beta；发布资料与当前文档存在差异，本报告以当前文档判断能力与限制。
+
 ### 2.1 产品归属与用户
 
 产品提供方为 Anthropic。2026-06-23 的发布博客将其描述为 Claude Code 向更主动、更适合团队工作的方向演进；截至本轮读取的文档，Claude Tag 仍标为 Public Beta。它在 Anthropic 第一方服务的 Team 和 Enterprise 套餐中提供，Slack 是已文档化的协作入口。个人套餐或第三方部署不因能调用 Claude 模型就自动获得 Claude Tag。[发布博客](references/article-64748ac3266300d1.md)、[产品总览](https://claude.com/docs/claude-tag/overview)（[归档](references/article-faa09f0bec99b66b.md)）
@@ -236,6 +238,8 @@ Claude Tag 把团队委派、共同接续、工具执行和长期跟进放进 Sl
 官方文档说明公开设计和配置规则，官方插件提供可读实现，Anthropic 的内部使用披露说明它在自家工作流中的采用。这些证据仍不足以代替独立效果评测。本轮没有核实 Claude Tag 独立客户数量、收入、留存率或外部生产部署规模，也不把 Anthropic 整体用户与融资规模归给该产品。
 
 ### 2.2 发布资料与当前资料的区别
+
+产品能力在发布后有过变化，本报告用发布资料说明起点，用当前文档判断当前能力与限制。
 
 | 时点 | 可核实内容 | 本报告如何使用 |
 | --- | --- | --- |
@@ -247,13 +251,17 @@ Claude Tag 把团队委派、共同接续、工具执行和长期跟进放进 Sl
 
 ## 3. 从部署到交付的工作流程
 
+以下流程依据当前文档梳理：管理员先完成开通，团队在频道中委派并在线程接续任务，对话记录与笔记跨任务保留，Routine 负责按时间或事件持续运行。本轮未实际部署或执行这些步骤。
+
 ### 3.1 管理员准备
 
-当前配置向导需要 Claude 组织 Owner 及 Slack 工作区管理员配合。基本路径是安装应用并交换配对码、按套餐准备资金、选择频道并上线，然后配置工具访问并测试。当前指南列出的前提还包括启用组织的 Routines 能力；ZDR、CMEK 和指定的本地模式 HIPAA 配置会限制产品可用性。[当前配置指南](references/article-8df6067f0d0f34e8.md)
+当前配置向导需要 Claude 组织 Owner 及 Slack 工作区管理员配合。基本路径是安装应用并交换配对码、按套餐准备资金、选择频道并上线，然后配置工具访问并测试。当前指南列出的前提还包括启用组织的 Routines 能力；零数据保留（ZDR）、客户管理加密密钥（CMEK）和指定的本地模式 HIPAA 配置会限制产品可用性。[当前配置指南](references/article-8df6067f0d0f34e8.md)
 
 发布博客建议在私有频道测试；当前配置指南的 launch 步骤要求至少选择一个公开频道。这是需要保留的文档时间差。实施时应按实际向导操作，并为公开试点频道配置非敏感的最小访问集合；不能照抄早期“四步开通”就假定今天所有界面与前提都相同。[发布时步骤](references/article-64748ac3266300d1.md)、[当前配置前提](references/article-8df6067f0d0f34e8.md)
 
 ### 3.2 一次共享任务
+
+共享任务由频道消息发起，同事可在同一线程接续，对话记录与临时沙箱的生命周期不同。
 
 以“调查某次部署后的延迟升高，并交付根因证据及 draft PR”为例，文档化路径是：
 
@@ -301,6 +309,8 @@ sequenceDiagram
 
 ### 3.3 哪些状态会保留
 
+沙箱释放后，线程记录、频道与工作区笔记以及已推向外部系统的产物保留，只存在于沙箱的文件不保留。
+
 | 状态 | 沙箱释放后的情况 | 使用上的含义 |
 | --- | --- | --- |
 | 线程及 session transcript | 保留；重启通常归档旧 session，而非删除其记录 | 对话连续性与数据删除需要分别管理 |
@@ -327,9 +337,11 @@ Routine 是预设的持续工作，可以按时间运行、关注频道主题或
 
 ## 4. 共享上下文、记忆与主动参与
 
+Claude Tag 依靠频道笔记保存长期记忆，并依据上下文、记忆和固定指令决定是否主动参与；两者都有明确的范围与限制。
+
 ### 4.1 记忆的边界
 
-Claude Tag 的长期记忆以笔记形式描述。用户可以明确要求保存，Claude 工作时也会主动保存事实；它还可以按请求查看同频道过去 session 的 transcript，但文档明确说不能对这些历史 session 做全文搜索。故“读得到历史”“保存了笔记”和“当前模型上下文中已有全部内容”是不同能力。[记忆文档](references/article-041f3893dd104163.md)
+长期记忆是用户可以查看、纠正的笔记，不等于模型记住了全部历史对话。用户可以明确要求保存，Claude 工作时也会主动保存事实；它还可以按请求查看同频道过去 session 的 transcript，但文档明确说不能对这些历史 session 做全文搜索。故“读得到历史”“保存了笔记”和“当前模型上下文中已有全部内容”是不同能力。[记忆文档](references/article-041f3893dd104163.md)
 
 | 工作位置 | 读取哪些笔记 | 可以写到哪里 |
 | --- | --- | --- |
@@ -340,9 +352,11 @@ Claude Tag 的长期记忆以笔记形式描述。用户可以明确要求保存
 
 依据：[记忆读写矩阵](references/article-041f3893dd104163.md)、[群组 DM 的区别](references/article-539c06b36eb3264b.md)。不同工作区保持分离。频道从公开变成私有时，频道笔记继续属于该频道，但以前写入工作区的笔记仍共享，需由 Owner 处理不应继续共享的条目。不能把频道改为私有理解成自动收回历史共享知识。
 
-频道成员可以查看和纠正频道记忆，Owner 可在管理界面查看、编辑和删除记忆文件。适合保存在记忆中的，是仓库约定、负责人、术语等稳定事实；长篇操作手册更适合放在可读取的仓库或文档中。公开资料没有披露底层索引、召回算法及全部存储实现，因此本报告不将这些笔记机制扩写成未经证实的 RAG 架构。[记忆管理](references/article-041f3893dd104163.md)
+频道成员可以查看和纠正频道记忆，Owner 可在管理界面查看、编辑和删除记忆文件。适合保存在记忆中的，是仓库约定、负责人、术语等稳定事实；长篇操作手册更适合放在可读取的仓库或文档中。公开资料没有披露底层索引、召回算法及全部存储实现，因此本报告不将这些笔记机制扩写成未经证实的检索增强生成（RAG）架构。[记忆管理](references/article-041f3893dd104163.md)
 
 ### 4.2 主动参与如何发生
+
+主动参与从逐条消息分类改为结合频道上下文、记忆和固定指令判断是否行动，具体响应方式还受当前参与选项约束。
 
 8 月更新说明，早期用轻量分类器逐条判断是否行动，更新后结合频道上下文、记忆及固定指令，选择短回复、深入工作、把新消息路由给已有工作，或保持沉默。官方称判断何时参与约改善 30%，但没有给出可独立复现的完整评测数据，不能据此推定业务成功率提高同样幅度。[官方更新](https://claude.com/resources/articles/claude-tag-now-reads-even-more-of-the-room)（[归档](references/article-b1e3bd713400bfa8.md)）
 
@@ -360,7 +374,11 @@ Claude Tag 的长期记忆以笔记形式描述。用户可以明确要求保存
 
 ## 5. 组织身份、权限与数据治理
 
+同一入口下，共享任务、个人连接器、Routine 和各类 DM 使用不同身份；访问范围由配置位置、凭证注入和网络许可共同决定，审计与数据删除能力目前仍有限。
+
 ### 5.1 同一入口包含多条身份路径
+
+共享任务、个人连接器、Routine、群组 DM 与一对一 DM 分别对应不同身份与访问范围。
 
 | 情境 | 外部系统身份与访问 | 关键限制 |
 | --- | --- | --- |
@@ -377,6 +395,8 @@ Claude Tag 的长期记忆以笔记形式描述。用户可以明确要求保存
 个人连接器提供 Allow、Allow with review 和拒绝等选择。敏感内容检测会拦住部分结果等待复核，但官方明确它不保证检测完整，也不判断其他频道成员是否拥有同样的数据访问权。Enterprise 可要求逐条结果人工复核；这项控制适用于个人连接器结果，不能泛化成对所有服务账号写操作的统一审批保证。[个人连接器审批与复核](references/article-0f885c634cf82a12.md)
 
 ### 5.2 Scope、凭证与网络
+
+访问边界取决于权限配置应用的位置，连接器凭证在网络边界按规则注入，网络出口另受域名和环境许可约束。
 
 访问可以配置在整个 Slack、工作区、单个频道或符合频道规则的范围中。Bundle 是一组配置，是否隔离取决于它应用的位置。把财务凭证加到工作区根 scope 会让下属频道继承；把它只加到指定私有频道，才形成相应边界。当前文档还提醒，通过 Connectors 标签首次添加某服务凭证会默认应用到全部 Slack；需要窄范围时，应采用频道或尚未绑定位置的 bundle 路径。[凭证隔离](references/article-5b9da236e1de602b.md)、[工具配置](references/article-ae1ffc4639543a32.md)
 
@@ -402,6 +422,8 @@ flowchart TB
 
 ### 5.3 审计与删除
 
+当前可观察性依赖 Activity 与外部系统记录，官方明确它不构成完整逐动作日志；数据与记忆的保留、删除也需按现行规则单独核对。
+
 当前 Activity 页面有持续任务、记忆和网络事件等表面。Network events 是经过 Agent Proxy 的请求按小时导出的 JSON，明确不含 git 和 MCP 流量。官方当前文档也明确说，它不是每项任务及每次发起人的完整逐动作日志。排查还需要 Slack 线程、代码变更链接和每个外部服务自己的审计记录。[审计文档](references/article-52e576fe7eb3b354.md)
 
 数据保留是采用前的重要约束：beta 期间 transcript、记忆等没有自动到期保留期，组织的自定义保留设置不直接适用于这些记录。Slack 删除消息、停用账号、移除应用成员或关闭自动回复，均不能等同于清除已存数据。工作区断开、频道 scope 删除、记忆条目处理等操作各有不同效果。[数据生命周期](references/article-30785b58a7850991.md)
@@ -410,23 +432,27 @@ flowchart TB
 
 ## 6. 工具集成、代码工作与成本
 
+连接器、插件和环境分别承担授权、指引与运行职责；管理 API 和联邦身份面向 Enterprise 扩展，频道工作计入组织用量。
+
 ### 6.1 连接器、插件和环境分工
 
 连接器给 Agent 访问系统的身份和通路；插件及 skills 提供使用工具、查询数据与执行流程的指引；环境负责运行工具、启动脚本及网络访问级别。三者用途不同，添加插件本身不会授予目标服务权限。当前文档举出的集成类别包括知识文档、代码、数据仓库、监控、工单和 CRM。[工具配置](references/article-ae1ffc4639543a32.md)、[定制环境](references/article-7624d7b5fdb6dbfd.md)
 
 GitHub 路径支持按请求克隆获授权仓库、修改代码、开 draft PR，并订阅指定 PR 后处理 CI 或 review。仓库的 `CLAUDE.md` 可以提供项目说明和检查要求。安全插件能提示风险，但文档明确它不会阻断 commit 或 push；强制合并门禁应由仓库保护和 required checks 实现。[GitHub 指南](references/article-44712348604031f5.md)、[插件与代码审查](references/article-ae1ffc4639543a32.md)
 
-GitLab 的当前文档范围更窄：连接器用服务账号的 PAT 认证 GitLab API，可读内容、处理 issue、评论 MR 及查看 pipeline；它不为 git 提供认证，不能据此克隆私有项目或 push。公开互联网可达的自建 GitLab 可以配置 hostname；私网不可达实例不能直接按这一路径连接。不能把“支持 GitLab”写成与 GitHub 开发闭环完全等价。[GitLab 指南](references/article-a4881cea05abe47a.md)
+GitLab 的当前文档范围更窄：连接器用服务账号的个人访问令牌（PAT）认证 GitLab API，可读内容、处理 issue、评论 MR 及查看 pipeline；它不为 git 提供认证，不能据此克隆私有项目或 push。公开互联网可达的自建 GitLab 可以配置 hostname；私网不可达实例不能直接按这一路径连接。不能把“支持 GitLab”写成与 GitHub 开发闭环完全等价。[GitLab 指南](references/article-a4881cea05abe47a.md)
 
 ### 6.2 管理 API 与联邦身份
 
 Claude Tag API 是 Enterprise 的 beta 管理接口，用于频道和工作区设置、读取 bundle、管理 bundle 应用位置。文档列出 14 个端点，需要对应 read/write scope 的 Admin API key 与指定 beta header。它没有把配对、所有 bundle 编辑、预算和全部产品设置都暴露出来，更不能被解释成通用任务派发 API。[API 文档](https://platform.claude.com/docs/en/manage-claude/claude-tag-api)（[归档](references/article-86cc27c0048a3410.md)）
 
-联邦身份接入则让 Agent 以短期签名 token 向客户系统证明身份。当前文档提供 gateway、AWS role、Google Cloud identity 与 OAuth authorization server 四种路径，身份 JWT 有效期为 10 分钟。客户侧仍需验证签名、issuer、audience、expiry 和组织／Agent subject，再决定授予什么能力。合法签名并不意味着来自自己的组织，subject 检查不能省略。[联邦身份文档](references/article-7955fde05c74cee6.md)
+联邦身份接入则让 Agent 以短期签名 token 向客户系统证明身份。当前文档提供 gateway、AWS role、Google Cloud identity 与 OAuth authorization server 四种路径，身份 JSON Web Token（JWT）有效期为 10 分钟。客户侧仍需验证签名、issuer、audience、expiry 和组织／Agent subject，再决定授予什么能力。合法签名并不意味着来自自己的组织，subject 检查不能省略。[联邦身份文档](references/article-7955fde05c74cee6.md)
 
 安全文档也出现了 self-hosted environment：任务可运行于客户网络中的 runner，但在这些 session 中不能使用管理员添加的 Claude Tag connectors。该条件不足以宣称整个 Claude Tag 控制面、模型与记忆服务均可自托管，也不足以继续断言所有计算永远只能运行在 Anthropic 云内。[安全与运行环境](references/article-5b9da236e1de602b.md)
 
 ### 6.3 如何计费与控制预算
+
+频道与群组 DM 的工作计入组织用量，组织和频道预算达到上限后会停止工作，而读取与短回复不计费。
 
 | 活动 | 当前文档中的计费方式 |
 | --- | --- |
@@ -440,9 +466,11 @@ Claude Tag API 是 Enterprise 的 beta 管理接口，用于频道和工作区�
 
 组织和频道月度上限在 75% 与 90% 时提醒，到上限会停止并通知未完成。Cap 按 list price 统计，合同折扣在开票时应用；额度促销可能使部分用量页面显示零，应查看包含 list-price 用量的分析表。预算上限和吞吐限速也不同，提高预算不会解除 session rate limit。[预警、上限与统计口径](references/article-54511591c6c9b34c.md)
 
-当前可选择的模型受组织允许列表影响，包括 Opus 和 Sonnet，能够在线程中切换或设频道默认值；fast mode 可能以更高单位成本换更快输出。本轮没有查询实际组织的模型清单、发票或合同，也未取得统一每任务报价，因此不估算“每月每人多少钱”或固定 ROI。[模型选择](references/article-df9414689cc95c57.md)、[用量成本说明](references/article-54511591c6c9b34c.md)
+当前可选择的模型受组织允许列表影响，包括 Opus 和 Sonnet，能够在线程中切换或设频道默认值；fast mode 可能以更高单位成本换更快输出。本轮没有查询实际组织的模型清单、发票或合同，也未取得统一每任务报价，因此不估算“每月每人多少钱”或固定投资回报率（ROI）。[模型选择](references/article-df9414689cc95c57.md)、[用量成本说明](references/article-54511591c6c9b34c.md)
 
 ## 7. 找到的官方代码与源码核验
+
+本轮找到的公开代码是官方插件仓库和客户侧联邦身份网关样例，均按固定提交读取；它们能说明部分外围实现，不足以核验核心服务。
 
 ### 7.1 仓库身份与采用范围
 
@@ -457,19 +485,25 @@ Anthropic 的 [GitHub 组织](https://github.com/anthropics)经过域名验证�
 
 ### 7.2 插件仓库能说明什么
 
+插件仓库能说明官方提供了真实可查的工具辅助脚本，但运行时认证由外部注入，不能证明核心规划、记忆或线上执行。
+
 插件通常由 manifest、`SKILL.md`、按需读取的 API references 及可选脚本组成。README 说明认证交给运行时，脚本里的环境变量可以是占位值，真实凭证在出站请求时注入；离开相应运行时，脚本不会仅凭插件文件就获得认证。仓库采用 Apache-2.0，README 表明由 Anthropic 维护。[固定 README，L45–L89](https://github.com/anthropics/claude-tag-plugins/blob/b6ee25f8f00a291cbdf31eb75bd7cc1a987d6782/README.md#L45-L89)
 
 Datadog 日志脚本提供了一个可检查的小实现：构建 filter、sort、page 请求体，调用日志检索 API，读取 `meta.page.after` 继续翻页，达到 limit 时停止并报告截断。它能证明插件包含实际工具辅助代码；不能证明模型如何规划调查、如何决定长期记忆，或线上请求一定正确完成。[固定脚本，L145–L211](https://github.com/anthropics/claude-tag-plugins/blob/b6ee25f8f00a291cbdf31eb75bd7cc1a987d6782/datadog/skills/datadog-api/scripts/dd_logs.sh#L145-L211)
 
 ### 7.3 网关样例的请求路径
 
-按本轮静态读取，客户侧样例先提取 bearer token，检查算法、issuer 对应的 JWKS、签名、audience、expiry 及必要 claims；再将 subject 或其他已验证 claim 映射到 principal。未匹配的主体被拒绝，匹配后还要检查目标服务是否在该 principal 的 allowed services 中。[验签代码，L75–L140](https://github.com/anthropics/claude-tag-wif-gateway-sample/blob/89b1e49e31b12117fa3efcd3aede817599215ea9/gateway/auth.py#L75-L140)、[主体映射，L103–L116](https://github.com/anthropics/claude-tag-wif-gateway-sample/blob/89b1e49e31b12117fa3efcd3aede817599215ea9/gateway/mapping.py#L103-L116)、[授权入口，L120–L145](https://github.com/anthropics/claude-tag-wif-gateway-sample/blob/89b1e49e31b12117fa3efcd3aede817599215ea9/gateway/main.py#L120-L145)
+客户侧网关样例先校验令牌并映射身份，再由代理按规则从客户侧环境取下游凭证转发请求。
+
+按本轮静态读取，客户侧样例先提取 bearer token，检查算法、issuer 对应的 JSON Web Key Set（JWKS）公钥集、签名、audience、expiry 及必要 claims；再将 subject 或其他已验证 claim 映射到 principal。未匹配的主体被拒绝，匹配后还要检查目标服务是否在该 principal 的 allowed services 中。[验签代码，L75–L140](https://github.com/anthropics/claude-tag-wif-gateway-sample/blob/89b1e49e31b12117fa3efcd3aede817599215ea9/gateway/auth.py#L75-L140)、[主体映射，L103–L116](https://github.com/anthropics/claude-tag-wif-gateway-sample/blob/89b1e49e31b12117fa3efcd3aede817599215ea9/gateway/mapping.py#L103-L116)、[授权入口，L120–L145](https://github.com/anthropics/claude-tag-wif-gateway-sample/blob/89b1e49e31b12117fa3efcd3aede817599215ea9/gateway/main.py#L120-L145)
 
 代理路由校验服务和路径，再从客户网关进程的环境变量取下游凭证，重新设置 Authorization 转发请求；原 Claude Tag token 不作为下游凭证传递。这解释了凭证仍可由客户侧持有的接入方式。此处环境变量位于客户网关进程，与把秘密写入 Claude 沙箱环境变量是不同位置。[代理实现，L229–L277](https://github.com/anthropics/claude-tag-wif-gateway-sample/blob/89b1e49e31b12117fa3efcd3aede817599215ea9/gateway/main.py#L229-L277)
 
 样例 README 明确写明不维护、不接受贡献、不是受支持产品，生产采用需自行审查。源码可读性不构成运行验证，仓库中存在测试也不表示本次执行通过。[样例范围，L3–L10](https://github.com/anthropics/claude-tag-wif-gateway-sample/blob/89b1e49e31b12117fa3efcd3aede817599215ea9/README.md#L3-L10)
 
 ## 8. 效果证据、产品价值与待验证项
+
+现有材料以厂商披露、产品演示和内部案例为主，能说明采用方式与产品机制；真实任务成功率、净节时和长期成本仍需试点测量。
 
 ### 8.1 已知证据的强度
 
@@ -505,6 +539,8 @@ Datadog 日志脚本提供了一个可检查的小实现：构建 filter、sort�
 采用上可优先评估证据容易检查的工作：线程决策整理、周期状态汇总、资料问答、监控调查的第一轮分析，以及有测试和 review 门禁的小范围代码任务。知识权限高度混杂、只允许私网访问或要求 ZDR 的组织，应先核对产品限制是否满足自身条件。源系统权限、仓库门禁和验收人仍是工作流的一部分。[工具配置](references/article-ae1ffc4639543a32.md)、[安全限制](references/article-5b9da236e1de602b.md)
 
 ### 8.3 后续实测应回答的问题
+
+试点验收建议覆盖首份事件简报、处置与恢复、跨班交接和异常权限边界，并与人工组采用同一口径。
 
 试点可从回放同一批已结案、可脱敏的 CI 事件开始。人工组和 Agent 辅助组使用相同输入、权限范围和验收口径。在测试环境记录线程、证据及操作人，复核人按预先约定的标准判定是否通过。下面是试点设计，尚未执行。
 

@@ -67,9 +67,11 @@ Muse 是以个人为单位运行的助理，由 Meta Platforms 提供。它通�
 
 ## 3. 核心任务怎么完成
 
+本节以每周家庭采购为样本，沿长期目标、受控购买和中断接续说明 Muse 能推进到哪一步，以及哪些环节仍需测试账号核对。
+
 ### 3.1 从长期目标到周期购物
 
-用每周采购家庭消耗品作为样本。用户可设定数量、预算、送达区、替代规则和通知条件。Goals 是查看计划与正在跟踪事项的入口，用户也可在对话中调整目标。Meta 举例从保存的 Instagram 食谱生成采购清单。Spaces 则允许用户把清单、保存内容和价格变化放在可再次打开的界面。持续显示在 Goals 或 Spaces 中的事项，是否会自行触发新一轮下单，需要检查实际规则与记录。[Meta 首发说明](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)（[归档](references/article-a02b9db14c7c57f5.md)）、[Meta Muse 设计说明](https://muse.ai/blog/how-we-designed-muse)（[归档](references/article-1ad99dac21a87b40.md)）、[Meta Spaces 公告](https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/amp/)（[归档](references/article-d6d58a7260d3bf82.md)）
+长期目标先落成可查看的计划和清单，并通过 Goals 与 Spaces 持续展示。用每周采购家庭消耗品作为样本。用户可设定数量、预算、送达区、替代规则和通知条件。Goals 是查看计划与正在跟踪事项的入口，用户也可在对话中调整目标。Meta 举例从保存的 Instagram 食谱生成采购清单。Spaces 则允许用户把清单、保存内容和价格变化放在可再次打开的界面。持续显示在 Goals 或 Spaces 中的事项，是否会自行触发新一轮下单，需要检查实际规则与记录。[Meta 首发说明](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)（[归档](references/article-a02b9db14c7c57f5.md)）、[Meta Muse 设计说明](https://muse.ai/blog/how-we-designed-muse)（[归档](references/article-1ad99dac21a87b40.md)）、[Meta Spaces 公告](https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/amp/)（[归档](references/article-d6d58a7260d3bf82.md)）
 
 ![图 1：Goals 长期目标与每周家庭用餐计划界面](assets/article-1ad99dac21a87b40-image-4a6f26096ab8e746.png)
 
@@ -77,7 +79,7 @@ Muse 是以个人为单位运行的助理，由 Meta Platforms 提供。它通�
 
 ### 3.2 美国 Link 路径的执行与核对
 
-以下是依据公开规则设计的受控路径。用户和目标商户应在同一市场，报价应按同一收货地址、货币、商品规格和查价时间比较。
+以下是依据公开规则设计的美国 Link（Stripe 提供的支付方式）受控购买路径，依次覆盖建立任务、查价与组车、等待批准、提交核对和跟进售后，每一步都可留下核对凭据。用户和目标商户应在同一市场，报价应按同一收货地址、货币、商品规格和查价时间比较。
 
 | 步骤 | 输入与身份 | 公开支持的动作与控制点 | 可核对的结果 |
 | --- | --- | --- | --- |
@@ -95,6 +97,8 @@ Muse 是以个人为单位运行的助理，由 Meta Platforms 提供。它通�
 
 ### 3.3 商家与支付路径
 
+不同商家与地区的可做动作和适用边界差异明显：美国 Link 与 Shopify 支持结账相关动作，新加坡和墨西哥的本地连接来自区域公告，通用浏览器访问受站点限制。
+
 | 路径 | 能查到的动作 | 适用边界 |
 | --- | --- | --- |
 | 美国 Link | 确认交易金额，在直接支持 Link 的商家付款，或为获准购买生成一次性卡。 | Stripe 的说明针对美国消费者。商家接受支付、网站允许自动化和订单成功仍需分别核对。[Stripe 的 Link 接入说明](https://stripe.com/gb/newsroom/news/stripe-helps-meta-muse-shop-with-link)（[归档](references/article-5f812c31214c774f.md)） |
@@ -104,6 +108,8 @@ Muse 是以个人为单位运行的助理，由 Meta Platforms 提供。它通�
 | 通用浏览器访问 | 公开站点可能可查商品，也可能要求登录、人工处理或拒绝自动化访问。 | 首发期独立体验记录了 Amazon 登录要求，随后有 Amazon 限制 Muse 访问的报道。早期成功打开页面无法代表持续可达。[TechRadar 上手体验](https://www.techradar.com/ai-platforms-assistants/i-tried-metas-new-muse-ai-agent-its-incredibly-useful-but-handing-it-my-digital-life-felt-deeply-uncomfortable)、[Retail Gazette 访问受限报道](https://www.retailgazette.co.uk/blog/2026/09/amazon-blocks-metas-new-ai-shopping-agent-from-its-website/) |
 
 ### 3.4 中断后的状态与接续
+
+目标、偏好、待审批购买、运行环境、连接授权与订单结果由不同位置保存，中断后能否继续需要逐类核对。
 
 | 状态或产物 | 保存位置或归属 | 中断事件 | 能否继续及核对凭据 |
 | --- | --- | --- | --- |
@@ -118,9 +124,11 @@ Muse 是以个人为单位运行的助理，由 Meta Platforms 提供。它通�
 
 ## 4. 能力、机制与控制边界
 
+本节分两部分说明公开设计中的控制边界：云端执行如何分隔权限并经过审批，记忆与数据访问又受哪些限制。以下内容来自厂商文档和原图，未做源码审计或实测。
+
 ### 4.1 云端执行、凭证与审批
 
-Meta 的技术说明把 Muse 的执行进程与 VM 中较高权限的服务隔开。运行单元处理 Agent 计划、工具调用和工作区文件。持久应用状态使用与运行单元及凭证存储分离的 PostgreSQL。内置连接器的调用由权限受限的 worker 执行，通过 Unix 域套接字和对端访问控制与相应服务通信。浏览器通过运行单元外的代理提供受限操作接口，用户可查看并接手。[Meta 安全技术说明](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)（[归档](references/article-29cff203c5074bf8.md)）
+云端执行把 Agent 运行、持久状态、内置连接器和凭证分开处理，外部写入与支付还要经过 Sentinel（Meta 安全说明中的策略判断组件）判断。Meta 的技术说明把 Muse 的执行进程与 VM 中较高权限的服务隔开。运行单元处理 Agent 计划、工具调用和工作区文件。持久应用状态使用与运行单元及凭证存储分离的 PostgreSQL。内置连接器的调用由权限受限的 worker 执行，通过 Unix 域套接字和对端访问控制与相应服务通信。浏览器通过运行单元外的代理提供受限操作接口，用户可查看并接手。[Meta 安全技术说明](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)（[归档](references/article-29cff203c5074bf8.md)）
 
 ![图 3：Muse Secure VM 架构](assets/article-29cff203c5074bf8-image-d873b7cda1920b9c.png)
 
@@ -133,9 +141,11 @@ Meta 的技术说明把 Muse 的执行进程与 VM 中较高权限的服务隔�
 | 执行外部写入或支付 | Muse 提议操作，Sentinel 根据连接器、动作、目的地、用户规则和请求内容授权。 | 拒绝、允许或要求用户决定。对需要确认的操作，客户端显示独立审批界面，用户的答复回到 Sentinel。 |
 | 使用第三方凭证 | 受限 worker 或经许可的网络路径使用相应凭证。 | 安全说明描述代理可向执行层提供替代令牌，获准请求在边界注入真实凭证。该机制的公开描述并非实际安全审计结果。 |
 
-Meta 还描述了基于 eBPF 的网络拦截和进程数据流标记。符合范围的低风险读取可自动放行，读过用户数据或无法确认的进程回到通常审批流程。连接器的读写范围、具体审批配置与网站的账号授权构成不同的控制层。购买测试应同时记录实际客户端、授权范围、付款确认和外部结果。[Meta 安全技术说明](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)（[归档](references/article-29cff203c5074bf8.md)）
+Meta 还描述了基于 eBPF（Linux 内核的可编程追踪与过滤机制）的网络拦截和进程数据流标记。符合范围的低风险读取可自动放行，读过用户数据或无法确认的进程回到通常审批流程。连接器的读写范围、具体审批配置与网站的账号授权构成不同的控制层。购买测试应同时记录实际客户端、授权范围、付款确认和外部结果。[Meta 安全技术说明](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)（[归档](references/article-29cff203c5074bf8.md)）
 
 ### 4.2 记忆、日志与数据访问
+
+记忆和连接授权可由用户查看或调整，但删除范围与厂商访问边界因数据类型而异。
 
 用户可在产品中查看活动与已批准权限，并按 Meta 说明直接查看、编辑记忆文件或要求 Muse 忘记某项信息。连接器可以调整或断开。活动记录适合定位它报告做了什么，付款、发货和退款仍应查相应系统。记忆删除与整个任务、第三方数据及外部订单的删除属于不同操作，当前资料未覆盖各类记录的完整生命周期。[Meta 首发说明](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)（[归档](references/article-a02b9db14c7c57f5.md)）、[Meta Muse 设计说明](https://muse.ai/blog/how-we-designed-muse)（[归档](references/article-1ad99dac21a87b40.md)）、[Meta 安全技术说明](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)（[归档](references/article-29cff203c5074bf8.md)）
 
@@ -145,6 +155,8 @@ Meta 称对话和 VM 数据不直接与其广告系统共享。安全说明同�
 
 ## 5. 接入与使用成本
 
+接入成本涉及订阅与配额、商品和配送费、人工复核及多站点维护；公开资料对其中的额度和工时大多没有给出可核对数值。
+
 | 费用或投入 | 触发条件与归属 | 可核对的口径 |
 | --- | --- | --- |
 | 产品订阅与配额 | 消费用户按所在地区、渠道及账号界面选择。官方首发称多数常见场景免费，有付费计划。 | 美国 App Store 标注免费下载安装和内购，未取得各地区的可核实当前档位、额度、周期及税费。记录实测时的套餐页、账单币种和渠道。[Meta 首发说明](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)（[归档](references/article-a02b9db14c7c57f5.md)）、[美国 App Store 产品条目](https://apps.apple.com/us/app/muse-from-meta/id6760173601)（[归档](references/article-4beb515e5b261d24.md)） |
@@ -153,6 +165,8 @@ Meta 称对话和 VM 数据不直接与其广告系统共享。安全说明同�
 | 多站点维护 | 更换常用商家、地区或支付方式可能需要重新核对账号与连接器。 | 将一次性配置和每轮采购分别计时，按同任务人工基线判断节省的时间。 |
 
 ## 6. 使用证据与实际采用
+
+现有证据支持对流程、界面和部分集成行为的判断，但不足以计算实际购买完成率或节省金额，各条主张的支持范围和核验状态见下表。
 
 | 关键主张 | 条件 | 来源及定位 | 证据支持到哪里 | 核验状态与缺口 |
 | --- | --- | --- | --- | --- |
