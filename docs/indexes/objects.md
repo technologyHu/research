@@ -2,11 +2,17 @@
 
 # 研究对象索引
 
-共 256 个对象，其中 7 个已有调研报告。按对象 ID 汇总跨主题成果。
+共 256 个对象，其中 9 个已有调研报告。按对象 ID 汇总跨主题成果。
 
 [按调研视角浏览](perspectives.md)
 
 ## 已有报告
+
+### Beyond Plain MCP（beyond-plain-mcp）
+
+| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
+| --- | --- | --- | --- | --- | --- |
+| [Beyond Plain MCP：大型工具目录下免训练 Code Mode 与返回结构提示分析](../../research-reports/harness/ptc/beyond-plain-mcp__20261222-105902/report.md) | Harness / PTC | 论文 | PTC 方法优化、效果分析 | 完整 | 2026-12-22 |
 
 ### Claude Tag（claude-tag）
 
@@ -50,6 +56,12 @@
 | 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
 | --- | --- | --- | --- | --- | --- |
 | [Muse Gadget SDK 调研](../../research-reports/agent-os/muse-gadget-sdk__20261118-155515/report.md) | Agent OS | 开源项目 | 专用硬件与终端 | 局部复查部分完成 | 2026-11-18 |
+
+### Six Pitfalls in Measuring the Cost of Coding Agents（six-pitfalls）
+
+| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
+| --- | --- | --- | --- | --- | --- |
+| [Six Pitfalls in Measuring the Cost of Coding Agents：六类成本计量偏差与成本结论反转分析](../../research-reports/harness/ptc/six-pitfalls__20261222-103326/report.md) | Harness / PTC | 论文 | 效果分析 | 完整 | 2026-12-22 |
 
 ## 计划中的对象
 
@@ -103,7 +115,7 @@
 | AutoBuddy-Bench ⭐ | autobuddy-bench | [Super Agent / Benchmark · T014](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | 百度办公搭子 Dumate 企业版 | baidu-dumate-enterprise | [Super Agent / Team Agent · T005](../../research-reports/super-agent/team-agent/plan.md) | product | 共享上下文、分派与交接、权限与审计 | 待开始 |
 | BEAM | beam | [Super Agent / Benchmark · T021](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
-| Beyond Plain MCP | beyond-plain-mcp | [Harness / PTC · T002](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化、效果分析 | 待开始 |
+| Beyond Plain MCP | beyond-plain-mcp | [Harness / PTC · T002](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化、效果分析 | 已完成 |
 | BFCL V4 Memory | bfcl-v4-memory | [Super Agent / Benchmark · T064](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | The Bitter Lesson of Tool Calling | bitter-lesson-of-tool-calling | [Harness / PTC · T006](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 待开始 |
 | BuckyOS仓库 | buckyos | [Agent OS · T017](../../research-reports/agent-os/plan.md) | open-source | 个人智能与多设备系统 | 待开始 |
@@ -273,7 +285,7 @@
 | ShellOrScreen | shellorscreen | [Super Agent / Benchmark · T044](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | SimuHome | simuhome | [Super Agent / Benchmark · T046](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | Simular Sai · Screens多机操作 · 接管说明 | simular-sai-screens | [Agent OS · T090](../../research-reports/agent-os/plan.md) | product | 一人多 Agent 与团队协作 | 待开始 |
-| Six Pitfalls in Measuring the Cost of Coding Agents | six-pitfalls | [Harness / PTC · T008](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 待开始 |
+| Six Pitfalls in Measuring the Cost of Coding Agents | six-pitfalls | [Harness / PTC · T008](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 已完成 |
 | Skills are the new Apps · Skill OS研讨会论文 · ASPLOS 2026 AgenticOS 研讨会 | skills-are-the-new-apps | [Agent OS · T064](../../research-reports/agent-os/plan.md) | paper | 应用模型与软件生态 | 待开始 |
 | Slack Disentangled Conversations 2.0 | slack-disentangled-conversations-2-0 | [Super Agent / Benchmark · T086](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Team Agent 专属 | 部分完成 |
 | SmartBench | smartbench | [Super Agent / Benchmark · T051](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |

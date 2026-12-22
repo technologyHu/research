@@ -6,10 +6,12 @@
 
 [按研究对象浏览](objects.md)
 
-## 论文（2）
+## 论文（4）
 
 | 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
 | --- | --- | --- | --- | --- | --- |
+| [Beyond Plain MCP：大型工具目录下免训练 Code Mode 与返回结构提示分析](../../research-reports/harness/ptc/beyond-plain-mcp__20261222-105902/report.md) | Harness / PTC | 论文 | PTC 方法优化、效果分析 | 完整 | 2026-12-22 |
+| [Six Pitfalls in Measuring the Cost of Coding Agents：六类成本计量偏差与成本结论反转分析](../../research-reports/harness/ptc/six-pitfalls__20261222-103326/report.md) | Harness / PTC | 论文 | 效果分析 | 完整 | 2026-12-22 |
 | [FlashScript：将重复 Agent 工作流编译为可复用神经符号程序](../../research-reports/harness/ptc/flashscript__20261222-013909/report.md) | Harness / PTC | 论文 | PTC 方法优化 | 完整 | 2026-12-22 |
 | [I-PTC：有状态程序化工具调用、实现链路与 PTC-Bench](../../research-reports/harness/ptc/i-ptc__20261218-165946/report.md) | Harness / PTC | 论文、开源项目、评测 | PTC 方法优化、Benchmark | 部分完成 | 2026-12-18 |
 
