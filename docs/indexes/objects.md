@@ -2,7 +2,7 @@
 
 # 研究对象索引
 
-共 256 个对象，其中 7 个已有调研报告。按对象 ID 汇总跨主题成果。
+共 256 个对象，其中 8 个已有调研报告。按对象 ID 汇总跨主题成果。
 
 [按调研视角浏览](perspectives.md)
 
@@ -26,6 +26,12 @@
 | --- | --- | --- | --- | --- | --- |
 | [Codex 整体架构：客户端、Agent 核心与执行环境](../../research-reports/harness/architecture/codex__20261217-151640/report.md) | Harness / 架构设计 | 产品 | 系统分层与接入、事件与轮次调度、工具与执行环境 | 局部复查完成 | 2026-12-17 |
 | [Codex 的事件驱动机制](../../research-reports/harness/event-driven/codex__20261118-172802/report.md) | Harness / 事件驱动 | 产品 | 事件与轮次调度、状态与恢复 | 局部复查完成 | 2026-11-18 |
+
+### FlashScript（flashscript）
+
+| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
+| --- | --- | --- | --- | --- | --- |
+| [FlashScript：将重复 Agent 工作流编译为可复用神经符号程序](../../research-reports/harness/ptc/flashscript__20261222-013909/report.md) | Harness / PTC | 论文 | PTC 方法优化 | 完整 | 2026-12-22 |
 
 ### HachimoDock（hachimodock）
 
@@ -153,7 +159,7 @@
 | 飞书 aily · 企业工作伙伴 | feishu-aily-enterprise | [Super Agent / Team Agent · T004](../../research-reports/super-agent/team-agent/plan.md) | product | 事件响应与自动化、共享上下文、权限与审计 | 待开始 |
 | FerrumOS仓库 · 技术报告 | ferrumos | [Agent OS · T019](../../research-reports/agent-os/plan.md) | open-source | 原生内核 | 待开始 |
 | Filesystem-Based Memory for LLM Agents论文 | filesystem-based-memory-for-llm-agents | [Agent OS · T100](../../research-reports/agent-os/plan.md) | paper | 文件系统与上下文 | 待开始 |
-| FlashScript | flashscript | [Harness / PTC · T004](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化 | 待开始 |
+| FlashScript | flashscript | [Harness / PTC · T004](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化 | 已完成 |
 | Fly.io Sprites产品 | fly-io-sprites | [Agent OS · T082](../../research-reports/agent-os/plan.md) | product | 专用计算机与虚拟化 | 待开始 |
 | Fork, Explore, Commit论文 | fork-explore-commit | [Agent OS · T051](../../research-reports/agent-os/plan.md) | paper | 状态管理与可靠执行 | 待开始 |
 | Formal Methods as the Harness for AIOS研讨会论文 · SOSP 2026 AgenticOS 研讨会 | formal-methods-as-the-harness-for-aios | [Agent OS · T121](../../research-reports/agent-os/plan.md) | paper | 可观测性与系统验证 | 暂缓 |

@@ -3,7 +3,7 @@ window.RESEARCH_GRAPH = {
   "schemaVersion": 2,
   "repository": "technologyHu/research",
   "branch": "openjiuwen-harness",
-  "fingerprint": "9893490bdfd5a406",
+  "fingerprint": "8f62c488f2bb8fa8",
   "types": {
     "paper": "论文",
     "open-source": "开源项目",
@@ -23,10 +23,10 @@ window.RESEARCH_GRAPH = {
   "stats": {
     "themes": 6,
     "types": 4,
-    "objects": 8,
-    "reports": 8
+    "objects": 9,
+    "reports": 9
   },
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "nodes": [
     {
       "id": "theme:research-reports/agent-os",
@@ -121,7 +121,7 @@ window.RESEARCH_GRAPH = {
         "email": "yangzequ1@huawei.com"
       },
       "createdAt": "2026-12-16",
-      "updatedAt": "2026-12-21",
+      "updatedAt": "2026-12-22",
       "color": "#b0a0ff",
       "statusLabel": "进行中",
       "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/plan.md",
@@ -380,7 +380,7 @@ window.RESEARCH_GRAPH = {
       "status": "done",
       "priority": "P0",
       "runId": "",
-      "updatedAt": "2026-12-21",
+      "updatedAt": "2026-12-22",
       "color": "#ffbe75",
       "statusLabel": "已完成",
       "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/plan.md",
@@ -409,6 +409,50 @@ window.RESEARCH_GRAPH = {
       "y": 0.88
     },
     {
+      "id": "work:research-reports/harness-ptc:T004",
+      "kind": "object",
+      "type": "paper",
+      "label": "关注相同流程换一批数据后的复用，补充单次任务实验无法衡量的收益。",
+      "displayLabel": "flashscript",
+      "target": "FlashScript",
+      "taskId": "T004",
+      "theme": "research-reports/harness-ptc",
+      "path": "research-reports/harness/ptc/plan.md",
+      "objectId": "flashscript",
+      "plannedViews": "paper",
+      "plannedCategories": [
+        "PTC 方法优化"
+      ],
+      "plannedCategory": "PTC 方法优化",
+      "status": "done",
+      "priority": "P2",
+      "runId": "",
+      "updatedAt": "2026-12-22",
+      "color": "#ffbe75",
+      "statusLabel": "已完成",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/plan.md",
+      "reportIds": [
+        "report:report-7a1b867cb0c2466cbad227923ab16046"
+      ],
+      "pendingReportIds": [],
+      "sourceKind": "plan",
+      "perspectives": [
+        "paper"
+      ],
+      "categories": [
+        "PTC 方法优化"
+      ],
+      "relatedThemes": [],
+      "objectIds": [
+        "flashscript"
+      ],
+      "themes": [
+        "research-reports/harness-ptc"
+      ],
+      "x": 0.578746,
+      "y": 0.666757
+    },
+    {
       "id": "work:research-reports/harness-ptc:T006",
       "kind": "object",
       "type": "paper",
@@ -427,7 +471,7 @@ window.RESEARCH_GRAPH = {
       "status": "partial",
       "priority": "P0",
       "runId": "",
-      "updatedAt": "2026-12-21",
+      "updatedAt": "2026-12-22",
       "color": "#ffbe75",
       "statusLabel": "部分完成",
       "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/plan.md",
@@ -582,6 +626,12 @@ window.RESEARCH_GRAPH = {
     },
     {
       "source": "theme:research-reports/harness-ptc",
+      "target": "work:research-reports/harness-ptc:T004",
+      "relation": "includes",
+      "evidence": "research-reports/harness/ptc/plan.md"
+    },
+    {
+      "source": "theme:research-reports/harness-ptc",
       "target": "work:research-reports/harness-ptc:T006",
       "relation": "includes",
       "evidence": "research-reports/harness/ptc/plan.md"
@@ -683,6 +733,48 @@ window.RESEARCH_GRAPH = {
       "associationStatus": "explicit",
       "workIds": [
         "work:research-reports/personal-agent:T001"
+      ]
+    },
+    {
+      "id": "report:report-7a1b867cb0c2466cbad227923ab16046",
+      "label": "FlashScript：将重复 Agent 工作流编译为可复用神经符号程序",
+      "path": "research-reports/harness/ptc/flashscript__20261222-013909/report.md",
+      "url": "https://github.com/technologyHu/research/blob/openjiuwen-harness/research-reports/harness/ptc/flashscript__20261222-013909/report.md",
+      "status": "complete",
+      "statusLabel": "完整",
+      "type": "paper",
+      "updatedAt": "2026-12-22T01:39:09+08:00",
+      "createdAt": "2026-12-21T23:42:46+08:00",
+      "themeId": "harness-ptc",
+      "themePath": [
+        "harness",
+        "ptc"
+      ],
+      "perspectives": [
+        "paper"
+      ],
+      "categories": [
+        "PTC 方法优化"
+      ],
+      "relatedThemes": [],
+      "objectIds": [
+        "flashscript"
+      ],
+      "sourceReports": [],
+      "objectNames": {
+        "flashscript": "FlashScript"
+      },
+      "createdBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "updatedBy": {
+        "github": "technologyHu",
+        "email": "huenrui@zju.edu.cn"
+      },
+      "associationStatus": "explicit",
+      "workIds": [
+        "work:research-reports/harness-ptc:T004"
       ]
     },
     {
@@ -1116,6 +1208,7 @@ window.RESEARCH_GRAPH = {
       "statusLabel": "进行中",
       "planPath": "research-reports/harness/ptc/plan.md",
       "reportIds": [
+        "report:report-7a1b867cb0c2466cbad227923ab16046",
         "report:report-c31af20018944a19b1c3f8e9a4290daf",
         "report:report-d6f971b43f14443cb4247d8f8d2c38e6"
       ],
@@ -1126,7 +1219,7 @@ window.RESEARCH_GRAPH = {
         "Beyond Plain MCP：核对无路由器实验配置，区分预注册测试和开发集探索，排除微调路由器的结果。",
         "Deploying Programmatic Tool Calling for Large-Scale Agentic Systems：查明 26,528 次调用的统计范围、流量分布与同期改动，明确观察性对照的归因限制。",
         "Is Bash All You Need?：核对各组能访问的数据、命令、接口和执行预算，指出哪些差异无法单独归因于调用方式。",
-        "FlashScript：查编译与人工修订成本是否计入，区分同模板新实例和跨模板泛化。",
+        "FlashScript：已交付FlashScript 调研报告，覆盖 arXiv:2610.33876v1 方法（llm 固定调用、input/computation/output 三层、caching/codifying/clubbing）、WorkBench 120 个 Analytics 任务/108 个同模板未见实例/组合任务证据与租赁周报案例。核对结论：论文未报告编译与人工修订成本或回本次数；未见实例均为同模板，无跨模板泛化；无公开代码，figshare 补充材料被 WAF 拦截，未取得生成指令。后续缺口：取得补充材料与实现，验证跨模板泛化及含编译成本的回本条件。",
         "Compiling Agent Traces into Typed Workflows：核对 AppWorld 三个任务族、30 个留出实例的划分，检查均值、中位数及零模型调用样本对结论的影响。"
       ]
     },
@@ -3229,7 +3322,7 @@ window.RESEARCH_GRAPH = {
       "plannedCategories": [
         "PTC 方法优化"
       ],
-      "statusLabel": "待开始"
+      "statusLabel": "已完成"
     },
     {
       "taskId": "T005",

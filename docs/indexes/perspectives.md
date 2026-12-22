@@ -6,10 +6,11 @@
 
 [按研究对象浏览](objects.md)
 
-## 论文（2）
+## 论文（3）
 
 | 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
 | --- | --- | --- | --- | --- | --- |
+| [FlashScript：将重复 Agent 工作流编译为可复用神经符号程序](../../research-reports/harness/ptc/flashscript__20261222-013909/report.md) | Harness / PTC | 论文 | PTC 方法优化 | 完整 | 2026-12-22 |
 | [The Bitter Lesson of Tool Calling：14 个模型上的 JSON 与 PTC 对照分析](../../research-reports/harness/ptc/bitter-lesson-of-tool-calling__20261221-202919/report.md) | Harness / PTC | 论文 | 效果分析 | 部分完成 | 2026-12-21 |
 | [I-PTC：有状态程序化工具调用、实现链路与 PTC-Bench](../../research-reports/harness/ptc/i-ptc__20261218-165946/report.md) | Harness / PTC | 论文、开源项目、评测 | PTC 方法优化、Benchmark | 部分完成 | 2026-12-18 |
 
