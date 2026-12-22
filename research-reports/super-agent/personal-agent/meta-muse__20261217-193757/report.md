@@ -71,9 +71,9 @@ Muse 是以个人为单位运行的助理，由 Meta Platforms 提供。它通�
 
 用每周采购家庭消耗品作为样本。用户可设定数量、预算、送达区、替代规则和通知条件。Goals 是查看计划与正在跟踪事项的入口，用户也可在对话中调整目标。Meta 举例从保存的 Instagram 食谱生成采购清单。Spaces 则允许用户把清单、保存内容和价格变化放在可再次打开的界面。持续显示在 Goals 或 Spaces 中的事项，是否会自行触发新一轮下单，需要检查实际规则与记录。[Meta 首发说明](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)（[归档](references/article-a02b9db14c7c57f5.md)）、[Meta Muse 设计说明](https://muse.ai/blog/how-we-designed-muse)（[归档](references/article-1ad99dac21a87b40.md)）、[Meta Spaces 公告](https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/amp/)（[归档](references/article-d6d58a7260d3bf82.md)）
 
-![Meta 官方 Goals 示例，包含跟踪中的每周家庭用餐计划及长期目标](assets/article-1ad99dac21a87b40-image-4a6f26096ab8e746.png)
+![图 1：Goals 长期目标与每周家庭用餐计划界面](assets/article-1ad99dac21a87b40-image-4a6f26096ab8e746.png)
 
-图 1 来自 Meta 的 Muse 设计文章。示例把正在跟踪的家庭用餐计划和较长目标放在同一页面，其中用餐计划仍处于草稿待确认。图示用于解释进度入口与待确认状态。[Meta Muse 设计说明](https://muse.ai/blog/how-we-designed-muse)（[归档](references/article-1ad99dac21a87b40.md)）
+**图 1：Goals 长期目标与每周家庭用餐计划界面。** Meta 官方示例把正在跟踪的家庭用餐计划和较长目标放在同一页面，其中用餐计划仍处于草稿待确认，用于解释进度入口与待确认状态。（图源：Meta Muse 设计文章，[原文](https://muse.ai/blog/how-we-designed-muse)／[归档](references/article-1ad99dac21a87b40.md)。）
 
 ### 3.2 美国 Link 路径的执行与核对
 
@@ -89,9 +89,9 @@ Muse 是以个人为单位运行的助理，由 Meta Platforms 提供。它通�
 
 该流程的技术和支付依据见 Meta 发布说明、技术安全说明及 Stripe 合作公告。2026-11-11 直接抓取 Stripe 正文遇到 TLS 错误，本轮复读同日归档与可访问的 Stripe 页面正文，原访问日保留。[Meta 首发说明](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)（[归档](references/article-a02b9db14c7c57f5.md)）、[Meta 安全技术说明](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)（[归档](references/article-29cff203c5074bf8.md)）、[Stripe 的 Link 接入说明](https://stripe.com/gb/newsroom/news/stripe-helps-meta-muse-shop-with-link)（[归档](references/article-5f812c31214c774f.md)）
 
-![Meta 官方 Link 结账审批卡示例，展示商户、预计总价与批准和拒绝按钮](assets/article-1ad99dac21a87b40-image-432828434ee93e7f.png)
+![图 2：Link 结账审批卡示例](assets/article-1ad99dac21a87b40-image-432828434ee93e7f.png)
 
-图 2 为 Meta 官方界面物料。卡片中显示示例商户、复核订单的入口、Link 支付方式、预计总价和批准或拒绝按钮。画面止于审批前，商家接单需用实际回执核对。[Meta Muse 设计说明](https://muse.ai/blog/how-we-designed-muse)（[归档](references/article-1ad99dac21a87b40.md)）
+**图 2：Link 结账审批卡示例。** Meta 官方界面物料显示示例商户、复核订单的入口、Link 支付方式、预计总价和批准或拒绝按钮；画面止于审批前，商家接单需用实际回执核对。（图源：Meta Muse 设计文章，[原文](https://muse.ai/blog/how-we-designed-muse)／[归档](references/article-1ad99dac21a87b40.md)。）
 
 ### 3.3 商家与支付路径
 
@@ -122,9 +122,9 @@ Muse 是以个人为单位运行的助理，由 Meta Platforms 提供。它通�
 
 Meta 的技术说明把 Muse 的执行进程与 VM 中较高权限的服务隔开。运行单元处理 Agent 计划、工具调用和工作区文件。持久应用状态使用与运行单元及凭证存储分离的 PostgreSQL。内置连接器的调用由权限受限的 worker 执行，通过 Unix 域套接字和对端访问控制与相应服务通信。浏览器通过运行单元外的代理提供受限操作接口，用户可查看并接手。[Meta 安全技术说明](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)（[归档](references/article-29cff203c5074bf8.md)）
 
-![Meta 官方 Muse Secure VM 架构，展示用户审批、运行单元、凭证服务与 Sentinel](assets/article-29cff203c5074bf8-image-d873b7cda1920b9c.png)
+![图 3：Muse Secure VM 架构](assets/article-29cff203c5074bf8-image-d873b7cda1920b9c.png)
 
-图 3 来自 Meta 安全技术文章。图中蓝框是每用户 VM，绿色区域是运行单元，凭证存储和 Sentinel 位于其外侧。图右方的模型推理、外部服务与产品系统有各自的接口。该图解释厂商公开的设计，部署和控制效果没有在本次验证。[Meta 安全技术说明](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)（[归档](references/article-29cff203c5074bf8.md)）
+**图 3：Muse Secure VM 架构。** 图中蓝框是每用户 VM，绿色区域是运行单元，凭证存储和 Sentinel 位于其外侧；图右方的模型推理、外部服务与产品系统有各自的接口。该图解释厂商公开的设计，部署和控制效果没有在本次验证。（图源：Meta 安全技术文章，[原文](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse)／[归档](references/article-29cff203c5074bf8.md)。）
 
 | 操作 | 谁提出、以什么身份执行 | 可见的控制与边界 |
 | --- | --- | --- |

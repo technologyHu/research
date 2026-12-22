@@ -223,13 +223,11 @@ SDK 实现配对、身份认证、安全长连接、能力声明和消息传送�
 | **用户通过设备与 Muse 对话** | 树莓派键盘和终端用于文字问答。带麦克风和屏幕的 ESP32 可发送语音留言并显示回复。装有相应固件的语音终端还可实时对话和播放回复 | Linux 用 `musegadget chat`。ESP32 的语音留言和实时通话有各自的协议路径。实时通话是实验功能，Home Assistant Voice Preview Edition 等设备需要兼容固件和服务端支持。 [Linux 对话][linux-chat] · [ESP32 普通对话][esp-chat] · [ESP32 实时语音][esp-voice] |
 | **设备主动向 Muse 上报** | 树莓派备份脚本检测到失败后发消息。ESP32 监测程序看到温度过限后发消息。Pebble App 将语音转写经 Webhook 交给 Linux，再转发到 Muse 会话 | Linux 用 `send-user-msg`，ESP32 可用有 `chat.send` 权限的板端应用。温度阈值和上报逻辑由开发者实现。原版 Pebble 脚本显式传 `--session-id`，图示的主会话需要调整这个参数。 [Linux 发消息][linux-chat] · [ESP32 应用发消息][wasm-chat] · [Pebble 桥接脚本][pebble-bridge] |
 
-Pebble Index 01 经蓝牙把录音交给手机，两条路线都由 Pebble App 收集录音并处理转写。下图中的 **Webhook 路径**把转写 POST 给 Linux，再由已配对的 SDK 用设备凭证转发。Core Devices 的 **Muse 插件**在 Pebble App 中打开网页登录，用捕获的 Muse Web 会话和内置 Musemeow JS 库从手机直接发送。插件默认选择主会话，也可选可写的独立会话。插件文档说明它使用逆向得到的 Web 接口，所核对版本只支持标准 Muse VM，遇到 Confidential VM 的证明请求会在发送前失败。 [Pebble Index 01 开发文档][pebble-index] · [Pebble Webhook 格式][pebble-hook] · [Muse 插件源码说明][pebble-plugin]
+Pebble Index 01 经蓝牙把录音交给手机，两条路线都由 Pebble App 收集录音并处理转写。图 1 中的 **Webhook 路径**把转写 POST 给 Linux，再由已配对的 SDK 用设备凭证转发。Core Devices 的 **Muse 插件**在 Pebble App 中打开网页登录，用捕获的 Muse Web 会话和内置 Musemeow JS 库从手机直接发送。插件默认选择主会话，也可选可写的独立会话。插件文档说明它使用逆向得到的 Web 接口，所核对版本只支持标准 Muse VM，遇到 Confidential VM 的证明请求会在发送前失败。 [Pebble Index 01 开发文档][pebble-index] · [Pebble Webhook 格式][pebble-hook] · [Muse 插件源码说明][pebble-plugin]
 
-![Muse Gadget SDK 的三种设备交互场景](assets/muse-gadget-sdk-three-scenarios.png)
+![图 1：Muse Gadget SDK 的三种设备交互场景](assets/muse-gadget-sdk-three-scenarios.png)
 
-[原始可编辑 SVG](assets/muse-gadget-sdk-three-scenarios.svg)
-
-图来自用户提供的参考报告。橙色虚线表示首次配对配置和蓝牙接入，灰色实线表示设备投入使用后的调用、对话和上报。图中的读数、对话内容和阈值是场景示例。App 到云端的配对箭头概括凭证申请与交付，设备侧可确认的顺序见第 4.1 节。
+**图 1：Muse Gadget SDK 的三种设备交互场景。** 橙色虚线表示首次配对配置和蓝牙接入，灰色实线表示设备投入使用后的调用、对话和上报；图中的读数、对话内容和阈值是场景示例。App 到云端的配对箭头概括凭证申请与交付，设备侧可确认的顺序见第 4.1 节。（图源：用户提供的参考报告，[原始可编辑 SVG](assets/muse-gadget-sdk-three-scenarios.svg)。）
 
 ## 3. SDK 能力清单
 
@@ -273,11 +271,11 @@ sequenceDiagram
     end
 ```
 
-自绘。图以已联网的 Linux Gadget 为例。配对和凭证交付经 BLE，设备查 VM 时改用 HTTPS。 [BLE 消息处理][ble-setup] · [配对状态元数据][pairing-status] · [Linux 凭证校验][pair]
+**图 2：首次接入与凭证交付时序。** 以已联网的 Linux Gadget 为例，配对和凭证交付经 BLE，设备查 VM 时改用 HTTPS。（图源：自绘，依据 [BLE 消息处理][ble-setup]、[配对状态元数据][pairing-status]、[Linux 凭证校验][pair]。）
 
 1. **准备 SDK token。** 开发者从 Muse Gadgets 获取，Linux 安装时配置，ESP32 在固件构建或支持的 USB 配置入口设置。它标识 Gadget 集成。配对所得的设备 access/refresh token，以及随后查询获得的 VM bearer，都各有用途。 [SDK 入门][repository] · [Linux 配置][linux-readme] · [ESP32 配置][esp-readme] · [设备 API][api]
 2. **设备开启 BLE 配对。** 用户在 Muse App 开启开发者模式，选中附近的 Gadget。设备以 GATT 提供 `get_device_info`。社区配对 v5 在 BLE 上以 P-256 ECDH、HKDF-SHA256 和 AES-256-GCM 建立加密会话。Linux 依赖 App 侧确认，ESP32 还可以采用设备按钮或屏幕交互。社区设备缺少厂商身份验证，因此主动中间人仍是配对阶段的威胁。 [Linux 配对说明][linux-pair-guide] · [配对状态机][pairing] · [ESP32 配对说明][esp-pair]
-3. **App 交付设备凭证。** Linux 会在加密的 `pairing_confirmed` 状态中附上配置的 SDK token，再接收加密的 `provision_v2`，其中包括设备 access/refresh token、API 地址和 Noise 主机。ESP32 可同时接收 Wi-Fi 配置，已联网的 Linux 复用原连接。公开设备端代码确认 BLE 凭证交付及设备令牌服务的存在。第 2 节场景图中的 App 云端凭证申请是协议层归纳，正式 App 的精确请求顺序仍待确认。ESP32 代码还保留了未收到 refresh token 时兼容申请设备令牌的分支。 [Linux 凭证处理][ble-setup] · [配对状态元数据][pairing-status] · [ESP32 凭证分支][esp-credentials] · [设备令牌接口][mint]
+3. **App 交付设备凭证。** Linux 会在加密的 `pairing_confirmed` 状态中附上配置的 SDK token，再接收加密的 `provision_v2`，其中包括设备 access/refresh token、API 地址和 Noise 主机。ESP32 可同时接收 Wi-Fi 配置，已联网的 Linux 复用原连接。公开设备端代码确认 BLE 凭证交付及设备令牌服务的存在。图 1 中的 App 云端凭证申请是协议层归纳，正式 App 的精确请求顺序仍待确认。ESP32 代码还保留了未收到 refresh token 时兼容申请设备令牌的分支。 [Linux 凭证处理][ble-setup] · [配对状态元数据][pairing-status] · [ESP32 凭证分支][esp-credentials] · [设备令牌接口][mint]
 4. **设备校验并保存。** Linux 的 `_verify_and_save()` 用设备 access token 请求 `/fetch_vms`，获得可用 VM 后原子保存 `pairing.json`，包含本次配对的节点身份和凭证，再经 BLE 返回配置成功。ESP32 将配对数据持久化到 NVS，并按固件设置连接 VM 或重启建连。在线命令注册随后由设备会话完成。 [Linux 配对入口][pair] · [BLE 配置回报][ble-setup] · [ESP32 配置流程][esp-provision]
 
 | 凭证或标识 | 用途 |
@@ -314,7 +312,7 @@ sequenceDiagram
     G-->>V: link.result，使用相同调用 ID
 ```
 
-自绘。图展示一次正常调用。设备凭证用于查 VM，VM bearer 用于 WebSocket 建连，调用 ID 用于匹配执行结果。 [VM 选择与重连][service] · [WSS 和 Noise 建连][link-open] · [Linux 调用处理][invoke]
+**图 3：VM 选择、建连、注册与调用时序。** 展示一次正常调用：设备凭证用于查 VM，VM bearer 用于 WebSocket 建连，调用 ID 用于匹配执行结果。（图源：自绘，依据 [VM 选择与重连][service]、[WSS 和 Noise 建连][link-open]、[Linux 调用处理][invoke]。）
 
 1. **查 VM 和建连。** Linux `Service.run()` 优先选择标为 default 的 VM，其次用第一个可用实例。设备带 VM bearer 对 `wss://<noise_host>/v1/noise?vm_id=<vm_id>` 发起升级，再做 `Noise_XX_25519_AESGCM_SHA256` 三报文握手。应用帧带流 ID，可在同一连接复用控制流、对话请求或可选隧道。控制流是 Noise 会话上的 HTTP 语义流，使用 `POST /link-control`。 [VM 选择与重连][service] · [WSS 和 Noise 建连][link-open] · [Noise 实现][noise] · [应用帧复用][transport]
 2. **注册能力。** `link.register` 上报 `node_id`、`display_name`、`platform`、版本、`device_family: "gadget"`、硬件型号、元数据和 `commands_v2`。命令描述含参数及超时等约束，通过相同请求 ID 匹配注册确认。控制面 JSON 使用 4 字节小端长度前缀，重连会重新注册。`device.guide` 可按需调用，减少每次注册重复发送的说明。协议将 guide 的 Markdown 限在 4096 字节，权限仍由运行环境和服务端决定。 [注册 JSON 与编码][register] · [设备描述协议][device]
@@ -340,7 +338,7 @@ flowchart TD
     I -->|是| W["关联订阅事件<br/>返回回复、部分回复或等待详情"]
 ```
 
-自绘。以 Linux 的 `send-user-msg --wait` 为例，图从消息提交开始。已有会话先订阅再提交，新建的独立会话则在提交后重试订阅。 [等待与关联][wait] · [确认对象](https://github.com/facebookincubator/muse-gadget-sdk/blob/6a44074014daad1a623f54e62a169f514741836b/linux/src/musegadget/link_client.py#L917-L928) · [消息 ID 提取](https://github.com/facebookincubator/muse-gadget-sdk/blob/6a44074014daad1a623f54e62a169f514741836b/linux/src/musegadget/muse_turn.py#L187-L195)
+**图 4：消息提交、等待与回复关联流程。** 以 Linux 的 `send-user-msg --wait` 为例，图从消息提交开始；已有会话先订阅再提交，新建的独立会话则在提交后重试订阅。（图源：自绘，依据 [等待与关联][wait]、[确认对象](https://github.com/facebookincubator/muse-gadget-sdk/blob/6a44074014daad1a623f54e62a169f514741836b/linux/src/musegadget/link_client.py#L917-L928)、[消息 ID 提取](https://github.com/facebookincubator/muse-gadget-sdk/blob/6a44074014daad1a623f54e62a169f514741836b/linux/src/musegadget/muse_turn.py#L187-L195)。）
 
 ### 4.4 VM 文件与媒体链路
 

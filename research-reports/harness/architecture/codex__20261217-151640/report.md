@@ -66,7 +66,7 @@ delivery:
 
 ![图 1：官方集成架构](assets/codex-platform-agent-stack.webp)
 
-> ***图 1：官方集成架构***　*复用 OpenAI 官方原图，展示应用通过 Codex App Server 集成 Agent 能力的职责分工。[原文与原图来源][platform]。*
+**图 1：官方集成架构。** 复用 OpenAI 官方原图，展示应用通过 Codex App Server 集成 Agent 能力的职责分工。（图源：OpenAI 官方原图，[原文与原图来源][platform]。）
 
 从左向右看，图中分为三个部分：
 
@@ -84,7 +84,7 @@ delivery:
 
 ![图 2：整体模块架构](assets/codex-02-overall.fireworks.png)
 
-> ***图 2：整体模块架构***　*按职责展示任务接入、模型与工具执行、审批及结果回传；Core 外框标明 `codex-core` 源码范围，框外列出配套 crate 和外部目标，进程边界见图 3。*
+**图 2：整体模块架构。** 按职责展示任务接入、模型与工具执行、审批及结果回传；Core 外框标明 `codex-core` 源码范围，框外列出配套 crate 和外部目标，进程边界见图 3。（图源：自绘，依据固定 commit 源码整理。）
 
 图中 M01 至 M10 按职责编号，说明一项工作由哪些代码共同完成；同一职责可以涉及多个 crate。Core 外框只圈出定义在 `codex-rs/core/src` 的代码实体。框外的配套组件可能被链接进同一个程序进程，外框连线本身不代表跨进程传输。进程与实例的划分继续由图 3 及场景图说明。
 
@@ -108,7 +108,7 @@ M01 包含两种不同层次的工作：CLI 任务处理或应用业务逻辑组
 
 ![图 3：接入方式与进程边界](assets/codex-03-access-and-processes.fireworks.png)
 
-> ***图 3：接入方式与进程边界***　*CLI 任务处理调用进程内或远程 Rust 客户端，再接入 App Server；调用接口与消息回传分别标明。应用业务逻辑可选择 SDK 或直接协议接入，SDK 创建自己的 exec 子进程。各执行实例与进程边界独立。*
+**图 3：接入方式与进程边界。** CLI 任务处理调用进程内或远程 Rust 客户端，再接入 App Server；调用接口与消息回传分别标明。应用业务逻辑可选择 SDK 或直接协议接入，SDK 创建自己的 exec 子进程。各执行实例与进程边界独立。（图源：自绘，依据固定 commit 源码整理。）
 
 ###### 1.2.1.1.1 模块职责与协作关系
 
@@ -813,7 +813,7 @@ M06 将模型提出的工具调用交给具体实现，再把结果送回 M04，
 
 ![图 4：工具信息与执行对象关系](assets/codex-tool-assembly.fireworks.png)
 
-> ***图 4：工具信息与执行对象关系***　*四类来源汇入当前 Step 的工具计划，由步骤上下文持有；工具调用经协调、路由和注册表到达执行器，结果沿调用链返回。图中分别标注读取、持有、执行及返回关系，以及对象的生命周期。*
+**图 4：工具信息与执行对象关系。** 四类来源汇入当前 Step 的工具计划，由步骤上下文持有；工具调用经协调、路由和注册表到达执行器，结果沿调用链返回。图中分别标注读取、持有、执行及返回关系，以及对象的生命周期。（图源：自绘，依据固定 commit 源码整理。）
 
 图 4 上方解释工具信息从哪里来，中间解释如何构建并保存本步骤的工具计划，下方解释怎样执行模型提出的调用。紫色表示读取和构建，蓝色表示执行调用，绿色表示数据或结果返回，灰色虚线表示对象持有。图中的卡片表示代码职责和对象关系，不表示进程边界；Core 与配套 crate 的源码归属仍以图 2 为准。
 
@@ -1758,7 +1758,7 @@ Goals 的续跑使用活动目标及预算／状态条件，Queue 的空闲回�
 
 ![图 5：本地 exec 执行](assets/codex-03-local-exec.fireworks.png)
 
-> ***图 5：本地 exec 执行***　*本地 exec。客户端与 App Server 之间的类型化通道留在 CLI 进程内，Core 的模型／工具闭环也由这个运行时推进。图中外部目标按所选配置连接，不能把目标分组当成一个进程。[exec 本地启动][exec-start]、[嵌入运行时](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/in_process.rs#L488-L579)、[会话服务][services]。*
+**图 5：本地 exec 执行。** 本地 exec 场景中，客户端与 App Server 之间的类型化通道留在 CLI 进程内，Core 的模型／工具闭环也由这个运行时推进。图中外部目标按所选配置连接，不能把目标分组当成一个进程。（图源：自绘，依据 [exec 本地启动][exec-start]、[嵌入运行时](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/in_process.rs#L488-L579)、[会话服务][services]。）
 
 本地 exec 适合给定输入后消费结果、事件与退出状态的工作。CLI 分派进入 exec 的非交互任务处理逻辑，在同一进程启动 InProcess App Server 和 Core；模型推理及实际命令执行仍有各自的服务或子进程边界。
 
@@ -1785,7 +1785,7 @@ Never 控制是否询问用户，动作仍受沙箱、权限和审查结果约�
 
 ![图 6：TUI 进程内执行](assets/codex-04-embedded-tui.fireworks.png)
 
-> ***图 6：TUI 进程内执行***　*TUI Embedded。CLI 任务处理（TUI）、进程内 App Server 与 Core 都在同一个虚线进程框中。TUI 还可以按端点与 daemon 条件连接已有服务，该方式见图 9，不能从本图推断所有直接运行 codex 的情况都走嵌入路径。[TUI 目标选择](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/tui/src/lib.rs#L1017-L1055)、[连接与嵌入启动][tui-start]、[通道语义][client-facade]。*
+**图 6：TUI 进程内执行。** TUI Embedded 场景中，CLI 任务处理（TUI）、进程内 App Server 与 Core 都在同一个虚线进程框中。TUI 还可以按端点与 daemon 条件连接已有服务，该方式见图 9，不能从本图推断所有直接运行 codex 的情况都走嵌入路径。（图源：自绘，依据 [TUI 目标选择](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/tui/src/lib.rs#L1017-L1055)、[连接与嵌入启动][tui-start]、[通道语义][client-facade]。）
 
 TUI 负责输入、消息与工具进度展示，以及需要用户决定的交互。图 6 只画已经选择 Embedded 的情形：TUI、InProcess App Server 和 Core 同进程运行，审批请求与用户答复经同一套进程内交互路径往返。
 
@@ -1810,7 +1810,7 @@ TUI 负责输入、消息与工具进度展示，以及需要用户决定的交�
 
 ![图 7：TypeScript SDK 接入](assets/codex-05-typescript-sdk.fireworks.png)
 
-> ***图 7：TypeScript SDK 接入***　*SDK 本地自动化。这里有两段不同边界：SDK ↔ exec 跨进程交换输入与 JSONL 任务事件；exec ↔ App Server 使用进程内类型化通道。SDK 的任务事件不是 App Server 的双向 JSON-RPC 消息契约。应用持有线程 ID，后续调用可通过 SDK 恢复任务。[SDK 子进程实现][sdk-exec]、[SDK 事件解析](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/sdk/typescript/src/thread.ts#L99-L111)、[SDK 说明][sdk-readme]。*
+**图 7：TypeScript SDK 接入。** SDK 本地自动化场景包含两段不同边界：SDK ↔ exec 跨进程交换输入与 JSONL 任务事件；exec ↔ App Server 使用进程内类型化通道。SDK 的任务事件不是 App Server 的双向 JSON-RPC 消息契约。应用持有线程 ID，后续调用可通过 SDK 恢复任务。（图源：自绘，依据 [SDK 子进程实现][sdk-exec]、[SDK 事件解析](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/sdk/typescript/src/thread.ts#L99-L111)、[SDK 说明][sdk-readme]。）
 
 固定提交中的 SDK 封装 CLI 子进程。应用调用 SDK，SDK 启动 codex exec --experimental-json，CLI 再分派到 exec。本图采用本地 exec 路径：App Server 和 Core 在 CLI 子进程中，业务应用与 SDK 在另一个进程中。
 
@@ -1835,7 +1835,7 @@ SDK ↔ exec 的 JSONL 事件流与 exec ↔ App Server 的进程内请求／事
 
 ![图 8：外部应用接入](assets/codex-06-product-integration.fireworks.png)
 
-> ***图 8：外部应用接入***　*产品集成。codex app-server 分支在自身命令进程启动服务与传输，产品进程通过双向协议提交输入、接收增量，并答复审批等服务端请求。客户端先完成 initialize／initialized，再使用 thread／turn API；工具结果进入服务端的 Core 循环。[服务启动分派](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/cli/src/main.rs#L1289-L1376)、[独立运行时](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/lib.rs#L1028-L1073)、[外部协议][app-doc]。*
+**图 8：外部应用接入。** 产品集成场景中，codex app-server 分支在自身命令进程启动服务与传输，产品进程通过双向协议提交输入、接收增量，并答复审批等服务端请求。客户端先完成 initialize／initialized，再使用 thread／turn API；工具结果进入服务端的 Core 循环。（图源：自绘，依据 [服务启动分派](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/cli/src/main.rs#L1289-L1376)、[独立运行时](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/app-server/src/lib.rs#L1028-L1073)、[外部协议][app-doc]。）
 
 持续会话、流式进度、产品内审批或业务工具集成，可由产品客户端直接接入独立 App Server。应用可以拉起服务子进程，或连接已有服务；图 8 展示两者共同的客户端／服务端进程边界。
 
@@ -1862,7 +1862,7 @@ SDK ↔ exec 的 JSONL 事件流与 exec ↔ App Server 的进程内请求／事
 
 ![图 9：CLI 连接已有服务](assets/codex-07-existing-server.fireworks.png)
 
-> ***图 9：CLI 连接已有服务***　*CLI／TUI 的外部连接方式。这里使用 RemoteAppServerClient，通过 WebSocket 帧跨进程连接服务，底层可以是 TCP 或本地 socket；客户端进程中没有为此路径再画一套嵌入的 App Server／Core。TUI 对本地 daemon 的发现、复用与回退有适用条件；远程 exec 则有参数限制，配置及凭据由所连服务提供。[TUI 连接选择][tui-start]、[TUI 目标选择](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/tui/src/lib.rs#L1017-L1055)、[远程 exec 实现](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/exec/src/remote.rs#L1-L78)、[App Server 协议][app-doc]。*
+**图 9：CLI 连接已有服务。** CLI／TUI 的外部连接方式中，客户端使用 RemoteAppServerClient，通过 WebSocket 帧跨进程连接服务，底层可以是 TCP 或本地 socket；客户端进程中没有为此路径再画一套嵌入的 App Server／Core。TUI 对本地 daemon 的发现、复用与回退有适用条件；远程 exec 则有参数限制，配置及凭据由所连服务提供。（图源：自绘，依据 [TUI 连接选择][tui-start]、[TUI 目标选择](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/tui/src/lib.rs#L1017-L1055)、[远程 exec 实现](https://github.com/openai/codex/blob/3dbc6f86570ec10aaf1df2b1011912d47274622b/codex-rs/exec/src/remote.rs#L1-L78)、[App Server 协议][app-doc]。）
 
 这个场景保留终端或批处理客户端，但运行时放在已有服务端。客户端进程保存连接与交互状态，App Server、活动线程和模型／工具循环在服务端进程内推进；服务端可以位于同一机器，也可以在另一台机器上。
 

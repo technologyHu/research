@@ -267,11 +267,11 @@ Claude Tag 把团队委派、共同接续、工具执行和长期跟进放进 Sl
 
 界面示例 A（官方原图）：线程中委派调查并查看进度。下图展示上述流程前两步的 Slack 界面：成员通过 @ 提出部署后异常，Claude 在原线程回复，列出已完成的排查项、正在编写的结论，并提供进入 Claude session 的链接。[官方产品页“Tag it in”](https://claude.com/product/tag)（[原文归档](references/article-580675d2f84f0874.md)）。
 
-![官方界面预览：成员在线程中委派调查，Claude 以待办清单展示进度](assets/article-580675d2f84f0874-image-7f0fcebd3e27fbc3.png)
+![图 1：在线程中委派调查并查看进度](assets/article-580675d2f84f0874-image-7f0fcebd3e27fbc3.png)
 
-读图时可以沿着“问题描述 → 工具排查 → 进度清单 → session 入口”理解任务如何交接。图中最后一项仍在进行，尚未展示最终根因报告或 PR；清单中的勾选也不能单独证明工具调用结果正确。它是官方交互演示的静态预览，不是本次部署实录，图内时间不作为实测耗时。完整交互可在上面的产品页进入 `How it works → Tag it in` 查看；本次只核对了页面和原图，未验证交互全过程。
+**图 1：在线程中委派调查并查看进度。** 官方界面示例 A 展示上述流程前两步的 Slack 界面：成员通过 @ 提出部署后异常，Claude 在原线程回复，列出已完成的排查项、正在编写的结论，并提供进入 Claude session 的链接。读图时可以沿着“问题描述 → 工具排查 → 进度清单 → session 入口”理解任务如何交接。图中最后一项仍在进行，尚未展示最终根因报告或 PR；清单中的勾选也不能单独证明工具调用结果正确。它是官方交互演示的静态预览，不是本次部署实录，图内时间不作为实测耗时。（图源：Anthropic 官方产品页“Tag it in”，[原文归档](references/article-580675d2f84f0874.md)。）
 
-图 1（自绘）：共享任务的会话连续性与临时沙箱。图中分别标出团队接续的任务记录、会被释放的工作环境，以及保存在外部系统中的产物。它依据公开行为绘制，完整内部组件仍未核实。[依据：会话生命周期](references/article-5887ceacc5953200.md)
+完整交互可在上面的产品页进入 `How it works → Tag it in` 查看；本次只核对了页面和原图，未验证交互全过程。
 
 ```mermaid
 sequenceDiagram
@@ -297,6 +297,8 @@ sequenceDiagram
     Note over B: 仅在旧沙箱中的文件不保留
 ```
 
+**图 2：共享任务的会话连续性与临时沙箱。** 图中分别标出团队接续的任务记录、会被释放的工作环境，以及保存在外部系统中的产物。它依据公开行为绘制，完整内部组件仍未核实。（图源：自绘，依据[会话生命周期](references/article-5887ceacc5953200.md)。）
+
 ### 3.3 哪些状态会保留
 
 | 状态 | 沙箱释放后的情况 | 使用上的含义 |
@@ -317,9 +319,11 @@ Routine 是预设的持续工作，可以按时间运行、关注频道主题或
 
 界面示例 B（官方原图）：从持续指令到按期交付。上半部是要求每周一汇总 Salesforce 销售管道的指令及确认，下半部跨过日期分隔线，展示汇总、趋势图和需要关注的事项。从中可以区分“收到指令”与“到期交付”两个状态。[官方产品页“Set a schedule or let it run long tasks”](https://claude.com/product/tag)（[原文归档](references/article-580675d2f84f0874.md)）。
 
-![官方界面预览：设置每周任务后，Claude 按期发布汇总、趋势图和待关注事项](assets/article-580675d2f84f0874-image-2ff32f0355efe8f9.png)
+![图 3：设置每周任务后的汇总、趋势图与待关注事项](assets/article-580675d2f84f0874-image-2ff32f0355efe8f9.png)
 
-该图是官方交互演示的静态预览，产品页未标明这张图片的发布日期或客户端构建版本；图中金额、日期和趋势均为演示内容，不用于推算真实收益、准确率或准时率。原页入口为 `How it works → Set a schedule or let it run long tasks`，本次未运行该定时任务。实际部署仍要按当前 Routine 文档核对日程时区、频道身份、连接权限及停止方式；图中自然语言确认没有展示这些配置是否完成。[当前 Routine 规则](references/article-f3e5d30e07dcde8f.md)、[连接配置](references/article-ae1ffc4639543a32.md)
+**图 3：设置每周任务后的汇总、趋势图与待关注事项。** 官方交互演示的静态预览显示 Claude 按期发布汇总、趋势图和待关注事项；产品页未标明这张图片的发布日期或客户端构建版本，图中金额、日期和趋势均为演示内容，不用于推算真实收益、准确率或准时率。原页入口为 `How it works → Set a schedule or let it run long tasks`，本次未运行该定时任务。（图源：Anthropic 官方产品页静态预览。）
+
+实际部署仍要按当前 Routine 文档核对日程时区、频道身份、连接权限及停止方式；图中自然语言确认没有展示这些配置是否完成。[当前 Routine 规则](references/article-f3e5d30e07dcde8f.md)、[连接配置](references/article-ae1ffc4639543a32.md)
 
 ## 4. 共享上下文、记忆与主动参与
 
@@ -342,13 +346,13 @@ Claude Tag 的长期记忆以笔记形式描述。用户可以明确要求保存
 
 8 月更新说明，早期用轻量分类器逐条判断是否行动，更新后结合频道上下文、记忆及固定指令，选择短回复、深入工作、把新消息路由给已有工作，或保持沉默。官方称判断何时参与约改善 30%，但没有给出可独立复现的完整评测数据，不能据此推定业务成功率提高同样幅度。[官方更新](https://claude.com/resources/articles/claude-tag-now-reads-even-more-of-the-room)（[归档](references/article-b1e3bd713400bfa8.md)）
 
-图 2（官方原图）：主动参与判断方式的变化。左侧逐条消息由分类器判断回复或跳过，右侧将频道内多个线程的消息汇集后，再选择回复、启动调查线程、接续已有工作或保持沉默。读图重点是上下文的组织方式与行动选择，不是各线程共享同一个沙箱。来源：Anthropic，2026-08-13 更新说明；保留原图。[文章原文](https://claude.com/resources/articles/claude-tag-now-reads-even-more-of-the-room)（[归档](references/article-b1e3bd713400bfa8.md)）。
+![图 4：逐条消息分类与结合频道上下文判断的对比](assets/article-b1e3bd713400bfa8-image-973eceeaa5adc43c.png)
 
-![官方图：逐条消息分类与结合频道上下文判断的对比](assets/article-b1e3bd713400bfa8-image-973eceeaa5adc43c.png)
+**图 4：逐条消息分类与结合频道上下文判断的对比。** 左侧逐条消息由分类器判断回复或跳过，右侧将频道内多个线程的消息汇集后，再选择回复、启动调查线程、接续已有工作或保持沉默。读图重点是上下文的组织方式与行动选择，不是各线程共享同一个沙箱。（图源：Anthropic 官方原图，2026-08-13 更新说明，保留原图，[文章原文](https://claude.com/resources/articles/claude-tag-now-reads-even-more-of-the-room)／[归档](references/article-b1e3bd713400bfa8.md)。）
 
-图 3（官方原图）：未被 @ 时进入调查线程的界面示例。Claude 将同事提出的连接池假设与告警线索关联起来，在原线程中展示调查进度和待办，团队可以直接查看进度并继续讨论。该图为同一更新说明中的厂商示例，图中模型名称与界面反映当时物料，不用于判断当前默认模型；图内时间不能作为本次实测耗时或服务承诺。来源：Anthropic；保留原图。[原始图片](https://assets.claude.com/1be7311c2a5a8aa622ef0bd9979c41b4c80dd743.png)（[文章归档](references/article-b1e3bd713400bfa8.md)）。
+![图 5：未被 @ 时进入调查线程的界面示例](assets/article-b1e3bd713400bfa8-image-4e7ec79a35f2d10f.png)
 
-![官方界面示例：Claude 在未被提及时关联线索并启动调查](assets/article-b1e3bd713400bfa8-image-4e7ec79a35f2d10f.png)
+**图 5：未被 @ 时进入调查线程的界面示例。** Claude 将同事提出的连接池假设与告警线索关联起来，在原线程中展示调查进度和待办，团队可以直接查看进度并继续讨论。该图为同一更新说明中的厂商示例，图中模型名称与界面反映当时物料，不用于判断当前默认模型；图内时间不能作为本次实测耗时或服务承诺。（图源：Anthropic 官方原图，保留原图，[原始图片](https://assets.claude.com/1be7311c2a5a8aa622ef0bd9979c41b4c80dd743.png)／[文章归档](references/article-b1e3bd713400bfa8.md)。）
 
 当前文档把参与策略细分为只在被 @ 时响应、自动响应、Always awake，以及为每条顶层消息启动线程 session 等选项。默认自动模式可能停止关注过于繁忙或长期无互动的频道，再由 @ 唤醒。主动参与因此不是无条件、永久监听全部内容并持续执行任务的承诺。[参与控制](references/article-3ec96530582fa56e.md)
 
@@ -382,8 +386,6 @@ Anthropic 托管环境中的公开机制是：线程沙箱发出请求，经 Age
 
 HTTP 方法和路径限制控制可调用端点；某个端点能返回哪些文档、项目或记录，仍由源系统服务账号权限决定。知识共享范围也不能只靠凭证隔离判断，因为工作区笔记与公开频道搜索是另外的通路。[连接器资源范围](references/article-ae1ffc4639543a32.md)、[安全文档](references/article-5b9da236e1de602b.md)
 
-图 4（自绘）：托管环境中频道共享任务的普通 HTTP／HTTPS 请求路径。只有匹配凭证规则的请求才附加对应凭证；仅获域名或环境网络许可的请求可以不带凭证转发。GitHub API／git 的独立代理和服务器侧内置 web search 不在本图范围内，个人连接器也不能直接套用此图的共享身份。[依据：代理与许可层](references/article-51d6a4868e300f67.md)、[安全边界](references/article-5b9da236e1de602b.md)
-
 ```mermaid
 flowchart TB
     R["频道共享任务"] --> B["托管临时沙箱<br/>不持有通过连接器配置的密钥"]
@@ -395,6 +397,8 @@ flowchart TB
     K["独立凭证存储"] -->|匹配凭证规则时注入| F
     F --> E["目标系统<br/>按服务账号的实际权限执行"]
 ```
+
+**图 6：托管环境中频道共享任务的普通 HTTP／HTTPS 请求路径。** 只有匹配凭证规则的请求才附加对应凭证；仅获域名或环境网络许可的请求可以不带凭证转发。GitHub API／git 的独立代理和服务器侧内置 web search 不在本图范围内，个人连接器也不能直接套用此图的共享身份。（图源：自绘，依据[代理与许可层](references/article-51d6a4868e300f67.md)、[安全边界](references/article-5b9da236e1de602b.md)。）
 
 ### 5.3 审计与删除
 
@@ -482,13 +486,13 @@ Datadog 日志脚本提供了一个可检查的小实现：构建 filter、sort�
 
 **CI 值班案例。** Anthropic 的 CI 工程师 Sachin Malhotra 在 2026-08-18 介绍了团队如何处理测试未触发的问题。值班人员在 Slack 发起排查，Claude 将测试缺失与功能开关变更关联起来。人负责执行回滚，Claude 随后复核跳过规则和错误率。团队另行配置的 Claude Code 灰度发布 Agent 使用作者自己的权限，属于另一条执行路径。[Anthropic CI 值班案例](https://claude.com/resources/articles/ai-ci-cd-on-call)（[原文归档](references/article-6eea4a089f0fab4b.md)）
 
-下图由官方根据实际交流重制。可以看到值班人员提出另一个假设，Claude 回查后维持原建议，随后由同事执行回滚。最后一条回复给出指标趋势和监控入口，便于人复核处置结果。图内时间和数值按案例示意阅读。[案例原文](references/article-6eea4a089f0fab4b.md)
+![图 7：根据真实交流重制的 CI 值班对话](assets/article-6eea4a089f0fab4b-image-c06c670fba57dc4e.png)
 
-![根据真实交流重制的 CI 值班对话，展示证据链接、人工回滚和恢复复核](assets/article-6eea4a089f0fab4b-image-c06c670fba57dc4e.png)
+**图 7：根据真实交流重制的 CI 值班对话。** 官方根据实际交流重制，展示证据链接、人工回滚和恢复复核：可以看到值班人员提出另一个假设，Claude 回查后维持原建议，随后由同事执行回滚；最后一条回复给出指标趋势和监控入口，便于人复核处置结果。图内时间和数值按案例示意阅读。（图源：Anthropic，[案例原文](https://claude.com/resources/articles/ai-ci-cd-on-call)／[原文归档](references/article-6eea4a089f0fab4b.md)。）
 
-单次调查形成事件简报（SITREP）。跨事件汇总由团队搭建的 ci-weather 汇集事件频道、构建指标、合并队列和部署延迟，再向共享频道发布。下图标出简报的数据来源、保存位置和团队查询入口。它描述的是该 CI 团队的应用配置。[交接流程与原图](references/article-6eea4a089f0fab4b.md)
+![图 8：Anthropic CI 团队的 ci-weather 流程](assets/article-6eea4a089f0fab4b-image-0d7cdb10ebd3c01d.png)
 
-![Anthropic CI 团队的 ci-weather 流程，展示指标与事件如何汇入共享简报](assets/article-6eea4a089f0fab4b-image-0d7cdb10ebd3c01d.png)
+**图 8：Anthropic CI 团队的 ci-weather 流程。** 单次调查形成事件简报（SITREP）；跨事件汇总由团队搭建的 ci-weather 汇集事件频道、构建指标、合并队列和部署延迟，再向共享频道发布。图中标出简报的数据来源、保存位置和团队查询入口，描述的是该 CI 团队的应用配置。（图源：Anthropic，[交接流程与原图](references/article-6eea4a089f0fab4b.md)。）
 
 按作者披露，从事件开启到发布首份有证据的分析，中位耗时为 14 分钟。该口径只计到首份分析。文章未给出可复核的完整样本、人工对照或净节时数据，团队试点仍需分别测量首报时间、恢复时间和人工投入。[分诊耗时的原始披露](references/article-6eea4a089f0fab4b.md)
 
