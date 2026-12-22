@@ -13,6 +13,7 @@ updated_by:
   email: yangzequ1@huawei.com
 changes:
   - "2026-12-22 按用户要求删除 T006 调研报告目录，任务状态恢复为 planned，移除成果索引引用并同步重建图谱。"
+  - "2026-12-22 T002（Beyond Plain MCP）免训练范围交付（complete），严格排除微调路由器结果，核验 confirmatory-freeze-v1 协议与三层样本范围。"
   - "2026-12-22 T008（Six Pitfalls in Measuring the Cost of Coding Agents）交付（complete），已精读全文并远程核验公开仓库 v1.0 的 MANIFEST 与三份分析 JSON；全部 P0 论文初轮调研完毕。"
   - "2026-12-22 完成 T004 临时任务目录清理，删除25个文件、1,542,484字节；正式报告、图片和计划保留。"
   - "2026-12-22 按用户规范统一 T004 图示：按正文顺序编号图 1–3，逐图补名称、描述与图源括号说明。"
@@ -63,7 +64,7 @@ changes:
 | T001 | P0 | [I-PTC](https://arxiv.org/abs/2611.01446) | paper、open-source、benchmark | PTC 方法优化、Benchmark | 同一基准覆盖传统调用、无状态 PTC 和有状态 I-PTC，适合分辨不同机制的作用。 | 分解持久状态、按需查看接口和文档修正的贡献。对 PTC-Bench 的单轮、多轮、错误恢复三类任务各举一例，说明判分、第二轮调用量和故障恢复指标。 | 已重构[有状态程序化工具调用与 PTC-Bench 报告](i-ptc__20261218-165946/report.md)，覆盖方法过程、固定commit源码映射、三个官方任务的手写运行案例、主表/子集/全组合消融/外部基准/成本分析。Qwen 71.8%（完整）与77.8%（Raw）是配置差异，纠正旧报告冲突判断。剩余缺口：取得论文历史v1.0快照、逐任务答案/验证器/Token修订与原始运行配置；当前单次上传且无tag/release，不能严格还原原论文。 | done | i-ptc |
 | T006 | P0 | [The Bitter Lesson of Tool Calling](https://arxiv.org/abs/2608.06370) | paper | 效果分析 | 14 个模型的对照可用于判断不同模型、不同调用结构下的收益是否一致。 | 分列 JSON 调用与 PTC 的总体和分项表现，说明串联、并行及上下文干扰实验各自的样本来源，并列出 PTC 落后的情形。 | 报告已按用户要求删除，待重新调研。核对 309 条抽样来源、完整 entry ID 清单、随机种子、合成语料与评测代码是否公开，区分论文结果与可核验实现。 | planned | bitter-lesson-of-tool-calling |
 | T008 | P0 | [Six Pitfalls in Measuring the Cost of Coding Agents](https://arxiv.org/abs/2612.15434) | paper | 效果分析 | 同时考察缓存计费和成功率，可识别节省 Token 却增加实际成本的情形。 | 列出六类计量偏差及控制办法。用同一组公开数据对照每次任务成本与每个成功任务成本，注明缓存、定价及失败任务的处理方式。 | 已交付[六类成本计量偏差与反转分析报告](six-pitfalls__20261222-103326/report.md)（`complete`），核对 `Max6617/agent-cost-pitfalls@v1.0` 的 `MANIFEST.json`、`quality-guard`、`anthropic-cost-bracket` 与 `rerun-compare` JSON，完整列出六类偏差及表 10 对策、每任务 vs 每成功任务美元对照和五条反转链路。剩余边界：62-run pilot/表 4 原始日志不在校验和清单内，2026-10-02 早期 7 模型面板已损毁，未本地运行 Node 校验脚本或重跑模型。 | done | six-pitfalls |
-| T002 | P1 | [Beyond Plain MCP](https://arxiv.org/abs/2611.19123) | paper | PTC 方法优化、效果分析 | 在大型工具目录下，可单独考察 Code Mode 及返回结构提示对工具使用的影响。 | 仅比较原生 MCP 与无路由器的 Code Mode，按模型和工具规模记录任务得分、Token 与延迟。标明返回结构提示实验的样本范围。 | 核对无路由器实验配置，区分预注册测试和开发集探索，排除微调路由器的结果。 | planned | beyond-plain-mcp |
+| T002 | P1 | [Beyond Plain MCP](https://arxiv.org/abs/2611.19123) | paper | PTC 方法优化、效果分析 | 在大型工具目录下，可单独考察 Code Mode 及返回结构提示对工具使用的影响。 | 仅比较原生 MCP 与无路由器的 Code Mode，按模型和工具规模记录任务得分、Token 与延迟。标明返回结构提示实验的样本范围。 | 已交付[免训练 Code Mode 与返回结构提示报告](beyond-plain-mcp__20261222-105902/report.md)（`complete`），严格排除微调路由器与 `B`/`D`/`D-oracle`，完整区分预注册测试（119 实例、21 家族）、Ext-1（同 119 实例）与探索性开发集（118–119 cells、39 任务延迟、10 任务规模臂）。剩余边界：全为合成即时工具、无缓存感知实付账单、未本地运行模型或复算 traces。 | done | beyond-plain-mcp |
 | T003 | P1 | [Deploying Programmatic Tool Calling for Large-Scale Agentic Systems](https://aclanthology.org/2026.emnlp-industry.78/) | paper | PTC 方法优化、工程实践 | 生产部署同时提供程序校验机制和上线前后数据，能检验实验室结论的适用范围。 | 逐层说明三层抽象语法树（AST）校验能发现和遗漏的错误。核对 19 个 Agent 的配对统计，区分回答率、正确率和脚本执行成功率。 | 查明 26,528 次调用的统计范围、流量分布与同期改动，明确观察性对照的归因限制。 | planned | deploying-ptc |
 | T007 | P1 | [Is Bash All You Need?](https://arxiv.org/abs/2609.11999) | paper | 效果分析 | 把 PTC 与通用 Shell 放在同一企业任务中比较，可检验可用操作范围对结果的影响。 | 按两个基准、模型和五种接口列出任务得分与消耗，说明固定工具目录和通用执行权限对结论的限制。 | 核对各组能访问的数据、命令、接口和执行预算，指出哪些差异无法单独归因于调用方式。 | planned | is-bash-all-you-need |
 | T004 | P2 | [FlashScript](https://arxiv.org/abs/2610.33876) | paper | PTC 方法优化 | 关注相同流程换一批数据后的复用，补充单次任务实验无法衡量的收益。 | 追踪一条成功记录如何变成参数化程序，标明保留的模型判断。与 Skill 引导执行比较正确性、调用一致性、Token 和耗时。 | 已交付[FlashScript 调研报告](flashscript__20261222-013909/report.md)，覆盖 arXiv:2610.33876v1 方法（llm<T> 固定调用、input/computation/output 三层、caching/codifying/clubbing）、WorkBench 120 个 Analytics 任务/108 个同模板未见实例/组合任务证据与租赁周报案例。核对结论：论文未报告编译与人工修订成本或回本次数；未见实例均为同模板，无跨模板泛化；无公开代码，figshare 补充材料被 WAF 拦截，未取得生成指令。后续缺口：取得补充材料与实现，验证跨模板泛化及含编译成本的回本条件。 | done | flashscript |
@@ -82,6 +83,7 @@ changes:
 - T001：[I-PTC：有状态程序化工具调用、实现链路与 PTC-Bench](i-ptc__20261218-165946/report.md)
 - T004：[FlashScript：将重复 Agent 工作流编译为可复用神经符号程序](flashscript__20261222-013909/report.md)
 - T008：[Six Pitfalls in Measuring the Cost of Coding Agents：六类成本计量偏差与成本结论反转分析](six-pitfalls__20261222-103326/report.md)
+- T002：[Beyond Plain MCP：大型工具目录下免训练 Code Mode 与返回结构提示分析](beyond-plain-mcp__20261222-105902/report.md)
 
 ## 执行记录
 
@@ -118,5 +120,9 @@ changes:
 - 2026-12-22：开始 T008（Six Pitfalls in Measuring the Cost of Coding Agents），run_id `20261222t015841z-7c687c0f`，报告 ID `report-de45df4265f54e23a273757277462a82`，视角 `paper`，工作分类 `效果分析`。沿用原验收要求，无前置依赖，主题核心问题仍为空。
 
 - 2026-12-22：T008 完整交付，报告目录 `six-pitfalls__20261222-103326/`，报告 ID `report-de45df4265f54e23a273757277462a82`，run_id `20261222t015841z-7c687c0f`。精读 `arXiv:2612.15434` v1（2026-12-09）HTML/abs 并远程核验 `Max6617/agent-cost-pitfalls@v1.0` 的 `README.md`、`artifact/MANIFEST.json` 与三份分析 JSON；未本地运行 Node 校验脚本或重跑模型。11/11 字段完成（`confirmed`/`inferred`），通过润色检查（`changed_protected_content: {}`）、`stamp-report`、`validate_report.py`（33 链接无误）与任务 `verify`（`verified: true`，`completion: complete`，`research_digest: 6649e3bbaf78570c3713aceac7c205a4a4c84fc4458217702d651bfc6d543f18`）。核心发现：cold vs billed 翻转 3/6 模型符号；断点位置令 Haiku 总价差 3.35×；兼容端点 6,669 请求 128.14M 输入 tokens 缺拆分致成本面板报 $266.87 vs 账单 $144.33；GLM batch 1 经校正/反平衡从 −20.8% 翻至 +15.4%；Haiku 每任务 vs 每成功任务从 +53.84% 放大至 +100.66%（tasks-b +6.21% → +62.43%）；tasks-b 复现 R1 仅 0/4 通过。临时目录 `.tmp/20261222t015841z-7c687c0f` 待确认清理。
+
+- 2026-12-22：开始 T002（Beyond Plain MCP），run_id `20261222t025132z-3da313aa`，报告 ID `report-9bea6c67b0e1413f84174d37e36ad54e`，视角 `paper`，工作分类 `PTC 方法优化、效果分析`。仅取免训练的原生 MCP 与无路由器 Code Mode 对照及返回结构提示实验，排除微调路由器结果；无前置依赖，主题核心问题仍为空。
+
+- 2026-12-22：T002 免训练范围完整交付，报告目录 `beyond-plain-mcp__20261222-105902/`，报告 ID `report-9bea6c67b0e1413f84174d37e36ad54e`，run_id `20261222t025132z-3da313aa`。精读 `arXiv:2611.19123` v1（2026-11-14）HTML/abs 并远程核验 `abhishek085/mcp-decision-layer` 的 `main/README.md` 与 `confirmatory-freeze-v1/docs/PREREG.md`；严格排除微调路由器及 `B`/`D`/`D-oracle`。11/11 字段完成，通过润色检查（`changed_protected_content: {}`）、`stamp-report`、`validate_report.py`（26 链接无误）与任务 `verify`（`verified: true`，`completion: complete`，`research_digest: 9010219044f82c1fcb7941a401cd2168091ded51f191fdaf5ddb1d0bafa57582`）。核心发现：封存测试集 119 实例（21 家族）上 `C` 相对 `A` 降 Token 69.5%–89.9%（Qwen ΔU=+0.364、Nemotron ΔU=+0.861 显著；Gemma +0.118 不显著且存在 890s 长尾）；2,000 工具规模下 `A` 溢出归零而 `C` 保持 90% 成功率；返回结构提示是一阶变量（Ext-1 上 Gemma +22.7pp、Nemotron +39.5pp，无提示反输 `A`）。临时目录 `.tmp/20261222t025132z-3da313aa` 待确认清理。
 
 - 2026-12-22：按用户要求删除 T006 报告目录 `research-reports/harness/ptc/bitter-lesson-of-tool-calling__20261221-202919`（1 个文件，38,489 字节，无链接属性）。T006 任务状态由 partial 恢复为 planned，移除成果索引引用；历史交付记录保留。同步重建图谱与索引。
