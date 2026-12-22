@@ -12,6 +12,7 @@ updated_by:
   github: null
   email: yangzequ1@huawei.com
 changes:
+  - "2026-12-22 T005（Compiling Agent Traces into Typed Workflows）完整交付（complete），核对 arXiv:2611.36322 v1 及 GitHub v1.0.0（pricing.py/audit.txt/plans/p1.json），分族核算含/不含轨迹回本次数（31–50 次）与零模型调用样本对均值/中位数的影响。"
   - "2026-12-22 T003（Deploying Programmatic Tool Calling）阶段交付（partial），核对 EMNLP 2026 Industry Track PDF 与 ACL 页面，拆解三层 AST 覆盖/遗漏边界、19 Agent 加权 −77.2% vs 等权 −9.4% 及 66% 单 Agent 流量偏斜；无公开代码与正确率指标。"
   - "2026-12-22 T007（Is Bash All You Need?）阶段交付（partial），核对 arXiv:2609.11999 v1 全文及表 1–12 并复算差值与 cache-read 占比；无公开代码仓库与数值化执行预算。"
   - "2026-12-22 按用户要求删除 T006 调研报告目录，任务状态恢复为 planned，移除成果索引引用并同步重建图谱。"
@@ -70,7 +71,7 @@ changes:
 | T003 | P1 | [Deploying Programmatic Tool Calling for Large-Scale Agentic Systems](https://aclanthology.org/2026.emnlp-industry.78/) | paper | PTC 方法优化、工程实践 | 生产部署同时提供程序校验机制和上线前后数据，能检验实验室结论的适用范围。 | 逐层说明三层抽象语法树（AST）校验能发现和遗漏的错误。核对 19 个 Agent 的配对统计，区分回答率、正确率和脚本执行成功率。 | 已交付[Deploying PTC 调研报告](deploying-ptc__20261222-165449/report.md)（`partial`），核对三层 AST 覆盖/遗漏边界、回答率/正确率/执行成功率区分与 26,528 次调用流量偏斜（单一 Agent 占 66%，致加权 −77.2% vs 等权 −9.4%/中位 −15.4%）。剩余缺口：AWS 闭源系统无代码/AST 规则/每 Agent 明细，全文无正确率与实付账单，且捆绑 TOON、缓存与残余 ReAct 回退。 | partial | deploying-ptc |
 | T007 | P1 | [Is Bash All You Need?](https://arxiv.org/abs/2609.11999) | paper | 效果分析 | 把 PTC 与通用 Shell 放在同一企业任务中比较，可检验可用操作范围对结果的影响。 | 按两个基准、模型和五种接口列出任务得分与消耗，说明固定工具目录和通用执行权限对结论的限制。 | 已交付[Is Bash All You Need? 报告](is-bash-all-you-need__20261222-164939/report.md)（`partial`），覆盖五接口×双基准×双模型表 1–12 与归因审计（表 12 显示 Shell 含无类型对应物的 OCR/文档脚本，cache-read 占输入 80.1%–95.4%，PTC 调用成功率最低）。剩余缺口：无公开代码仓库、完整提示词、工具 schema JSON、PTC 运行时白名单与数值化执行预算。 | partial | is-bash-all-you-need |
 | T004 | P2 | [FlashScript](https://arxiv.org/abs/2610.33876) | paper | PTC 方法优化 | 关注相同流程换一批数据后的复用，补充单次任务实验无法衡量的收益。 | 追踪一条成功记录如何变成参数化程序，标明保留的模型判断。与 Skill 引导执行比较正确性、调用一致性、Token 和耗时。 | 已交付[FlashScript 调研报告](flashscript__20261222-013909/report.md)，覆盖 arXiv:2610.33876v1 方法（llm<T> 固定调用、input/computation/output 三层、caching/codifying/clubbing）、WorkBench 120 个 Analytics 任务/108 个同模板未见实例/组合任务证据与租赁周报案例。核对结论：论文未报告编译与人工修订成本或回本次数；未见实例均为同模板，无跨模板泛化；无公开代码，figshare 补充材料被 WAF 拦截，未取得生成指令。后续缺口：取得补充材料与实现，验证跨模板泛化及含编译成本的回本条件。 | done | flashscript |
-| T005 | P2 | [Compiling Agent Traces into Typed Workflows](https://arxiv.org/abs/2611.36322) | paper | PTC 方法优化 | 引入有类型的工作流节点，适合分析哪些步骤可以脱离模型，以及重复多少次才能收回编译成本。 | 对照 EXECUTE、DECIDE、GENERATE 三类节点的定义和实际使用，按任务族核算收集轨迹、编译和单次运行开销，给出回本次数及假设。 | 核对 AppWorld 三个任务族、30 个留出实例的划分，检查均值、中位数及零模型调用样本对结论的影响。 | planned | compiling-agent-traces |
+| T005 | P2 | [Compiling Agent Traces into Typed Workflows](https://arxiv.org/abs/2611.36322) | paper | PTC 方法优化 | 引入有类型的工作流节点，适合分析哪些步骤可以脱离模型，以及重复多少次才能收回编译成本。 | 对照 EXECUTE、DECIDE、GENERATE 三类节点的定义和实际使用，按任务族核算收集轨迹、编译和单次运行开销，给出回本次数及假设。 | 已交付[Compiling Agent Traces 调研报告](compiling-agent-traces__20261222-165751/report.md)（`complete`），核对 `jgcarrasco/agent-trace-compiler-appworld@v1.0.0` 的 `pricing.py`、`audit.txt` 与 `plans/p1.json`（证实 heldout 0 未见指令，主包 0 个 GENERATE，Songs 10/30 零调用拉大均值 139× vs 中位 98.5×，含轨迹回本 50/41/31 次大于各族实例供给 25/24/27）。剩余边界：未下载 Zenodo 本地执行 audit，未测跨模板泛化、失败轨迹与运行时路由开销。 | done | compiling-agent-traces |
 
 ## 交付与比较规则
 
@@ -88,6 +89,7 @@ changes:
 - T002：[Beyond Plain MCP：大型工具目录下免训练 Code Mode 与返回结构提示分析](beyond-plain-mcp__20261222-105902/report.md)
 - T007：[Is Bash All You Need?：五种企业工具接口与权限边界对照](is-bash-all-you-need__20261222-164939/report.md)
 - T003：[Deploying Programmatic Tool Calling：三层 AST 校验与大规模生产部署](deploying-ptc__20261222-165449/report.md)
+- T005：[Compiling Agent Traces into Typed Workflows：三类节点编译、开销与回本分析](compiling-agent-traces__20261222-165751/report.md)
 
 ## 执行记录
 
@@ -138,3 +140,7 @@ changes:
 - 2026-12-22：开始 T003（Deploying Programmatic Tool Calling），run_id `20261222t083013z-86bae23c`，报告 ID `report-b713c0d280444371a8e3d25effc963a6`，视角 `paper`，工作分类 `PTC 方法优化、工程实践`。沿用原验收要求，无前置依赖，主题核心问题仍为空。
 
 - 2026-12-22：T003 阶段交付，报告目录 `deploying-ptc__20261222-165449/`，报告 ID `report-b713c0d280444371a8e3d25effc963a6`，run_id `20261222t083013z-86bae23c`。完整提取并核对 EMNLP 2026 Industry Track PDF（433,690 字节，8 页）与 ACL Anthology 页面，记录题名微差（ACL 与 PDF 首页）、三层 AST 覆盖/遗漏边界、回答率/正确率/执行成功率区分及 26,528 次调用流量偏斜（单一 Agent 占 66%，致加权 −77.2% vs 等权 −9.4%）。11 项字段中 10 项完成、`implementation` 因闭源系统无代码/规则/日志记为 `unknown`。通过润色检查（`changed_protected_content: {}`）、`sync-report-note`、`stamp-report`、`validate_report.py` 与任务 `verify`（`verified: true`，`completion: partial`，`research_digest: 2888834a197727ac819cb066ff3fc6e596b5b9cb53c61bbe4fa806790d056700`）。临时目录 `.tmp/20261222t083013z-86bae23c`（12 文件，547,933 字节）待确认清理。
+
+- 2026-12-22：开始 T005（Compiling Agent Traces into Typed Workflows），run_id `20261222t083123z-cb9f1870`，报告 ID `report-d4f995c2810d4cd4a33cc62a3876c8f3`，视角 `paper`，工作分类 `PTC 方法优化`。沿用原验收要求，无前置依赖，主题核心问题仍为空。
+
+- 2026-12-22：T005 完整交付，报告目录 `compiling-agent-traces__20261222-165751/`，报告 ID `report-d4f995c2810d4cd4a33cc62a3876c8f3`，run_id `20261222t083123z-cb9f1870`。核对 `arXiv:2611.36322` v1 全文并远程核验 `jgcarrasco/agent-trace-compiler-appworld@v1.0.0` 的 `README.md`、`bench/pricing.py`、`bench/appworld/audit.txt` 与 `plans/p1.json`。11/11 字段完成（`confirmed`/`inferred`），通过润色检查、`sync-report-note`、`stamp-report`、`validate_report.py`（7 链接无误）与任务 `verify`（`verified: true`，`completion: complete`，`research_digest: 6beed04441366f53209514bcea19b40daac0c1463c5a24630ee94a1974424e75`）。临时目录 `.tmp/20261222t083123z-cb9f1870`（18 文件，580,229 字节）待确认清理。
