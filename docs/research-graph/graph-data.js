@@ -3,7 +3,7 @@ window.RESEARCH_GRAPH = {
   "schemaVersion": 2,
   "repository": "technologyHu/research",
   "branch": "openjiuwen-harness",
-  "fingerprint": "6563a0ae17f9e48b",
+  "fingerprint": "504f5abe456db231",
   "types": {
     "paper": "论文",
     "open-source": "开源项目",
