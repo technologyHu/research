@@ -63,4 +63,4 @@
 
 给出与目标相关的采用建议：适合完整评测还是某个子集、需要的数据与环境权限、执行和判分成本、应固定的配置及仍需验证的假设。官方复现步骤与本次实际运行分开；仅检查数据结构或导入成功不能称为复现了成绩。
 
-多评测比较按 [同类型比较](../../research-common/references/routing.md#同类型比较的内容要求) 对照能力覆盖、协议和成本，避免把不同指标或不同任务的原始分数混排。图表与样例按解释需要选用，仍遵守 [图像能力条件](../../research-common/references/writing-policy.md#图表与代码)。交付前按 [检查清单](checklist.md) 人工审查测量链路，再运行现有来源、结果和文件校验。
+多评测比较按 [同类型比较](../../research-common/references/routing.md#同类型比较的内容要求) 对照能力覆盖、协议和成本，避免把不同指标或不同任务的原始分数混排。图表与样例按解释需要选用，图的编号、名称、描述与括号内图源按[图示编号与图注](../../research-common/references/writing-policy.md#图示编号与图注)执行，仍遵守 [图像能力条件](../../research-common/references/writing-policy.md#图表与代码)。交付前按 [检查清单](checklist.md) 人工审查测量链路，再运行现有来源、结果和文件校验。

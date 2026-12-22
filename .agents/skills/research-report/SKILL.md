@@ -16,7 +16,7 @@ description: 把已有证据组织成中文调研报告或分析洞察报告，�
 成稿时按 [值得纳入的图与演示类型](../research-common/references/writing-policy.md#值得纳入的图与演示类型) 核对取证阶段发现的素材，将有解释价值的架构、流程、界面、演示、交付物、评测和对比图放入对应章节，不为各类型凑图。形式、来源和实际核验范围准确，图文说明简短且互相补充。
 
 1. 通过 [任务管理](../research-common/references/task-management.md) 定位计划。full 读取 fields 和结果，light 读取 notes 与 assessment；结合所选类型模板与清单成稿。更新已有报告的证据或结论时先读 [局部更新流程](../research-common/references/report-updates.md)，在改动前保存基线；普通文字更正直接编辑。
-   在提纲中按 [图表与代码](../research-common/references/writing-policy.md#图表与代码) 安排已有素材和新绘图。新绘优先使用目标 Markdown 阅读器支持的内联格式。按 [已有图复用](../research-common/references/writing-policy.md#已有图复用) 和 [界面与演示](../research-common/references/writing-policy.md#界面截图与演示素材) 核对来源、适用条件及演示状态。
+   在提纲中按 [图表与代码](../research-common/references/writing-policy.md#图表与代码) 安排已有素材和新绘图。新绘优先使用目标 Markdown 阅读器支持的内联格式。按 [已有图复用](../research-common/references/writing-policy.md#已有图复用) 和 [界面与演示](../research-common/references/writing-policy.md#界面截图与演示素材) 核对来源、适用条件及演示状态；成稿时按[图示编号与图注](../research-common/references/writing-policy.md#图示编号与图注)为所有图片和内联图连续编号，补全编号、名称、描述和括号内图源。
 2. 遵循 [写作规范](../research-common/references/writing-policy.md)、[证据规范](../research-common/references/evidence-policy.md) 和 [交付规范](../research-common/references/delivery-policy.md)。先检查本次全部对象，不带 --item；valid 与 completion 分开处理，缺乏证据时不按模板编造结论。
    含源码证据时，按 [源码交接约定](../research-common/references/code-understanding.md) 从现有记录成稿：说明仓库身份／采用依据、研究与代码版本关系、各问题覆盖及运行限制，分别引用各仓库的固定原始源码。访问受阻、待核实和未找到分别披露，不以工具总结、临时 JSON 或示意代码填补证据。补查交回当前 research-deep，只复核受影响问题，不在成稿阶段重新选仓。
    关联主题时，成稿及正式回写前按 [范围快照对照](../research-common/references/theme-planning.md#本次执行范围快照与回写前对照) 核对当前问题和验收；实质变化先同步配置、复核受影响证据，旧范围 verify 不作为新目标完成依据。无关任务／排序变化不要求重查，正式回写保留起始／当前修订及对照结论。
