@@ -12,6 +12,7 @@ updated_by:
   github: null
   email: yangzequ1@huawei.com
 changes:
+  - "2026-12-22 T006（The Bitter Lesson of Tool Calling）重新调研阶段交付（partial），复算表 2–6 并记录 6 项审计异常；entry ID 清单、随机种子、合成语料与评测 harness 仍未公开。"
   - "2026-12-22 T005（Compiling Agent Traces into Typed Workflows）完整交付（complete），核对 arXiv:2611.36322 v1 及 GitHub v1.0.0（pricing.py/audit.txt/plans/p1.json），分族核算含/不含轨迹回本次数（31–50 次）与零模型调用样本对均值/中位数的影响。"
   - "2026-12-22 T003（Deploying Programmatic Tool Calling）阶段交付（partial），核对 EMNLP 2026 Industry Track PDF 与 ACL 页面，拆解三层 AST 覆盖/遗漏边界、19 Agent 加权 −77.2% vs 等权 −9.4% 及 66% 单 Agent 流量偏斜；无公开代码与正确率指标。"
   - "2026-12-22 T007（Is Bash All You Need?）阶段交付（partial），核对 arXiv:2609.11999 v1 全文及表 1–12 并复算差值与 cache-read 占比；无公开代码仓库与数值化执行预算。"
@@ -65,7 +66,7 @@ changes:
 | ID | 优先级 | 研究对象（研究工作） | 计划调研视角 | 工作分类 | 选取依据与调研目标 | 交付与验收 | 缺口与下一步 | 状态 | 对象 ID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T001 | P0 | [I-PTC](https://arxiv.org/abs/2611.01446) | paper、open-source、benchmark | PTC 方法优化、Benchmark | 同一基准覆盖传统调用、无状态 PTC 和有状态 I-PTC，适合分辨不同机制的作用。 | 分解持久状态、按需查看接口和文档修正的贡献。对 PTC-Bench 的单轮、多轮、错误恢复三类任务各举一例，说明判分、第二轮调用量和故障恢复指标。 | 已重构[有状态程序化工具调用与 PTC-Bench 报告](i-ptc__20261218-165946/report.md)，覆盖方法过程、固定commit源码映射、三个官方任务的手写运行案例、主表/子集/全组合消融/外部基准/成本分析。Qwen 71.8%（完整）与77.8%（Raw）是配置差异，纠正旧报告冲突判断。剩余缺口：取得论文历史v1.0快照、逐任务答案/验证器/Token修订与原始运行配置；当前单次上传且无tag/release，不能严格还原原论文。 | done | i-ptc |
-| T006 | P0 | [The Bitter Lesson of Tool Calling](https://arxiv.org/abs/2608.06370) | paper | 效果分析 | 14 个模型的对照可用于判断不同模型、不同调用结构下的收益是否一致。 | 分列 JSON 调用与 PTC 的总体和分项表现，说明串联、并行及上下文干扰实验各自的样本来源，并列出 PTC 落后的情形。 | 报告已按用户要求删除，待重新调研。核对 309 条抽样来源、完整 entry ID 清单、随机种子、合成语料与评测代码是否公开，区分论文结果与可核验实现。 | planned | bitter-lesson-of-tool-calling |
+| T006 | P0 | [The Bitter Lesson of Tool Calling](https://arxiv.org/abs/2608.06370) | paper | 效果分析 | 14 个模型的对照可用于判断不同模型、不同调用结构下的收益是否一致。 | 分列 JSON 调用与 PTC 的总体和分项表现，说明串联、并行及上下文干扰实验各自的样本来源，并列出 PTC 落后的情形。 | 已重新交付[The Bitter Lesson of Tool Calling 重研报告](bitter-lesson-of-tool-calling__20261222-170021/report.md)（`partial`），复算表 2–6 并列出 6 项一致性审计异常（宏均值 76.96% < 78.64%、表 6 配对行重复、时间线矛盾、缺链长 ≥12 明细、工具名不一致、Flood 绝对值 8/14 仍是 JSON 更高）。剩余缺口：309 条抽样与完整 entry ID 清单、随机种子、并行合成语料及评测 harness 均未公开，区分论文报告结果与可核验实现。 | partial | bitter-lesson-of-tool-calling |
 | T008 | P0 | [Six Pitfalls in Measuring the Cost of Coding Agents](https://arxiv.org/abs/2612.15434) | paper | 效果分析 | 同时考察缓存计费和成功率，可识别节省 Token 却增加实际成本的情形。 | 列出六类计量偏差及控制办法。用同一组公开数据对照每次任务成本与每个成功任务成本，注明缓存、定价及失败任务的处理方式。 | 已交付[六类成本计量偏差与反转分析报告](six-pitfalls__20261222-103326/report.md)（`complete`），核对 `Max6617/agent-cost-pitfalls@v1.0` 的 `MANIFEST.json`、`quality-guard`、`anthropic-cost-bracket` 与 `rerun-compare` JSON，完整列出六类偏差及表 10 对策、每任务 vs 每成功任务美元对照和五条反转链路。剩余边界：62-run pilot/表 4 原始日志不在校验和清单内，2026-10-02 早期 7 模型面板已损毁，未本地运行 Node 校验脚本或重跑模型。 | done | six-pitfalls |
 | T002 | P1 | [Beyond Plain MCP](https://arxiv.org/abs/2611.19123) | paper | PTC 方法优化、效果分析 | 在大型工具目录下，可单独考察 Code Mode 及返回结构提示对工具使用的影响。 | 仅比较原生 MCP 与无路由器的 Code Mode，按模型和工具规模记录任务得分、Token 与延迟。标明返回结构提示实验的样本范围。 | 已交付[免训练 Code Mode 与返回结构提示报告](beyond-plain-mcp__20261222-105902/report.md)（`complete`），严格排除微调路由器与 `B`/`D`/`D-oracle`，完整区分预注册测试（119 实例、21 家族）、Ext-1（同 119 实例）与探索性开发集（118–119 cells、39 任务延迟、10 任务规模臂）。剩余边界：全为合成即时工具、无缓存感知实付账单、未本地运行模型或复算 traces。 | done | beyond-plain-mcp |
 | T003 | P1 | [Deploying Programmatic Tool Calling for Large-Scale Agentic Systems](https://aclanthology.org/2026.emnlp-industry.78/) | paper | PTC 方法优化、工程实践 | 生产部署同时提供程序校验机制和上线前后数据，能检验实验室结论的适用范围。 | 逐层说明三层抽象语法树（AST）校验能发现和遗漏的错误。核对 19 个 Agent 的配对统计，区分回答率、正确率和脚本执行成功率。 | 已交付[Deploying PTC 调研报告](deploying-ptc__20261222-165449/report.md)（`partial`），核对三层 AST 覆盖/遗漏边界、回答率/正确率/执行成功率区分与 26,528 次调用流量偏斜（单一 Agent 占 66%，致加权 −77.2% vs 等权 −9.4%/中位 −15.4%）。剩余缺口：AWS 闭源系统无代码/AST 规则/每 Agent 明细，全文无正确率与实付账单，且捆绑 TOON、缓存与残余 ReAct 回退。 | partial | deploying-ptc |
@@ -90,6 +91,7 @@ changes:
 - T007：[Is Bash All You Need?：五种企业工具接口与权限边界对照](is-bash-all-you-need__20261222-164939/report.md)
 - T003：[Deploying Programmatic Tool Calling：三层 AST 校验与大规模生产部署](deploying-ptc__20261222-165449/report.md)
 - T005：[Compiling Agent Traces into Typed Workflows：三类节点编译、开销与回本分析](compiling-agent-traces__20261222-165751/report.md)
+- T006：[The Bitter Lesson of Tool Calling：14 个模型上的 JSON 与 PTC 对照重研](bitter-lesson-of-tool-calling__20261222-170021/report.md)
 
 ## 执行记录
 
@@ -144,3 +146,7 @@ changes:
 - 2026-12-22：开始 T005（Compiling Agent Traces into Typed Workflows），run_id `20261222t083123z-cb9f1870`，报告 ID `report-d4f995c2810d4cd4a33cc62a3876c8f3`，视角 `paper`，工作分类 `PTC 方法优化`。沿用原验收要求，无前置依赖，主题核心问题仍为空。
 
 - 2026-12-22：T005 完整交付，报告目录 `compiling-agent-traces__20261222-165751/`，报告 ID `report-d4f995c2810d4cd4a33cc62a3876c8f3`，run_id `20261222t083123z-cb9f1870`。核对 `arXiv:2611.36322` v1 全文并远程核验 `jgcarrasco/agent-trace-compiler-appworld@v1.0.0` 的 `README.md`、`bench/pricing.py`、`bench/appworld/audit.txt` 与 `plans/p1.json`。11/11 字段完成（`confirmed`/`inferred`），通过润色检查、`sync-report-note`、`stamp-report`、`validate_report.py`（7 链接无误）与任务 `verify`（`verified: true`，`completion: complete`，`research_digest: 6beed04441366f53209514bcea19b40daac0c1463c5a24630ee94a1974424e75`）。临时目录 `.tmp/20261222t083123z-cb9f1870`（18 文件，580,229 字节）待确认清理。
+
+- 2026-12-22：开始重新调研 T006（The Bitter Lesson of Tool Calling），run_id `20261222t083134z-df0cbec6`，报告 ID `report-9a5bf261652f4517a8a82da4dcd578c5`，视角 `paper`，工作分类 `效果分析`。沿用原验收要求，无前置依赖，主题核心问题仍为空。
+
+- 2026-12-22：T006 重新调研阶段交付，报告目录 `bitter-lesson-of-tool-calling__20261222-170021/`，报告 ID `report-9a5bf261652f4517a8a82da4dcd578c5`，run_id `20261222t083134z-df0cbec6`。核对 `arXiv:2608.06370` v1（2026-08-06）abs/html 全文并独立复算表 2–6，记录 6 项一致性审计异常；公开检索确认无配套代码/entry ID 清单/合成语料，11 项字段中 9 项完成、`evidence-sampling` 与 `implementation` 如实记为 `unknown`。通过润色检查（`changed_protected_content: {}`）、`sync-report-note`、`stamp-report`、`validate_report.py`（2 链接无误）与任务 `verify`（`verified: true`，`completion: partial`，`research_digest: 3ae17704e2391527c8f7337cbbf58efb79205a473583af74b60c15431e8d01f9`）。临时目录 `.tmp/20261222t083134z-df0cbec6`（13 文件，325,322 字节）待确认清理。
