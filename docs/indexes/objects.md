@@ -2,17 +2,11 @@
 
 # 研究对象索引
 
-共 256 个对象，其中 13 个已有调研报告。按对象 ID 汇总跨主题成果。
+共 256 个对象，其中 8 个已有调研报告。按对象 ID 汇总跨主题成果。
 
 [按调研视角浏览](perspectives.md)
 
 ## 已有报告
-
-### Beyond Plain MCP（beyond-plain-mcp）
-
-| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
-| --- | --- | --- | --- | --- | --- |
-| [Beyond Plain MCP：大型工具目录下免训练 Code Mode 与返回结构提示分析](../../research-reports/harness/ptc/beyond-plain-mcp__20261222-105902/report.md) | Harness / PTC | 论文 | PTC 方法优化、效果分析 | 完整 | 2026-12-22 |
 
 ### The Bitter Lesson of Tool Calling（bitter-lesson-of-tool-calling）
 
@@ -33,35 +27,17 @@
 | [Codex 整体架构：客户端、Agent 核心与执行环境](../../research-reports/harness/architecture/codex__20261217-151640/report.md) | Harness / 架构设计 | 产品 | 系统分层与接入、事件与轮次调度、工具与执行环境 | 局部复查完成 | 2026-12-17 |
 | [Codex 的事件驱动机制](../../research-reports/harness/event-driven/codex__20261118-172802/report.md) | Harness / 事件驱动 | 产品 | 事件与轮次调度、状态与恢复 | 局部复查完成 | 2026-11-18 |
 
-### Compiling Agent Traces into Typed Workflows（compiling-agent-traces）
-
-| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
-| --- | --- | --- | --- | --- | --- |
-| [Compiling Agent Traces into Typed Workflows：三类节点编译、开销与回本分析](../../research-reports/harness/ptc/compiling-agent-traces__20261222-165751/report.md) | Harness / PTC | 论文 | PTC 方法优化 | 完整 | 2026-12-22 |
-
 ### Deploying Programmatic Tool Calling for Large-Scale Agentic Systems（deploying-ptc）
 
 | 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
 | --- | --- | --- | --- | --- | --- |
 | [Deploying Programmatic Tool Calling：三层 AST 校验与大规模生产部署](../../research-reports/harness/ptc/deploying-ptc__20261222-165449/report.md) | Harness / PTC | 论文 | PTC 方法优化、工程实践 | 部分完成 | 2026-12-22 |
 
-### FlashScript（flashscript）
-
-| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
-| --- | --- | --- | --- | --- | --- |
-| [FlashScript：将重复 Agent 工作流编译为可复用神经符号程序](../../research-reports/harness/ptc/flashscript__20261222-013909/report.md) | Harness / PTC | 论文 | PTC 方法优化 | 完整 | 2026-12-22 |
-
 ### HachimoDock（hachimodock）
 
 | 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
 | --- | --- | --- | --- | --- | --- |
 | [HachimoDock 调研：从桌面 Agent 状态跟随到宠物语音控制](../../research-reports/agent-os/hachimodock__20261119-203934/report.md) | Agent OS | 开源项目 | 专用硬件与终端 | 局部复查完成 | 2026-11-19 |
-
-### I-PTC（i-ptc）
-
-| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
-| --- | --- | --- | --- | --- | --- |
-| [I-PTC：有状态程序化工具调用、实现链路与 PTC-Bench](../../research-reports/harness/ptc/i-ptc__20261218-165946/report.md) | Harness / PTC | 论文、开源项目、评测 | PTC 方法优化、Benchmark | 部分完成 | 2026-12-18 |
 
 ### Is Bash All You Need?（is-bash-all-you-need）
 
@@ -80,12 +56,6 @@
 | 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
 | --- | --- | --- | --- | --- | --- |
 | [Muse Gadget SDK 调研](../../research-reports/agent-os/muse-gadget-sdk__20261118-155515/report.md) | Agent OS | 开源项目 | 专用硬件与终端 | 局部复查部分完成 | 2026-11-18 |
-
-### Six Pitfalls in Measuring the Cost of Coding Agents（six-pitfalls）
-
-| 报告 | 主主题 | 调研视角 | 工作分类 | 状态 | 修订日期 |
-| --- | --- | --- | --- | --- | --- |
-| [Six Pitfalls in Measuring the Cost of Coding Agents：六类成本计量偏差与成本结论反转分析](../../research-reports/harness/ptc/six-pitfalls__20261222-103326/report.md) | Harness / PTC | 论文 | 效果分析 | 完整 | 2026-12-22 |
 
 ## 计划中的对象
 
@@ -139,7 +109,7 @@
 | AutoBuddy-Bench ⭐ | autobuddy-bench | [Super Agent / Benchmark · T014](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | 百度办公搭子 Dumate 企业版 | baidu-dumate-enterprise | [Super Agent / Team Agent · T005](../../research-reports/super-agent/team-agent/plan.md) | product | 共享上下文、分派与交接、权限与审计 | 待开始 |
 | BEAM | beam | [Super Agent / Benchmark · T021](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
-| Beyond Plain MCP | beyond-plain-mcp | [Harness / PTC · T002](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化、效果分析 | 已完成 |
+| Beyond Plain MCP | beyond-plain-mcp | [Harness / PTC · T002](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化、效果分析 | 待开始 |
 | BFCL V4 Memory | bfcl-v4-memory | [Super Agent / Benchmark · T064](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | The Bitter Lesson of Tool Calling | bitter-lesson-of-tool-calling | [Harness / PTC · T006](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 部分完成 |
 | BuckyOS仓库 | buckyos | [Agent OS · T017](../../research-reports/agent-os/plan.md) | open-source | 个人智能与多设备系统 | 待开始 |
@@ -164,7 +134,7 @@
 | CoMem（记忆控制） | comem | [Super Agent / Benchmark · T045](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | CoMemBench | comembench | [Super Agent / Benchmark · T079](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 部分完成 |
 | Company Agent Bench ⭐ | company-agent-bench | [Super Agent / Benchmark · T016](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Team Agent 专属 | 待开始 |
-| Compiling Agent Traces into Typed Workflows | compiling-agent-traces | [Harness / PTC · T005](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化 | 已完成 |
+| Compiling Agent Traces into Typed Workflows | compiling-agent-traces | [Harness / PTC · T005](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化 | 待开始 |
 | CoworkerBench ⭐ | coworkerbench | [Super Agent / Benchmark · T017](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Team Agent 专属 | 待开始 |
 | CRAB Benchmark-v0 | crab-benchmark-v0 | [Super Agent / Benchmark · T053](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | Cua仓库 | cua | [Agent OS · T032](../../research-reports/agent-os/plan.md) | open-source | 专用计算机与虚拟化 | 待开始 |
@@ -189,7 +159,7 @@
 | 飞书 aily · 企业工作伙伴 | feishu-aily-enterprise | [Super Agent / Team Agent · T004](../../research-reports/super-agent/team-agent/plan.md) | product | 事件响应与自动化、共享上下文、权限与审计 | 待开始 |
 | FerrumOS仓库 · 技术报告 | ferrumos | [Agent OS · T019](../../research-reports/agent-os/plan.md) | open-source | 原生内核 | 待开始 |
 | Filesystem-Based Memory for LLM Agents论文 | filesystem-based-memory-for-llm-agents | [Agent OS · T100](../../research-reports/agent-os/plan.md) | paper | 文件系统与上下文 | 待开始 |
-| FlashScript | flashscript | [Harness / PTC · T004](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化 | 已完成 |
+| FlashScript | flashscript | [Harness / PTC · T004](../../research-reports/harness/ptc/plan.md) | paper | PTC 方法优化 | 待开始 |
 | Fly.io Sprites产品 | fly-io-sprites | [Agent OS · T082](../../research-reports/agent-os/plan.md) | product | 专用计算机与虚拟化 | 待开始 |
 | Fork, Explore, Commit论文 | fork-explore-commit | [Agent OS · T051](../../research-reports/agent-os/plan.md) | paper | 状态管理与可靠执行 | 待开始 |
 | Formal Methods as the Harness for AIOS研讨会论文 · SOSP 2026 AgenticOS 研讨会 | formal-methods-as-the-harness-for-aios | [Agent OS · T121](../../research-reports/agent-os/plan.md) | paper | 可观测性与系统验证 | 暂缓 |
@@ -211,7 +181,7 @@
 | Herald OS仓库 | herald-os | [Agent OS · T005](../../research-reports/agent-os/plan.md) | open-source | Agent 原生发行版 | 待开始 |
 | Home Assistant Datasets | home-assistant-datasets | [Super Agent / Benchmark · T049](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | HomeBench | homebench | [Super Agent / Benchmark · T050](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
-| I-PTC | i-ptc | [Harness / PTC · T001](../../research-reports/harness/ptc/plan.md) | paper、open-source、benchmark | PTC 方法优化、Benchmark | 已完成 |
+| I-PTC | i-ptc | [Harness / PTC · T001](../../research-reports/harness/ptc/plan.md) | paper、open-source、benchmark | PTC 方法优化、Benchmark | 待开始 |
 | Instant OS仓库 | instant-os | [Agent OS · T061](../../research-reports/agent-os/plan.md) | open-source | 自然语言与生成式界面 | 待开始 |
 | Instinct | instinct | [Super Agent / Personal Agent · T002](../../research-reports/super-agent/personal-agent/plan.md) | product | 持续记忆、生活事务代办、沟通与日程协调 | 部分完成 |
 | InterruptBench | interruptbench | [Super Agent / Benchmark · T091](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 部分完成 |
@@ -309,7 +279,7 @@
 | ShellOrScreen | shellorscreen | [Super Agent / Benchmark · T044](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | SimuHome | simuhome | [Super Agent / Benchmark · T046](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
 | Simular Sai · Screens多机操作 · 接管说明 | simular-sai-screens | [Agent OS · T090](../../research-reports/agent-os/plan.md) | product | 一人多 Agent 与团队协作 | 待开始 |
-| Six Pitfalls in Measuring the Cost of Coding Agents | six-pitfalls | [Harness / PTC · T008](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 已完成 |
+| Six Pitfalls in Measuring the Cost of Coding Agents | six-pitfalls | [Harness / PTC · T008](../../research-reports/harness/ptc/plan.md) | paper | 效果分析 | 待开始 |
 | Skills are the new Apps · Skill OS研讨会论文 · ASPLOS 2026 AgenticOS 研讨会 | skills-are-the-new-apps | [Agent OS · T064](../../research-reports/agent-os/plan.md) | paper | 应用模型与软件生态 | 待开始 |
 | Slack Disentangled Conversations 2.0 | slack-disentangled-conversations-2-0 | [Super Agent / Benchmark · T086](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Team Agent 专属 | 部分完成 |
 | SmartBench | smartbench | [Super Agent / Benchmark · T051](../../research-reports/super-agent/benchmark/plan.md) | benchmark | Super Agent 通用 | 待开始 |
